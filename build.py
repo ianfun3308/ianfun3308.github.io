@@ -2,10 +2,12 @@
 """Static site generator for Obsidian Electromagnetism & Control Systems notes.
 Styled after academic publications (Manubot / Booktabs typography)."""
 
+import argparse
 import html
 import os
 import re
 import shutil
+import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
@@ -16,36 +18,151 @@ VAULT_ATTACHMENTS = WORKSPACE / "聚會筆記" / "attachments"
 OUT_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = OUT_DIR / "assets"
 
-COURSES = [
-    {
+# Optional subject-level metadata (chapters are always auto-discovered from filenames & H1 headings)
+DEFAULT_SUBJECTS = ["電磁學", "控制系統"]
+SUBJECT_META = {
+    "電磁學": {
         "id": "em",
         "code": "EE-EM",
-        "name": "電磁學",
         "en": "Electromagnetics",
         "desc": "波動基礎、傳輸線理論、向量分析、靜電學與靜磁學核心推導與圖解整理。",
-        "chapters": [
-            ("ch1", "01", "波動與電磁學基礎", "Waves and Electromagnetics Basics", VAULT_STUDY / "電磁學" / "電磁學 Ch1.md"),
-            ("ch2", "02", "傳輸線", "Transmission Lines", VAULT_STUDY / "電磁學" / "電磁學 Ch2.md"),
-            ("ch3", "03", "向量分析", "Vector Analysis", VAULT_STUDY / "電磁學" / "電磁學 Ch3.md"),
-            ("ch4", "04", "靜電學", "Electrostatics", VAULT_STUDY / "電磁學" / "電磁學 Ch4.md"),
-            ("ch5", "05", "靜磁學", "Magnetostatics", VAULT_STUDY / "電磁學" / "電磁學 Ch5.md"),
-        ],
     },
-    {
+    "控制系統": {
         "id": "cs",
         "code": "EE-CS",
-        "name": "控制系統",
         "en": "Control Systems",
         "desc": "線性非時變系統建模、頻域與狀態空間表示法、時域響應分析與方塊圖系統化簡。",
-        "chapters": [
-            ("ch1", "01", "緒論", "Introduction", VAULT_STUDY / "控制系統" / "控制系統 Ch1.md"),
-            ("ch2", "02", "頻域建模", "Modeling in the Frequency Domain", VAULT_STUDY / "控制系統" / "控制系統 Ch2.md"),
-            ("ch3", "03", "時域建模與狀態空間", "Modeling in the Time Domain", VAULT_STUDY / "控制系統" / "控制系統 Ch3.md"),
-            ("ch4", "04", "時域響應", "Time Response", VAULT_STUDY / "控制系統" / "控制系統 Ch4.md"),
-            ("ch5", "05", "系統化簡", "Reduction of Multiple Subsystems", VAULT_STUDY / "控制系統" / "控制系統 Ch5.md"),
-        ],
     },
-]
+    "電力電子": {
+        "id": "pe",
+        "code": "EE-PE",
+        "en": "Power Electronics",
+        "desc": "電力轉換器拓撲、切換元件特性與穩態分析筆記。",
+    },
+    "信號與系統": {
+        "id": "ss",
+        "code": "EE-SS",
+        "en": "Signals and Systems",
+        "desc": "連續與離散時間信號、LTI 系統與傅立葉／拉普拉斯轉換筆記。",
+    },
+    "工程數學": {
+        "id": "math",
+        "code": "EE-MATH",
+        "en": "Engineering Mathematics",
+        "desc": "常微分方程、拉普拉斯轉換、線性代數與向量微積分筆記。",
+    },
+    "微積分": {
+        "id": "calc",
+        "code": "MATH-CALC",
+        "en": "Calculus",
+        "desc": "微分、積分與多變數微積分核心公式整理。",
+    },
+    "電子學": {
+        "id": "elec",
+        "code": "EE-ELEC",
+        "en": "Electronics",
+        "desc": "半導體元件、二極體、電晶體與放大器電路分析筆記。",
+    },
+}
+
+
+def parse_chapter_meta(md_path: Path, fallback_idx: int) -> tuple:
+    """Extract (sort_key, slug, num_str, zh_title, en_title, md_path) from filename & H1 without YAML."""
+    stem = md_path.stem
+    lines = md_path.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
+    h1_raw = ""
+    for line in lines:
+        if line.strip().startswith("# "):
+            h1_raw = line.strip()[2:].strip()
+            break
+
+    h1_clean = re.sub(r"==[🔴🟢🟡🔵🟠🟣]?(.*?)==", r"\1", h1_raw).strip()
+
+    # Detect chapter number from filename (e.g. "電磁學 Ch4" -> 4) or H1 ("Chapter 4：...")
+    m_ch = re.search(r"Ch(?:apter)?\s*(\d+)", stem, re.I) or re.search(r"Chapter\s*(\d+)", h1_clean, re.I)
+    if m_ch:
+        ch_num = int(m_ch.group(1))
+        sort_key = (0, ch_num, stem)
+        slug = f"ch{ch_num}"
+        num_str = f"{ch_num:02d}"
+    else:
+        sort_key = (1, fallback_idx, stem)
+        slug = re.sub(r"[^a-z0-9]+", "-", stem.lower()).strip("-") or f"note-{fallback_idx}"
+        num_str = f"{fallback_idx:02d}"
+
+    # Split H1 into Chinese title and English subtitle: "Chapter 4：靜電學 - Electrostatics"
+    zh_part, en_part = h1_clean, ""
+    if " - " in h1_clean:
+        zh_part, en_part = h1_clean.split(" - ", 1)
+    zh_part = re.sub(r"^Chapter\s*\d+\s*[：:]\s*", "", zh_part, flags=re.I).strip() or stem
+    en_part = en_part.strip()
+    return (sort_key, slug, num_str, zh_part, en_part, md_path)
+
+
+def discover_courses(subject_names: list[str] | None = None) -> list[dict]:
+    """Auto-discover subjects and chapters from VAULT_STUDY without hardcoded chapter lists."""
+    if not subject_names:
+        candidates = [d.name for d in sorted(VAULT_STUDY.iterdir()) if d.is_dir()]
+    else:
+        candidates = subject_names
+
+    courses = []
+    for name in candidates:
+        sdir = VAULT_STUDY / name
+        if not sdir.is_dir():
+            print(f"[WARN] Subject folder not found: {sdir}", file=sys.stderr)
+            continue
+        md_files = sorted(sdir.glob("*.md"))
+        if not md_files:
+            continue
+        meta = SUBJECT_META.get(name, {})
+        cid = meta.get("id") or re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or f"course-{len(courses)+1}"
+        parsed = [parse_chapter_meta(p, idx) for idx, p in enumerate(md_files, 1)]
+        parsed.sort(key=lambda x: x[0])
+        chapters = [(slug, num, zh, en, path) for _, slug, num, zh, en, path in parsed]
+        courses.append(
+            {
+                "id": cid,
+                "code": meta.get("code", cid.upper()),
+                "name": name,
+                "en": meta.get("en", name),
+                "desc": meta.get("desc", f"{name} 課程重點整理與公式推導筆記。"),
+                "chapters": chapters,
+            }
+        )
+    return courses
+
+
+def validate_notes(courses: list[dict]) -> list[str]:
+    """Verify Vault rules: no YAML frontmatter, H1 on line 1, balanced math, valid image embeds."""
+    errors = []
+    for c in courses:
+        for _, _, _, _, md_path in c["chapters"]:
+            text = md_path.read_text(encoding="utf-8")
+            lines = text.splitlines()
+            if not lines or lines[0].strip() == "---":
+                errors.append(f"{md_path.name}: YAML frontmatter is not allowed")
+            elif not lines[0].startswith("# "):
+                errors.append(f"{md_path.name}: first line must be an H1 heading (# ...)")
+            if "\\(" in text or "\\)" in text:
+                errors.append(f"{md_path.name}: contains forbidden \\( or \\) math delimiter")
+            if "\u200b" in text:
+                errors.append(f"{md_path.name}: contains zero-width space (\\u200b)")
+            if "＝" in text:
+                errors.append(f"{md_path.name}: contains full-width equals sign (＝)")
+            blocks = text.split("$$")
+            if len(blocks) % 2 != 1:
+                errors.append(f"{md_path.name}: unbalanced $$ display math blocks")
+            else:
+                for idx in range(0, len(blocks), 2):
+                    if blocks[idx].count("$") % 2 != 0:
+                        errors.append(f"{md_path.name}: unbalanced inline $ math")
+                        break
+            for m in re.finditer(r"!\[\[([^\]]+)\]\]", text):
+                fname = m.group(1).split("|", 1)[0].strip()
+                if not (VAULT_ATTACHMENTS / fname).exists():
+                    errors.append(f"{md_path.name}: missing attachment '{fname}'")
+    return errors
 
 CALLOUT_META = {
     "info": ("", "callout-info"),
@@ -359,11 +476,11 @@ def render_list(list_lines: list[str], asset_prefix: str, copied_assets: set) ->
     return "".join(parts)
 
 
-def build_sidebar(root_prefix: str, active_course: str = "", active_ch: str = "") -> str:
+def build_sidebar(courses: list[dict], root_prefix: str, active_course: str = "", active_ch: str = "") -> str:
     items = [
         f'<a class="nav-home {"active" if not active_course else ""}" href="{root_prefix}index.html">目錄總覽</a>'
     ]
-    for c in COURSES:
+    for c in courses:
         items.append(
             f'<div class="nav-group">'
             f'<div class="nav-group-title">{c["name"]}<span class="nav-group-en">{c["en"]}</span></div>'
@@ -910,6 +1027,29 @@ p code, li code {
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Auto-discover Obsidian study notes and build static site.")
+    parser.add_argument("--subjects", nargs="+", default=None, help="Subjects to publish (default: 電磁學 控制系統)")
+    parser.add_argument("--all", action="store_true", help="Publish all subject folders under 讀書/")
+    parser.add_argument("--check", action="store_true", help="Only validate notes without writing HTML")
+    args = parser.parse_args()
+
+    subject_filter = None if args.all else (args.subjects or DEFAULT_SUBJECTS)
+    courses = discover_courses(subject_filter)
+    if not courses:
+        print("[ERROR] No courses discovered.", file=sys.stderr)
+        sys.exit(1)
+
+    errors = validate_notes(courses)
+    if errors:
+        print("[ERROR] Note validation failed:", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        sys.exit(1)
+    if args.check:
+        total = sum(len(c["chapters"]) for c in courses)
+        print(f"Validation passed: {len(courses)} subjects, {total} chapters.")
+        return
+
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     copied_assets: set[str] = set()
     today = date.today().isoformat()
@@ -917,19 +1057,21 @@ def main():
     (OUT_DIR / "style.css").write_text(CSS, encoding="utf-8")
     (OUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
-    for c in COURSES:
+    for c in courses:
         cdir = OUT_DIR / c["id"]
         cdir.mkdir(parents=True, exist_ok=True)
+        expected_htmls = set()
         chapters = c["chapters"]
         for idx, (slug, num, short_title, en_title, md_path) in enumerate(chapters):
             md_text = md_path.read_text(encoding="utf-8")
             page_title, body_html, toc_items = md_to_html(md_text, "../assets/", copied_assets)
 
+            subtitle_html = f'<p class="article-subtitle">{html.escape(en_title)}</p>' if en_title else ""
             header_html = (
                 '<header class="article-header">'
                 f'<div class="article-kicker">{c["en"]} · Chapter {int(num)}</div>'
                 f'<h1>{html.escape(short_title)}</h1>'
-                f'<p class="article-subtitle">{html.escape(en_title)}</p>'
+                f"{subtitle_html}"
                 f'<div class="article-meta"><span>課程：{c["name"]} ({c["code"]})</span>'
                 f'<span>更新日期：{today}</span></div>'
                 "</header>"
@@ -951,7 +1093,7 @@ def main():
                 )
             pager = f'<nav class="pager" aria-label="章節切換">{prev_link}{next_link}</nav>'
 
-            sidebar = build_sidebar("../", c["id"], slug)
+            sidebar = build_sidebar(courses, "../", c["id"], slug)
             toc_html = build_toc(toc_items)
             full_html = wrap_page(
                 f'{c["name"]} Ch {int(num)} — {short_title}',
@@ -960,13 +1102,24 @@ def main():
                 header_html + body_html + pager,
                 toc_html=toc_html,
             )
-            (cdir / f"{slug}.html").write_text(full_html, encoding="utf-8")
+            out_file = cdir / f"{slug}.html"
+            out_file.write_text(full_html, encoding="utf-8")
+            expected_htmls.add(out_file.name)
 
+        # Remove stale HTML pages in this course directory
+        for existing in cdir.glob("*.html"):
+            if existing.name not in expected_htmls:
+                existing.unlink()
+
+    # Copy referenced images and clean unused stale assets
     for fname in sorted(copied_assets):
         shutil.copy2(VAULT_ATTACHMENTS / fname, ASSETS_DIR / fname)
+    for existing in ASSETS_DIR.iterdir():
+        if existing.is_file() and existing.name not in copied_assets:
+            existing.unlink()
 
     sections = []
-    for c in COURSES:
+    for c in courses:
         rows = "\n".join(
             f'<li><a href="{c["id"]}/{slug}.html">'
             f'<span class="idx-num">{num}</span>'
@@ -991,9 +1144,9 @@ def main():
         + "".join(sections)
     )
     (OUT_DIR / "index.html").write_text(
-        wrap_page("目錄總覽", "", build_sidebar(""), home_html), encoding="utf-8"
+        wrap_page("目錄總覽", "", build_sidebar(courses, ""), home_html), encoding="utf-8"
     )
-    print(f"Rebuilt academic site: {sum(len(c['chapters']) for c in COURSES)} chapters, {len(copied_assets)} assets.")
+    print(f"Auto-built site: {len(courses)} subjects, {sum(len(c['chapters']) for c in courses)} chapters, {len(copied_assets)} assets.")
 
 
 if __name__ == "__main__":
