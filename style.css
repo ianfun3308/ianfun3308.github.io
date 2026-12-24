@@ -230,6 +230,24 @@ li > ul, li > ol { margin-top: 0.4rem; margin-bottom: 0.4rem; }
 strong { color: var(--text-strong); font-weight: 700; }
 hr { border: none; border-top: 1px solid var(--rule); margin: 2.4rem 0; }
 
+/* Bilingual typography refinements */
+.heading-en {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.78em;
+  color: var(--muted);
+  margin-left: 0.35em;
+  letter-spacing: 0.01em;
+}
+.term-en {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.94em;
+  color: var(--muted);
+}
+
 /* MathJax (same engine as Obsidian) harmonized with 20px CJK */
 mjx-container { outline: none; }
 mjx-container[jax="CHTML"][display="true"] {

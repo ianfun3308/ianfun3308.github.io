@@ -130,6 +130,14 @@ def convert_inline(text: str, asset_prefix: str, copied_assets: set) -> str:
     text = re.sub(r"==(.+?)==", repl_hl, text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", text)
+    text = re.sub(r"(?<![A-Za-z0-9_])_([^_\n]+)_(?![A-Za-z0-9_])", r"<em>\1</em>", text)
+
+    # Style pure-English parenthetical terms e.g. （Transient Response）
+    text = re.sub(
+        r"（([A-Za-z][A-Za-z0-9\s\-'/&.,]+)）",
+        r'<span class="term-en">（\1）</span>',
+        text,
+    )
 
     for idx, val in enumerate(placeholders):
         text = text.replace(f"\x00PH{idx}\x00", val)
@@ -197,6 +205,12 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set, collect_toc:
                 i += 1
                 continue
             rendered = convert_inline(raw_title, asset_prefix, copied_assets)
+            # Render trailing " - English" in headings as an understated academic serif subtitle
+            rendered = re.sub(
+                r"\s+-\s+([A-Za-z][A-Za-z0-9\s\-'/&.,:()]+)(</mark>)?$",
+                lambda m: f' <span class="heading-en">{m.group(1)}</span>{m.group(2) or ""}',
+                rendered,
+            )
             slug = f"sec-{i}"
             if collect_toc and level in (2, 3, 4):
                 short_label = plain.split(" - ")[0].strip()
@@ -693,6 +707,24 @@ li { margin-bottom: 0.45rem; }
 li > ul, li > ol { margin-top: 0.4rem; margin-bottom: 0.4rem; }
 strong { color: var(--text-strong); font-weight: 700; }
 hr { border: none; border-top: 1px solid var(--rule); margin: 2.4rem 0; }
+
+/* Bilingual typography refinements */
+.heading-en {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.78em;
+  color: var(--muted);
+  margin-left: 0.35em;
+  letter-spacing: 0.01em;
+}
+.term-en {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.94em;
+  color: var(--muted);
+}
 
 /* MathJax (same engine as Obsidian) harmonized with 20px CJK */
 mjx-container { outline: none; }
