@@ -63,10 +63,40 @@
       <header class="article-header"><div class="article-kicker">Control Systems · Chapter 2</div><h1>頻域建模</h1><p class="article-subtitle">Modeling in the Frequency Domain</p><div class="article-meta"><span>課程：控制系統 (EE-CS)</span><span>更新日期：2026-12-24</span></div></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章介紹平移與旋轉機械系統在頻域（$s$ 域）的元件阻抗表示法（彈簧、阻尼器、質量／轉動慣量），以及多自由度系統的通用矩陣聯立方程式。</p></div></aside>
 <hr>
 <h2 id="sec-7">2.1 平移機械系統元件阻抗 <span class="heading-en">Translational Mechanical Elements</span></h2>
-<ul><li>彈簧（Spring，彈性位能）：<div class='li-cont'>$$</div><div class='li-cont'>\begin{aligned}</div><div class='li-cont'>f(t) &amp;= K x(t) \quad \left(W = \frac{1}{2} K x^2\right) \\</div><div class='li-cont'>Z &amp;= K</div><div class='li-cont'>\end{aligned}</div><div class='li-cont'>$$</div></li><li>黏滯阻尼器（Viscous Damper，能量消耗／摩擦力）：<div class='li-cont'>$$</div><div class='li-cont'>\begin{aligned}</div><div class='li-cont'>f(t) &amp;= f_v v(t) \\</div><div class='li-cont'>Z &amp;= f_v \cdot s</div><div class='li-cont'>\end{aligned}</div><div class='li-cont'>$$</div></li><li>質量塊（Mass，慣性）：<div class='li-cont'>$$</div><div class='li-cont'>\begin{aligned}</div><div class='li-cont'>f(t) &amp;= M a(t) \quad \left(F = M a,\; W = \frac{1}{2} M v^2\right) \\</div><div class='li-cont'>Z &amp;= M \cdot s^2</div><div class='li-cont'>\end{aligned}</div><div class='li-cont'>$$</div></li></ul>
+<ul><li>彈簧（Spring，彈性位能）：<div class="math-block">$$
+\begin{aligned}
+f(t) &amp;= K x(t) \quad \left(W = \frac{1}{2} K x^2\right) \\
+Z &amp;= K
+\end{aligned}
+$$</div></li><li>黏滯阻尼器（Viscous Damper，能量消耗／摩擦力）：<div class="math-block">$$
+\begin{aligned}
+f(t) &amp;= f_v v(t) \\
+Z &amp;= f_v \cdot s
+\end{aligned}
+$$</div></li><li>質量塊（Mass，慣性）：<div class="math-block">$$
+\begin{aligned}
+f(t) &amp;= M a(t) \quad \left(F = M a,\; W = \frac{1}{2} M v^2\right) \\
+Z &amp;= M \cdot s^2
+\end{aligned}
+$$</div></li></ul>
 <hr>
 <h2 id="sec-33">2.2 旋轉機械系統元件阻抗 <span class="heading-en">Rotational Mechanical Elements</span></h2>
-<ul><li>彈簧（Spring，儲能）：<div class='li-cont'>$$</div><div class='li-cont'>\begin{aligned}</div><div class='li-cont'>T(t) &amp;= K \theta(t) \\</div><div class='li-cont'>Z &amp;= K</div><div class='li-cont'>\end{aligned}</div><div class='li-cont'>$$</div></li><li>黏滯阻尼器（Viscous Damper，耗能）：<div class='li-cont'>$$</div><div class='li-cont'>\begin{aligned}</div><div class='li-cont'>T(t) &amp;= D \omega(t) \\</div><div class='li-cont'>Z &amp;= D \cdot s</div><div class='li-cont'>\end{aligned}</div><div class='li-cont'>$$</div></li><li>轉動慣性（Inertia，儲能）：<div class='li-cont'>$$</div><div class='li-cont'>\begin{aligned}</div><div class='li-cont'>T(t) &amp;= J \alpha(t) \\</div><div class='li-cont'>Z &amp;= J \cdot s^2</div><div class='li-cont'>\end{aligned}</div><div class='li-cont'>$$</div></li></ul>
+<ul><li>彈簧（Spring，儲能）：<div class="math-block">$$
+\begin{aligned}
+T(t) &amp;= K \theta(t) \\
+Z &amp;= K
+\end{aligned}
+$$</div></li><li>黏滯阻尼器（Viscous Damper，耗能）：<div class="math-block">$$
+\begin{aligned}
+T(t) &amp;= D \omega(t) \\
+Z &amp;= D \cdot s
+\end{aligned}
+$$</div></li><li>轉動慣性（Inertia，儲能）：<div class="math-block">$$
+\begin{aligned}
+T(t) &amp;= J \alpha(t) \\
+Z &amp;= J \cdot s^2
+\end{aligned}
+$$</div></li></ul>
 <h3 id="sec-57">旋轉元件物理直覺與符號解析 <span class="heading-en">Physical Interpretation</span></h3>
 <ol><li><strong>彈簧<span class="term-en">（Spring）</span></strong>：$T(t) = K \theta(t)$<ul><li>這是旋轉版本的虎克定律（Hooke&#x27;s Law），描述彈性元件的受力與變形關係。</li><li>物理意義：儲存彈性位能<span class="term-en">（Potential Energy Storage）</span>。</li><li>各符號解析：<ul><li>$T(t)$：隨時間變化的力矩<span class="term-en">（Torque）</span>，單位為 $\text{N}\cdot\text{m}$。</li><li>$K$：扭轉剛性係數<span class="term-en">（Torsional Stiffness / Spring Constant）</span>，代表彈簧有多「硬」。$K$ 越大，轉動同樣角度所需的力矩就越大。</li><li>$\theta(t)$：隨時間變化的角度位移<span class="term-en">（Angular Displacement）</span>，單位為弧度（$\text{rad}$）。</li></ul></li><li>生活直覺：想像你在轉動一個扭力彈簧或一條發條。你扭得越緊（$\theta$ 越大），彈簧回彈抵抗你的力矩（$T$）就越大，能量被儲存在彈簧的變形中。</li></ul></li><li><strong>黏滯阻尼器<span class="term-en">（Viscous Damper）</span></strong>：$T(t) = D \omega(t)$<ul><li>這個公式描述了旋轉系統中的阻力或能量損耗。</li><li>物理意義：耗能<span class="term-en">（Energy Dissipation）</span>，通常將機械能轉化為熱能散失。</li><li>各符號解析：<ul><li>$T(t)$：阻尼產生的阻力矩，單位為 $\text{N}\cdot\text{m}$。</li><li>$D$：阻尼係數<span class="term-en">（Damping Coefficient）</span>，代表系統阻尼的大小。</li><li>$\omega(t)$：隨時間變化的角速度<span class="term-en">（Angular Velocity）</span>，單位為 $\text{rad/s}$。</li></ul></li><li>生活直覺：想像你在攪拌濃稠的蜂蜜或機油。轉動的速度（$\omega$）越快，感受到的阻力（$T$）就越大；如果停下來不動（$\omega = 0$），阻尼力矩也就消失了。阻尼器能讓系統的振動逐漸衰減、平穩下來。</li></ul></li><li><strong>轉動慣性<span class="term-en">（Inertia）</span></strong>：$T(t) = J \alpha(t)$<ul><li>這是旋轉版本的牛頓第二運動定律（對應平移運動中的 $F = ma$）。</li><li>物理意義：儲存動能<span class="term-en">（Kinetic Energy Storage）</span>，代表物體對旋轉狀態改變的「惰性」。</li><li>各符號解析：<ul><li>$T(t)$：施加的驅動或慣性力矩，單位為 $\text{N}\cdot\text{m}$。</li><li>$J$：轉動慣量<span class="term-en">（Moment of Inertia）</span>，單位為 $\text{kg}\cdot\text{m}^2$，與物體的質量分布有關（質量離旋轉中心越遠，$J$ 越大）。</li><li>$\alpha(t)$：隨時間變化的角加速度<span class="term-en">（Angular Acceleration）</span>，單位為 $\text{rad/s}^2$。</li></ul></li><li>生活直覺：想像一個很重的飛輪<span class="term-en">（Flywheel）</span>，要讓它從靜止快速轉動（製造很大的角加速度 $\alpha$）需要很大的力矩 $T$；轉動起來後也儲存了龐大的動能。</li></ul></li></ol>
 <hr>

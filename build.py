@@ -48,7 +48,7 @@ COURSES = [
 ]
 
 CALLOUT_META = {
-    "info": ("OVERVIEW", "callout-info"),
+    "info": ("", "callout-info"),
     "tip": ("KEY POINT", "callout-tip"),
     "note": ("REMARK", "callout-note"),
     "warning": ("CAUTION", "callout-warning"),
@@ -231,11 +231,7 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set, collect_toc:
                 ctitle = m_call.group(2).strip()
                 kicker, cls = CALLOUT_META.get(ctype, ("NOTE", "callout-note"))
                 _, inner_html, _ = md_to_html("\n".join(bq_lines[1:]), asset_prefix, copied_assets, collect_toc=False)
-                kicker_part = (
-                    f'<span class="callout-kicker">{kicker}</span>'
-                    if kicker and not (ctype == "info" and ctitle == "學習重點")
-                    else ""
-                )
+                kicker_part = f'<span class="callout-kicker">{kicker}</span>' if kicker else ""
                 title_part = (
                     f'<span class="callout-heading">{convert_inline(ctitle, asset_prefix, copied_assets)}</span>'
                     if ctitle
@@ -313,11 +309,26 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set, collect_toc:
 def render_list(list_lines: list[str], asset_prefix: str, copied_assets: set) -> str:
     stack = []
     parts = []
-    for raw in list_lines:
+    j = 0
+    total = len(list_lines)
+    while j < total:
+        raw = list_lines[j]
         m = re.match(r"^(\s*)([-*+]|\d+\.)\s+(.*)$", raw)
         if not m:
             if parts:
-                parts.append(f"<div class='li-cont'>{convert_inline(raw.strip(), asset_prefix, copied_assets)}</div>")
+                s = raw.strip()
+                if s == "$$":
+                    math_lines = []
+                    j += 1
+                    while j < total and list_lines[j].strip() != "$$":
+                        math_lines.append(list_lines[j].strip())
+                        j += 1
+                    parts.append(
+                        f'<div class="math-block">$$\n{html.escape(chr(10).join(math_lines))}\n$$</div>'
+                    )
+                else:
+                    parts.append(f"<div class='li-cont'>{convert_inline(s, asset_prefix, copied_assets)}</div>")
+            j += 1
             continue
         indent = len(m.group(1).replace("\t", "    "))
         marker = m.group(2)
@@ -340,6 +351,7 @@ def render_list(list_lines: list[str], asset_prefix: str, copied_assets: set) ->
                 parts.append(f"</{old_tag}><{tag}>")
                 stack.append((indent, tag))
             parts.append(f"<li>{content}")
+        j += 1
 
     while stack:
         _, old_tag = stack.pop()
