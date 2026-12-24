@@ -365,7 +365,7 @@ def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, t
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{html.escape(title)} — Course Notes</title>
+  <title>{html.escape(title)} — 電機工程筆記</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -386,9 +386,9 @@ def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, t
     <div class="topbar-inner">
       <button class="icon-btn menu-btn" onclick="toggleSidebar()" aria-label="開啟目錄">{MENU_SVG}</button>
       <a class="brand" href="{root_prefix}index.html">
-        <span class="brand-main">Electrical Engineering Notes</span>
+        <span class="brand-main">電機工程筆記</span>
         <span class="brand-sep">/</span>
-        <span class="brand-sub">電磁學與控制系統</span>
+        <span class="brand-sub">Electrical Engineering Notes</span>
       </a>
       <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" aria-label="切換深淺色主題" title="切換深淺色主題">{THEME_SVG}</button>
     </div>
@@ -486,7 +486,7 @@ CSS = """/* Manubot-inspired academic publication typography & clean paper layou
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; font-size: 18px; }
+html { scroll-behavior: smooth; font-size: 20px; }
 
 body {
   margin: 0;
@@ -581,7 +581,7 @@ body {
 
 /* Main manuscript column */
 .manuscript {
-  max-width: 880px; width: 100%;
+  max-width: 920px; width: 100%;
   margin: 0 auto;
   padding: 48px 56px 84px;
   min-width: 0;
@@ -826,7 +826,7 @@ p code, li code {
   .toc { display: none; }
 }
 @media (max-width: 900px) {
-  html { font-size: 17px; }
+  html { font-size: 18px; }
   .menu-btn { display: inline-flex; }
   .shell { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: fixed; left: -290px; top: 58px; width: 276px; z-index: 30; transition: left 0.2s; }
@@ -918,8 +918,7 @@ def main():
     home_html = (
         '<header class="home-header">'
         '<div class="home-kicker">Open Course Manuscript · Electrical Engineering</div>'
-        "<h1>電磁學與控制系統課程筆記</h1>"
-        '<p class="home-abstract">系統化整理大學電機核心課程之數學推導、物理觀念與圖解對照，提供完整數學公式排版、章節導覽與圖片放大檢視。</p>'
+        "<h1>電機工程筆記</h1>"
         "</header>"
         + "".join(sections)
     )
