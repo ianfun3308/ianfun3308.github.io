@@ -39,7 +39,8 @@ COURSES = [
         "desc": "線性非時變系統建模、頻域與狀態空間表示法、時域響應分析與方塊圖系統化簡。",
         "chapters": [
             ("ch1", "01", "緒論", "Introduction", VAULT_STUDY / "控制系統" / "控制系統 Ch1.md"),
-            ("ch2", "02", "頻域與狀態空間建模", "Frequency Domain & State Space Modeling", VAULT_STUDY / "控制系統" / "控制系統 Ch2.md"),
+            ("ch2", "02", "頻域建模", "Modeling in the Frequency Domain", VAULT_STUDY / "控制系統" / "控制系統 Ch2.md"),
+            ("ch3", "03", "時域建模與狀態空間", "Modeling in the Time Domain", VAULT_STUDY / "控制系統" / "控制系統 Ch3.md"),
             ("ch4", "04", "時域響應", "Time Response", VAULT_STUDY / "控制系統" / "控制系統 Ch4.md"),
             ("ch5", "05", "系統化簡", "Reduction of Multiple Subsystems", VAULT_STUDY / "控制系統" / "控制系統 Ch5.md"),
         ],
@@ -230,10 +231,20 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set, collect_toc:
                 ctitle = m_call.group(2).strip()
                 kicker, cls = CALLOUT_META.get(ctype, ("NOTE", "callout-note"))
                 _, inner_html, _ = md_to_html("\n".join(bq_lines[1:]), asset_prefix, copied_assets, collect_toc=False)
-                title_part = f' <span class="callout-heading">{convert_inline(ctitle, asset_prefix, copied_assets)}</span>' if ctitle else ""
+                kicker_part = (
+                    f'<span class="callout-kicker">{kicker}</span>'
+                    if kicker and not (ctype == "info" and ctitle == "學習重點")
+                    else ""
+                )
+                title_part = (
+                    f'<span class="callout-heading">{convert_inline(ctitle, asset_prefix, copied_assets)}</span>'
+                    if ctitle
+                    else ""
+                )
+                sep = " " if kicker_part and title_part else ""
                 out.append(
                     f'<aside class="callout {cls}">'
-                    f'<div class="callout-header"><span class="callout-kicker">{kicker}</span>{title_part}</div>'
+                    f'<div class="callout-header">{kicker_part}{sep}{title_part}</div>'
                     f'<div class="callout-body">{inner_html}</div>'
                     f"</aside>"
                 )

@@ -51,7 +51,8 @@
 </div>
 <div class="nav-group"><div class="nav-group-title">控制系統<span class="nav-group-en">Control Systems</span></div>
 <a class="nav-link " href="../cs/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
-<a class="nav-link " href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域與狀態空間建模</span></a>
+<a class="nav-link " href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域建模</span></a>
+<a class="nav-link " href="../cs/ch3.html"><span class="ch-num">03</span><span>時域建模與狀態空間</span></a>
 <a class="nav-link active" href="../cs/ch4.html"><span class="ch-num">04</span><span>時域響應</span></a>
 <a class="nav-link " href="../cs/ch5.html"><span class="ch-num">05</span><span>系統化簡</span></a>
 </div></nav>
@@ -59,7 +60,7 @@
     <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
     <main class="manuscript">
-      <header class="article-header"><div class="article-kicker">Control Systems · Chapter 4</div><h1>時域響應</h1><p class="article-subtitle">Time Response</p><div class="article-meta"><span>課程：控制系統 (EE-CS)</span><span>更新日期：2026-12-24</span></div></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-kicker">OVERVIEW</span> <span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章探討線性非時變<span class="term-en">（LTI）</span>系統在時域中的動態行為。核心在於區分<strong>自然響應與強制響應</strong>、理解<strong>極點位置與主導極點</strong>對穩定性與暫態的影響，並熟練掌握<strong>一階系統</strong>與<strong>二階系統（特別是欠阻尼）</strong>的關鍵時域規格公式。</p></div></aside>
+      <header class="article-header"><div class="article-kicker">Control Systems · Chapter 4</div><h1>時域響應</h1><p class="article-subtitle">Time Response</p><div class="article-meta"><span>課程：控制系統 (EE-CS)</span><span>更新日期：2026-12-24</span></div></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章探討線性非時變<span class="term-en">（LTI）</span>系統在時域中的動態行為。核心在於區分<strong>自然響應與強制響應</strong>、理解<strong>極點位置與主導極點</strong>對穩定性與暫態的影響，並熟練掌握<strong>一階系統</strong>與<strong>二階系統（特別是欠阻尼）</strong>的關鍵時域規格公式。</p></div></aside>
 <hr>
 <h2 id="sec-7">1. <mark class="hl-red">時間響應 <span class="heading-en">Time Response</span></mark></h2>
 <h3 id="sec-9">1.1 <mark class="hl-red">自然響應 / 齊性解 <span class="heading-en">Natural Response</span></mark></h3>
@@ -120,7 +121,7 @@ $$</div>
 <ul><li><strong>卡片式觀念總覽</strong>（自然／強制響應、零極點、一二階系統與幾何關係）：</li></ul>
 <figure class="note-figure"><img src="../assets/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%20Ch4_3.png" alt="控制系統 Ch4_3.png" loading="lazy" onclick="openLightbox(this)"></figure>
 <ul><li><strong>完整波形與公式速查卡</strong>（含 $s$ 平面極點波形對照與一二階步階響應曲線）：</li></ul>
-<figure class="note-figure"><img src="../assets/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%20Ch4_4.jpg" alt="控制系統 Ch4_4.jpg" loading="lazy" onclick="openLightbox(this)"></figure><nav class="pager" aria-label="章節切換"><a href="ch2.html"><span class="pager-lbl">Previous · Ch 2</span><span class="pager-title">頻域與狀態空間建模</span></a><a class="pager-next" href="ch5.html"><span class="pager-lbl">Next · Ch 5</span><span class="pager-title">系統化簡</span></a></nav>
+<figure class="note-figure"><img src="../assets/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%20Ch4_4.jpg" alt="控制系統 Ch4_4.jpg" loading="lazy" onclick="openLightbox(this)"></figure><nav class="pager" aria-label="章節切換"><a href="ch3.html"><span class="pager-lbl">Previous · Ch 3</span><span class="pager-title">時域建模與狀態空間</span></a><a class="pager-next" href="ch5.html"><span class="pager-lbl">Next · Ch 5</span><span class="pager-title">系統化簡</span></a></nav>
     </main>
 
     <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">1. 時間響應</a><a class="toc-link toc-d1" href="#sec-9">1.1 自然響應 / 齊性解</a><a class="toc-link toc-d1" href="#sec-18">1.2 強制響應 / 特解</a><a class="toc-link toc-d1" href="#sec-27">1.3 總響應</a><a class="toc-link toc-d0" href="#sec-35">2. 極點與零點</a><a class="toc-link toc-d1" href="#sec-66">2.1 主導極點</a><a class="toc-link toc-d0" href="#sec-74">3. 一階系統</a><a class="toc-link toc-d0" href="#sec-89">4. 二階系統</a><a class="toc-link toc-d1" href="#sec-104">4.1 四種阻尼狀態比較</a><a class="toc-link toc-d1" href="#sec-119">4.2 欠阻尼二階系統暫態規格</a><a class="toc-link toc-d0" href="#sec-131">5. 補充：狀態方程式 $s$ 域解 vs. 轉移函數</a><a class="toc-link toc-d0" href="#sec-139">本章總複習速查圖</a></nav></aside>
