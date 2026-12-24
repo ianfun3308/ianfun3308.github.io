@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>控制系統 Ch 5 系統化簡 — 工程學科筆記</title>
+  <title>控制系統 Ch 5 — 系統化簡 — Course Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -18,32 +21,38 @@
 </head>
 <body>
   <header class="topbar">
-    <button class="menu-btn" onclick="toggleSidebar()" aria-label="開啟選單">☰</button>
-    <a class="brand" href="../index.html">📘 電磁學 &amp; 控制系統筆記</a>
-    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" aria-label="切換深淺色">🌙</button>
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" onclick="toggleSidebar()" aria-label="開啟目錄"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <a class="brand" href="../index.html">
+        <span class="brand-main">Electrical Engineering Notes</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">電磁學與控制系統</span>
+      </a>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" aria-label="切換深淺色主題" title="切換深淺色主題"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg></button>
+    </div>
   </header>
 
-  <div class="layout">
+  <div class="shell">
     <aside class="sidebar" id="sidebar">
-      <nav><a class="nav-home " href="../index.html">🏠 首頁總覽</a>
-<div class="nav-group"><div class="nav-group-title">⚡ 電磁學</div>
-<a class="nav-link " href="../em/ch1.html"><span class="ch-badge">Ch 1</span>波動與電磁學基礎</a>
-<a class="nav-link " href="../em/ch2.html"><span class="ch-badge">Ch 2</span>傳輸線</a>
-<a class="nav-link " href="../em/ch3.html"><span class="ch-badge">Ch 3</span>向量分析</a>
-<a class="nav-link " href="../em/ch4.html"><span class="ch-badge">Ch 4</span>靜電學</a>
-<a class="nav-link " href="../em/ch5.html"><span class="ch-badge">Ch 5</span>靜磁學</a>
+      <nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">電磁學<span class="nav-group-en">Electromagnetics</span></div>
+<a class="nav-link " href="../em/ch1.html"><span class="ch-num">01</span><span>波動與電磁學基礎</span></a>
+<a class="nav-link " href="../em/ch2.html"><span class="ch-num">02</span><span>傳輸線</span></a>
+<a class="nav-link " href="../em/ch3.html"><span class="ch-num">03</span><span>向量分析</span></a>
+<a class="nav-link " href="../em/ch4.html"><span class="ch-num">04</span><span>靜電學</span></a>
+<a class="nav-link " href="../em/ch5.html"><span class="ch-num">05</span><span>靜磁學</span></a>
 </div>
-<div class="nav-group"><div class="nav-group-title">🎛️ 控制系統</div>
-<a class="nav-link " href="../cs/ch1.html"><span class="ch-badge">Ch 1</span>緒論</a>
-<a class="nav-link " href="../cs/ch2.html"><span class="ch-badge">Ch 2</span>頻域與狀態空間建模</a>
-<a class="nav-link " href="../cs/ch4.html"><span class="ch-badge">Ch 4</span>時域響應</a>
-<a class="nav-link active" href="../cs/ch5.html"><span class="ch-badge">Ch 5</span>系統化簡</a>
+<div class="nav-group"><div class="nav-group-title">控制系統<span class="nav-group-en">Control Systems</span></div>
+<a class="nav-link " href="../cs/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
+<a class="nav-link " href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域與狀態空間建模</span></a>
+<a class="nav-link " href="../cs/ch4.html"><span class="ch-num">04</span><span>時域響應</span></a>
+<a class="nav-link active" href="../cs/ch5.html"><span class="ch-num">05</span><span>系統化簡</span></a>
 </div></nav>
     </aside>
     <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
-    <main class="content ">
-      <h1 id="sec-0">Chapter 5：系統化簡 - Reduction of Multiple Subsystems</h1>
-<div class="callout callout-info"><div class="callout-title"><span>ℹ️</span> 學習重點</div><div class="callout-body"><p>本章探討如何將由多個子系統構成的複雜控制系統化簡為單一等效轉移函數或狀態空間模型。核心涵蓋<strong>方塊圖化簡與移動規則</strong>、<strong>訊號流程圖（SFG）與梅森增益公式</strong>、<strong>狀態空間各種標準型</strong>，以及<strong>相似變換與對角化</strong>。</p></div></div>
+
+    <main class="manuscript">
+      <header class="article-header"><div class="article-kicker">Control Systems · Chapter 5</div><h1>系統化簡</h1><p class="article-subtitle">Reduction of Multiple Subsystems</p><div class="article-meta"><span>課程：控制系統 (EE-CS)</span><span>更新日期：2026-12-24</span></div></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-kicker">OVERVIEW</span> <span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章探討如何將由多個子系統構成的複雜控制系統化簡為單一等效轉移函數或狀態空間模型。核心涵蓋<strong>方塊圖化簡與移動規則</strong>、<strong>訊號流程圖（SFG）與梅森增益公式</strong>、<strong>狀態空間各種標準型</strong>，以及<strong>相似變換與對角化</strong>。</p></div></aside>
 <hr>
 <h2 id="sec-7">5.2 方塊圖化簡 - Block Diagrams</h2>
 <p>方塊圖由四個基本元素構成：<strong>子系統方塊（Block）</strong>、<strong>訊號線（Signal）</strong>、<strong>加法點（Summing Junction）</strong> 與 <strong>分支點（Pickoff Point）</strong>。</p>
@@ -57,7 +66,7 @@
     H --&gt; Sum</code></pre>
 <h3 id="sec-29">2. 方塊移動等效規則 - Moving Blocks</h3>
 <p>當系統存在交錯的迴路，無法直接套用串並聯或回授公式時，需透過移動加法點或分支點來解耦：</p>
-<div class="callout callout-tip"><div class="callout-title"><span>💡</span> 記憶口訣：<strong><mark class="hl-green">訊號不變原則</mark></strong></div><div class="callout-body"><p>移動方塊 $G(s)$ 時，確保所有分支路徑與輸出端的最終訊號與移動前完全相同即可。</p></div></div>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-kicker">KEY POINT</span> <span class="callout-heading">記憶口訣：<strong><mark class="hl-green">訊號不變原則</mark></strong></span></div><div class="callout-body"><p>移動方塊 $G(s)$ 時，確保所有分支路徑與輸出端的最終訊號與移動前完全相同即可。</p></div></aside>
 <ul><li><strong>將加法點移至方塊 $G(s)$ 之前</strong>：進入加法點的另一路訊號需乘上 $\frac{1}{G(s)}$。</li><li><strong>將加法點移至方塊 $G(s)$ 之後</strong>：進入加法點的另一路訊號需乘上 $G(s)$。</li><li><strong>將分支點移至方塊 $G(s)$ 之前</strong>：分支出去的訊號需乘上 $G(s)$。</li><li><strong>將分支點移至方塊 $G(s)$ 之後</strong>：分支出去的訊號需乘上 $\frac{1}{G(s)}$。</li></ul>
 <hr>
 <h2 id="sec-43">5.3 回授系統分析與設計 - Analysis and Design of Feedback Systems</h2>
@@ -75,8 +84,8 @@ $$</div>
 <div class="math-block">$$
 T(s) = \frac{C(s)}{R(s)} = \frac{\sum_{k=1}^{n} T_k \Delta_k}{\Delta}
 $$</div>
-<div class="callout callout-info"><div class="callout-title"><span>ℹ️</span> 參數定義</div><div class="callout-body"><ul><li><strong>$T_k$（第 $k$ 條前向路徑增益）</strong>：從輸入節點到輸出節點，<strong>不重複經過任何節點</strong>的路徑上所有支路增益之乘積。</li><li><strong>迴路增益（Loop Gain, $L_i$）</strong>：從某節點出發並回到該節點，且不重複經過其他節點的封閉路徑增益。</li><li><strong>不接觸迴路（Nontouching Loops）</strong>：兩個或多個迴路之間<strong>沒有任何共用節點</strong>。</li><li><strong>$\Delta$（系統行列式）</strong>：<div class='li-cont'><div class="math-block">$$\Delta = 1 - \sum L_i + \sum L_i L_j - \sum L_i L_j L_k + \cdots $$</div></div><ul><li>$\sum L_i$：所有單獨迴路增益之和。</li><li>$\sum L_i L_j$：所有兩兩不接觸迴路增益乘積之和。</li><li>$\sum L_i L_j L_k$：所有三三不接觸迴路增益乘積之和（依此類推，正負交替）。</li></ul></li><li><strong>$\Delta_k$（第 $k$ 條前向路徑的餘因子）</strong>：將 $\Delta$ 中，<strong>所有與第 $k$ 條前向路徑 $T_k$ 有接觸（共用節點）的迴路刪除（設為 0）</strong>後所剩下的部分。</li></ul></div></div>
-<div class="callout callout-warning"><div class="callout-title"><span>⚠️</span> 常見錯誤提醒</div><div class="callout-body"><ol><li>判斷「接觸」與否是看<strong>共用節點（Node）</strong>，不是只看共用支路。</li><li>漏找高階迴路或前向路徑。建議依序從最短路徑／迴路開始列舉。</li></ol></div></div>
+<aside class="callout callout-info"><div class="callout-header"><span class="callout-kicker">OVERVIEW</span> <span class="callout-heading">參數定義</span></div><div class="callout-body"><ul><li><strong>$T_k$（第 $k$ 條前向路徑增益）</strong>：從輸入節點到輸出節點，<strong>不重複經過任何節點</strong>的路徑上所有支路增益之乘積。</li><li><strong>迴路增益（Loop Gain, $L_i$）</strong>：從某節點出發並回到該節點，且不重複經過其他節點的封閉路徑增益。</li><li><strong>不接觸迴路（Nontouching Loops）</strong>：兩個或多個迴路之間<strong>沒有任何共用節點</strong>。</li><li><strong>$\Delta$（系統行列式）</strong>：<div class='li-cont'><div class="math-block">$$\Delta = 1 - \sum L_i + \sum L_i L_j - \sum L_i L_j L_k + \cdots $$</div></div><ul><li>$\sum L_i$：所有單獨迴路增益之和。</li><li>$\sum L_i L_j$：所有兩兩不接觸迴路增益乘積之和。</li><li>$\sum L_i L_j L_k$：所有三三不接觸迴路增益乘積之和（依此類推，正負交替）。</li></ul></li><li><strong>$\Delta_k$（第 $k$ 條前向路徑的餘因子）</strong>：將 $\Delta$ 中，<strong>所有與第 $k$ 條前向路徑 $T_k$ 有接觸（共用節點）的迴路刪除（設為 0）</strong>後所剩下的部分。</li></ul></div></aside>
+<aside class="callout callout-warning"><div class="callout-header"><span class="callout-kicker">CAUTION</span> <span class="callout-heading">常見錯誤提醒</span></div><div class="callout-body"><ol><li>判斷「接觸」與否是看<strong>共用節點（Node）</strong>，不是只看共用支路。</li><li>漏找高階迴路或前向路徑。建議依序從最短路徑／迴路開始列舉。</li></ol></div></aside>
 <figure class="note-figure"><img src="../assets/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%20Ch5_1.jpg" alt="控制系統 Ch5_1.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <hr>
 <h2 id="sec-89">5.6 狀態方程式的訊號流程圖 - Signal-Flow Graphs of State Equations</h2>
@@ -120,7 +129,7 @@ y &amp;= \mathbf{C}_z \mathbf{z} + D_z u
 $$</div>
 <p>其中：</p>
 <ul><li>$\mathbf{A}_z = \mathbf{P}^{-1}\mathbf{A}\mathbf{P}$</li><li>$\mathbf{B}_z = \mathbf{P}^{-1}\mathbf{B}$</li><li>$\mathbf{C}_z = \mathbf{C}\mathbf{P}$</li><li>$D_z = D$</li></ul>
-<div class="callout callout-info"><div class="callout-title"><span>ℹ️</span> 相似變換的不變性（Invariance）</div><div class="callout-body"><p>相似變換不會改變系統的<strong>特徵值（極點）</strong>、<strong>特徵多項式</strong>以及<strong>轉移函數 $T(s)$</strong>。</p></div></div>
+<aside class="callout callout-info"><div class="callout-header"><span class="callout-kicker">OVERVIEW</span> <span class="callout-heading">相似變換的不變性（Invariance）</span></div><div class="callout-body"><p>相似變換不會改變系統的<strong>特徵值（極點）</strong>、<strong>特徵多項式</strong>以及<strong>轉移函數 $T(s)$</strong>。</p></div></aside>
 <h3 id="sec-172">2. 系統對角化 - Diagonalizing a System Matrix</h3>
 <p>若系統矩陣 $\mathbf{A}$ 有 $n$ 個線性獨立的特徵向量 $\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n$（對應特徵值 $\lambda_1, \lambda_2, \dots, \lambda_n$），則取轉換矩陣為：</p>
 <div class="math-block">$$
@@ -133,8 +142,10 @@ $$</div>
 <hr>
 <h2 id="sec-188">本章核心重點總整理 - Chapter 5 Summary</h2>
 <p>彙整方塊圖化簡與移動規則、狀態空間四種標準型實現，以及相似變換與對角化的核心解題心法：</p>
-<figure class="note-figure"><img src="../assets/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%20Ch5_2.jpg" alt="控制系統 Ch5_2.jpg" loading="lazy" onclick="openLightbox(this)"></figure><div class="pager"><div><a href="ch4.html">← Ch 4 時域響應</a></div><div></div></div>
+<figure class="note-figure"><img src="../assets/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%20Ch5_2.jpg" alt="控制系統 Ch5_2.jpg" loading="lazy" onclick="openLightbox(this)"></figure><nav class="pager" aria-label="章節切換"><a href="ch4.html"><span class="pager-lbl">Previous · Ch 4</span><span class="pager-title">時域響應</span></a><div></div></nav>
     </main>
+
+    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">5.2 方塊圖化簡</a><a class="toc-link toc-d1" href="#sec-11">1. 基本拓撲結構</a><a class="toc-link toc-d1" href="#sec-29">2. 方塊移動等效規則</a><a class="toc-link toc-d0" href="#sec-43">5.3 回授系統分析與設計</a><a class="toc-link toc-d0" href="#sec-55">5.4 &amp; 5.5 訊號流程圖與梅森公式</a><a class="toc-link toc-d1" href="#sec-59">1. 訊號流程圖基本概念</a><a class="toc-link toc-d1" href="#sec-64">2. 梅森公式</a><a class="toc-link toc-d0" href="#sec-89">5.6 狀態方程式的訊號流程圖</a><a class="toc-link toc-d0" href="#sec-100">5.7 狀態空間的其他標準型</a><a class="toc-link toc-d1" href="#sec-104">1. 串聯型</a><a class="toc-link toc-d1" href="#sec-114">2. 並聯型</a><a class="toc-link toc-d1" href="#sec-125">3. 控制器標準型</a><a class="toc-link toc-d1" href="#sec-132">4. 觀測器標準型</a><a class="toc-link toc-d0" href="#sec-141">5.8 相似變換</a><a class="toc-link toc-d1" href="#sec-145">1. 變換公式</a><a class="toc-link toc-d1" href="#sec-172">2. 系統對角化</a><a class="toc-link toc-d0" href="#sec-188">本章核心重點總整理</a></nav></aside>
   </div>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -143,17 +154,14 @@ $$</div>
 
   <script>
     (function() {
-      const saved = localStorage.getItem('theme');
-      if (saved === 'dark') {
+      if (localStorage.getItem('theme') === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
-        document.getElementById('themeBtn').textContent = '☀️';
       }
     })();
     function toggleTheme() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
-      document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
     }
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
@@ -167,6 +175,21 @@ $$</div>
       document.getElementById('lightbox').classList.remove('open');
     }
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Subtle scrollspy for On This Page TOC
+    (function() {
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if (!links.length) return;
+      const targets = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+      const onScroll = () => {
+        const y = window.scrollY + 110;
+        let current = targets[0];
+        for (const el of targets) { if (el.offsetTop <= y) current = el; }
+        links.forEach(l => l.classList.toggle('active', current && l.getAttribute('href') === '#' + current.id));
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
   </script>
 </body>
 </html>

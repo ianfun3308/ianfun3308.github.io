@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>電磁學 Ch 4 靜電學 — 工程學科筆記</title>
+  <title>電磁學 Ch 4 — 靜電學 — Course Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -18,38 +21,46 @@
 </head>
 <body>
   <header class="topbar">
-    <button class="menu-btn" onclick="toggleSidebar()" aria-label="開啟選單">☰</button>
-    <a class="brand" href="../index.html">📘 電磁學 &amp; 控制系統筆記</a>
-    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" aria-label="切換深淺色">🌙</button>
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" onclick="toggleSidebar()" aria-label="開啟目錄"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <a class="brand" href="../index.html">
+        <span class="brand-main">Electrical Engineering Notes</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">電磁學與控制系統</span>
+      </a>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" aria-label="切換深淺色主題" title="切換深淺色主題"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg></button>
+    </div>
   </header>
 
-  <div class="layout">
+  <div class="shell">
     <aside class="sidebar" id="sidebar">
-      <nav><a class="nav-home " href="../index.html">🏠 首頁總覽</a>
-<div class="nav-group"><div class="nav-group-title">⚡ 電磁學</div>
-<a class="nav-link " href="../em/ch1.html"><span class="ch-badge">Ch 1</span>波動與電磁學基礎</a>
-<a class="nav-link " href="../em/ch2.html"><span class="ch-badge">Ch 2</span>傳輸線</a>
-<a class="nav-link " href="../em/ch3.html"><span class="ch-badge">Ch 3</span>向量分析</a>
-<a class="nav-link active" href="../em/ch4.html"><span class="ch-badge">Ch 4</span>靜電學</a>
-<a class="nav-link " href="../em/ch5.html"><span class="ch-badge">Ch 5</span>靜磁學</a>
+      <nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">電磁學<span class="nav-group-en">Electromagnetics</span></div>
+<a class="nav-link " href="../em/ch1.html"><span class="ch-num">01</span><span>波動與電磁學基礎</span></a>
+<a class="nav-link " href="../em/ch2.html"><span class="ch-num">02</span><span>傳輸線</span></a>
+<a class="nav-link " href="../em/ch3.html"><span class="ch-num">03</span><span>向量分析</span></a>
+<a class="nav-link active" href="../em/ch4.html"><span class="ch-num">04</span><span>靜電學</span></a>
+<a class="nav-link " href="../em/ch5.html"><span class="ch-num">05</span><span>靜磁學</span></a>
 </div>
-<div class="nav-group"><div class="nav-group-title">🎛️ 控制系統</div>
-<a class="nav-link " href="../cs/ch1.html"><span class="ch-badge">Ch 1</span>緒論</a>
-<a class="nav-link " href="../cs/ch2.html"><span class="ch-badge">Ch 2</span>頻域與狀態空間建模</a>
-<a class="nav-link " href="../cs/ch4.html"><span class="ch-badge">Ch 4</span>時域響應</a>
-<a class="nav-link " href="../cs/ch5.html"><span class="ch-badge">Ch 5</span>系統化簡</a>
+<div class="nav-group"><div class="nav-group-title">控制系統<span class="nav-group-en">Control Systems</span></div>
+<a class="nav-link " href="../cs/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
+<a class="nav-link " href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域與狀態空間建模</span></a>
+<a class="nav-link " href="../cs/ch4.html"><span class="ch-num">04</span><span>時域響應</span></a>
+<a class="nav-link " href="../cs/ch5.html"><span class="ch-num">05</span><span>系統化簡</span></a>
 </div></nav>
     </aside>
     <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
-    <main class="content ">
-      <h1 id="sec-0">Chapter 4：靜電學 - Electrostatics</h1>
-<figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_1.png" alt="電磁學 Ch4_1.png" loading="lazy" onclick="openLightbox(this)"></figure>
+
+    <main class="manuscript">
+      <header class="article-header"><div class="article-kicker">Electromagnetics · Chapter 4</div><h1>靜電學</h1><p class="article-subtitle">Electrostatics</p><div class="article-meta"><span>課程：電磁學 (EE-EM)</span><span>更新日期：2026-12-24</span></div></header><figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_1.png" alt="電磁學 Ch4_1.png" loading="lazy" onclick="openLightbox(this)"></figure>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_2.png" alt="電磁學 Ch4_2.png" loading="lazy" onclick="openLightbox(this)"></figure>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_3.jpg" alt="電磁學 Ch4_3.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_4.jpg" alt="電磁學 Ch4_4.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_5.jpg" alt="電磁學 Ch4_5.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
-<figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_6.jpg" alt="電磁學 Ch4_6.jpg" loading="lazy" onclick="openLightbox(this)"></figure><div class="pager"><div><a href="ch3.html">← Ch 3 向量分析</a></div><div><a href="ch5.html">Ch 5 靜磁學 →</a></div></div>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_6.jpg" alt="電磁學 Ch4_6.jpg" loading="lazy" onclick="openLightbox(this)"></figure><nav class="pager" aria-label="章節切換"><a href="ch3.html"><span class="pager-lbl">Previous · Ch 3</span><span class="pager-title">向量分析</span></a><a class="pager-next" href="ch5.html"><span class="pager-lbl">Next · Ch 5</span><span class="pager-title">靜磁學</span></a></nav>
     </main>
+
+    
   </div>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -58,17 +69,14 @@
 
   <script>
     (function() {
-      const saved = localStorage.getItem('theme');
-      if (saved === 'dark') {
+      if (localStorage.getItem('theme') === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
-        document.getElementById('themeBtn').textContent = '☀️';
       }
     })();
     function toggleTheme() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
-      document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
     }
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
@@ -82,6 +90,21 @@
       document.getElementById('lightbox').classList.remove('open');
     }
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Subtle scrollspy for On This Page TOC
+    (function() {
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if (!links.length) return;
+      const targets = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+      const onScroll = () => {
+        const y = window.scrollY + 110;
+        let current = targets[0];
+        for (const el of targets) { if (el.offsetTop <= y) current = el; }
+        links.forEach(l => l.classList.toggle('active', current && l.getAttribute('href') === '#' + current.id));
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
   </script>
 </body>
 </html>

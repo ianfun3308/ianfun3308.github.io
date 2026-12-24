@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Static site generator for Obsidian Electromagnetism & Control Systems notes."""
+"""Static site generator for Obsidian Electromagnetism & Control Systems notes.
+Styled after academic publications (Manubot / Booktabs typography)."""
 
 import html
 import os
 import re
 import shutil
+from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
@@ -17,40 +19,38 @@ ASSETS_DIR = OUT_DIR / "assets"
 COURSES = [
     {
         "id": "em",
+        "code": "EE-EM",
         "name": "電磁學",
         "en": "Electromagnetics",
-        "icon": "⚡",
-        "accent": "#0d9488",
-        "desc": "波動基礎、傳輸線、向量分析、靜電學與靜磁學完整圖文筆記。",
+        "desc": "波動基礎、傳輸線理論、向量分析、靜電學與靜磁學核心推導與圖解整理。",
         "chapters": [
-            ("ch1", "Ch 1", "波動與電磁學基礎", VAULT_STUDY / "電磁學" / "電磁學 Ch1.md"),
-            ("ch2", "Ch 2", "傳輸線", VAULT_STUDY / "電磁學" / "電磁學 Ch2.md"),
-            ("ch3", "Ch 3", "向量分析", VAULT_STUDY / "電磁學" / "電磁學 Ch3.md"),
-            ("ch4", "Ch 4", "靜電學", VAULT_STUDY / "電磁學" / "電磁學 Ch4.md"),
-            ("ch5", "Ch 5", "靜磁學", VAULT_STUDY / "電磁學" / "電磁學 Ch5.md"),
+            ("ch1", "01", "波動與電磁學基礎", "Waves and Electromagnetics Basics", VAULT_STUDY / "電磁學" / "電磁學 Ch1.md"),
+            ("ch2", "02", "傳輸線", "Transmission Lines", VAULT_STUDY / "電磁學" / "電磁學 Ch2.md"),
+            ("ch3", "03", "向量分析", "Vector Analysis", VAULT_STUDY / "電磁學" / "電磁學 Ch3.md"),
+            ("ch4", "04", "靜電學", "Electrostatics", VAULT_STUDY / "電磁學" / "電磁學 Ch4.md"),
+            ("ch5", "05", "靜磁學", "Magnetostatics", VAULT_STUDY / "電磁學" / "電磁學 Ch5.md"),
         ],
     },
     {
         "id": "cs",
+        "code": "EE-CS",
         "name": "控制系統",
         "en": "Control Systems",
-        "icon": "🎛️",
-        "accent": "#2563eb",
-        "desc": "系統建模、頻域與狀態空間、時域響應與方塊圖系統化簡。",
+        "desc": "線性非時變系統建模、頻域與狀態空間表示法、時域響應分析與方塊圖系統化簡。",
         "chapters": [
-            ("ch1", "Ch 1", "緒論", VAULT_STUDY / "控制系統" / "控制系統 Ch1.md"),
-            ("ch2", "Ch 2", "頻域與狀態空間建模", VAULT_STUDY / "控制系統" / "控制系統 Ch2.md"),
-            ("ch4", "Ch 4", "時域響應", VAULT_STUDY / "控制系統" / "控制系統 Ch4.md"),
-            ("ch5", "Ch 5", "系統化簡", VAULT_STUDY / "控制系統" / "控制系統 Ch5.md"),
+            ("ch1", "01", "緒論", "Introduction", VAULT_STUDY / "控制系統" / "控制系統 Ch1.md"),
+            ("ch2", "02", "頻域與狀態空間建模", "Frequency Domain & State Space Modeling", VAULT_STUDY / "控制系統" / "控制系統 Ch2.md"),
+            ("ch4", "04", "時域響應", "Time Response", VAULT_STUDY / "控制系統" / "控制系統 Ch4.md"),
+            ("ch5", "05", "系統化簡", "Reduction of Multiple Subsystems", VAULT_STUDY / "控制系統" / "控制系統 Ch5.md"),
         ],
     },
 ]
 
 CALLOUT_META = {
-    "info": ("ℹ️", "callout-info"),
-    "tip": ("💡", "callout-tip"),
-    "note": ("📝", "callout-note"),
-    "warning": ("⚠️", "callout-warning"),
+    "info": ("OVERVIEW", "callout-info"),
+    "tip": ("KEY POINT", "callout-tip"),
+    "note": ("REMARK", "callout-note"),
+    "warning": ("CAUTION", "callout-warning"),
 }
 
 HIGHLIGHT_MAP = {
@@ -63,6 +63,13 @@ HIGHLIGHT_MAP = {
 }
 
 
+def strip_obsidian_markup(text: str) -> str:
+    text = re.sub(r"==[🔴🟢🟡🔵🟠🟣]?(.*?)==", r"\1", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
+    text = re.sub(r"`([^`]+)`", r"\1", text)
+    return text.strip()
+
+
 def convert_inline(text: str, asset_prefix: str, copied_assets: set) -> str:
     """Convert inline Markdown + Obsidian syntax while protecting LaTeX & inline code."""
     placeholders = []
@@ -72,25 +79,21 @@ def convert_inline(text: str, asset_prefix: str, copied_assets: set) -> str:
         placeholders.append(rendered)
         return f"\x00PH{idx}\x00"
 
-    # 1. Inline code
     def repl_code(m):
         return store(f"<code>{html.escape(m.group(1))}</code>")
 
     text = re.sub(r"`([^`]+)`", repl_code, text)
 
-    # 2. Display math inside a line (e.g. inside callouts or lists)
     def repl_dmath(m):
         return store(f'<div class="math-block">$${html.escape(m.group(1))} $$</div>')
 
     text = re.sub(r"\$\$(.+?)\$\$", repl_dmath, text)
 
-    # 3. Inline math $...$
     def repl_imath(m):
         return store(f"${html.escape(m.group(1))}$")
 
     text = re.sub(r"(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)", repl_imath, text)
 
-    # 4. Obsidian image embeds ![[file.png]] or ![[file.png|300]]
     def repl_img(m):
         raw = m.group(1)
         parts = raw.split("|", 1)
@@ -110,12 +113,10 @@ def convert_inline(text: str, asset_prefix: str, copied_assets: set) -> str:
 
     text = re.sub(r"!\[\[([^\]]+)\]\]", repl_img, text)
 
-    # 5. Allow <br> tags inside tables before escaping
     text = text.replace("<br>", "\x00BR\x00").replace("<br/>", "\x00BR\x00")
     text = html.escape(text)
     text = text.replace("\x00BR\x00", "<br>")
 
-    # 6. Obsidian highlights ==🔴text== or ==text==
     def repl_hl(m):
         body = m.group(1)
         cls = "hl-default"
@@ -127,21 +128,19 @@ def convert_inline(text: str, asset_prefix: str, copied_assets: set) -> str:
         return f'<mark class="{cls}">{body}</mark>'
 
     text = re.sub(r"==(.+?)==", repl_hl, text)
-
-    # 7. Bold and italic
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", text)
 
-    # 8. Restore placeholders
     for idx, val in enumerate(placeholders):
         text = text.replace(f"\x00PH{idx}\x00", val)
     return text
 
 
-def md_to_html(md_text: str, asset_prefix: str, copied_assets: set) -> tuple[str, str]:
-    """Convert an Obsidian Markdown note to (page_title, body_html)."""
+def md_to_html(md_text: str, asset_prefix: str, copied_assets: set, collect_toc: bool = True):
+    """Convert an Obsidian Markdown note to (page_title, body_html, toc_items)."""
     lines = md_text.replace("\r\n", "\n").split("\n")
     page_title = ""
+    toc_items = []
     out = []
     i = 0
     n = len(lines)
@@ -150,12 +149,10 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set) -> tuple[str
         line = lines[i]
         stripped = line.strip()
 
-        # Blank line
         if not stripped:
             i += 1
             continue
 
-        # Fenced code block
         if stripped.startswith("```"):
             lang = stripped[3:].strip()
             code_lines = []
@@ -163,12 +160,11 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set) -> tuple[str
             while i < n and not lines[i].strip().startswith("```"):
                 code_lines.append(lines[i])
                 i += 1
-            i += 1  # skip closing ```
+            i += 1
             cls = f' class="language-{html.escape(lang)}"' if lang else ""
             out.append(f"<pre><code{cls}>{html.escape(chr(10).join(code_lines))}</code></pre>")
             continue
 
-        # Multi-line display math $$ ... $$
         if stripped == "$$":
             math_lines = []
             i += 1
@@ -179,33 +175,36 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set) -> tuple[str
             out.append(f'<div class="math-block">$$\n{html.escape(chr(10).join(math_lines))}\n$$</div>')
             continue
 
-        # Single-line display math $$...$$
         if stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4:
             inner = stripped[2:-2].strip()
             out.append(f'<div class="math-block">$${html.escape(inner)}$$</div>')
             i += 1
             continue
 
-        # Horizontal rule
         if re.fullmatch(r"[-*_]{3,}", stripped):
             out.append("<hr>")
             i += 1
             continue
 
-        # Headings
         m_h = re.match(r"^(#{1,6})\s+(.*)$", stripped)
         if m_h:
             level = len(m_h.group(1))
             raw_title = m_h.group(2).strip()
+            plain = strip_obsidian_markup(raw_title)
             if level == 1 and not page_title:
-                page_title = re.sub(r"==[🔴🟢🟡🔵🟠🟣]?(.*?)==", r"\1", raw_title)
+                page_title = plain
+                # H1 is rendered in the academic article header, skip duplicate H1 in body
+                i += 1
+                continue
             rendered = convert_inline(raw_title, asset_prefix, copied_assets)
             slug = f"sec-{i}"
+            if collect_toc and level in (2, 3, 4):
+                short_label = plain.split(" - ")[0].strip()
+                toc_items.append((level, slug, short_label))
             out.append(f'<h{level} id="{slug}">{rendered}</h{level}>')
             i += 1
             continue
 
-        # Obsidian Callout or Blockquote
         if stripped.startswith(">"):
             bq_lines = []
             while i < n and lines[i].strip().startswith(">"):
@@ -214,21 +213,21 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set) -> tuple[str
             m_call = re.match(r"^\[!([a-zA-Z]+)\][-+]?\s*(.*)$", bq_lines[0])
             if m_call:
                 ctype = m_call.group(1).lower()
-                ctitle = m_call.group(2).strip() or ctype.capitalize()
-                icon, cls = CALLOUT_META.get(ctype, ("📌", "callout-note"))
-                _, inner_html = md_to_html("\n".join(bq_lines[1:]), asset_prefix, copied_assets)
+                ctitle = m_call.group(2).strip()
+                kicker, cls = CALLOUT_META.get(ctype, ("NOTE", "callout-note"))
+                _, inner_html, _ = md_to_html("\n".join(bq_lines[1:]), asset_prefix, copied_assets, collect_toc=False)
+                title_part = f' <span class="callout-heading">{convert_inline(ctitle, asset_prefix, copied_assets)}</span>' if ctitle else ""
                 out.append(
-                    f'<div class="callout {cls}">'
-                    f'<div class="callout-title"><span>{icon}</span> {convert_inline(ctitle, asset_prefix, copied_assets)}</div>'
+                    f'<aside class="callout {cls}">'
+                    f'<div class="callout-header"><span class="callout-kicker">{kicker}</span>{title_part}</div>'
                     f'<div class="callout-body">{inner_html}</div>'
-                    f"</div>"
+                    f"</aside>"
                 )
             else:
-                _, inner_html = md_to_html("\n".join(bq_lines), asset_prefix, copied_assets)
+                _, inner_html, _ = md_to_html("\n".join(bq_lines), asset_prefix, copied_assets, collect_toc=False)
                 out.append(f"<blockquote>{inner_html}</blockquote>")
             continue
 
-        # Markdown Table
         if "|" in stripped and i + 1 < n and re.match(r"^\|?[\s:\-|]+\|?$", lines[i + 1].strip()) and "-" in lines[i + 1]:
             def split_row(r: str) -> list[str]:
                 r = r.strip()
@@ -239,7 +238,7 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set) -> tuple[str
                 return [c.strip() for c in r.split("|")]
 
             headers = split_row(lines[i])
-            i += 2  # skip header + separator
+            i += 2
             rows = []
             while i < n and "|" in lines[i] and lines[i].strip():
                 rows.append(split_row(lines[i]))
@@ -255,7 +254,6 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set) -> tuple[str
             )
             continue
 
-        # Unordered or Ordered List (with indentation support)
         if re.match(r"^(\s*)([-*+]|\d+\.)\s+", line):
             list_lines = []
             while i < n and (
@@ -267,13 +265,11 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set) -> tuple[str
             out.append(render_list(list_lines, asset_prefix, copied_assets))
             continue
 
-        # Standalone image embed line
         if re.fullmatch(r"!\[\[[^\]]+\]\]", stripped):
             out.append(convert_inline(stripped, asset_prefix, copied_assets))
             i += 1
             continue
 
-        # Normal paragraph
         para_lines = [stripped]
         i += 1
         while i < n and lines[i].strip() and not (
@@ -286,18 +282,15 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set) -> tuple[str
             i += 1
         out.append(f"<p>{convert_inline(' '.join(para_lines), asset_prefix, copied_assets)}</p>")
 
-    return page_title, "\n".join(out)
+    return page_title, "\n".join(out), toc_items
 
 
 def render_list(list_lines: list[str], asset_prefix: str, copied_assets: set) -> str:
-    """Render nested ul/ol lists cleanly."""
-    stack = []  # list of (indent, tag)
+    stack = []
     parts = []
-
     for raw in list_lines:
         m = re.match(r"^(\s*)([-*+]|\d+\.)\s+(.*)$", raw)
         if not m:
-            # Continuation line inside current <li> (e.g. indented $$...$$)
             if parts:
                 parts.append(f"<div class='li-cont'>{convert_inline(raw.strip(), asset_prefix, copied_assets)}</div>")
             continue
@@ -331,25 +324,51 @@ def render_list(list_lines: list[str], asset_prefix: str, copied_assets: set) ->
 
 def build_sidebar(root_prefix: str, active_course: str = "", active_ch: str = "") -> str:
     items = [
-        f'<a class="nav-home {"active" if not active_course else ""}" href="{root_prefix}index.html">🏠 首頁總覽</a>'
+        f'<a class="nav-home {"active" if not active_course else ""}" href="{root_prefix}index.html">目錄總覽</a>'
     ]
     for c in COURSES:
-        items.append(f'<div class="nav-group"><div class="nav-group-title">{c["icon"]} {c["name"]}</div>')
-        for slug, num, title, _ in c["chapters"]:
+        items.append(
+            f'<div class="nav-group">'
+            f'<div class="nav-group-title">{c["name"]}<span class="nav-group-en">{c["en"]}</span></div>'
+        )
+        for slug, num, title, _, _ in c["chapters"]:
             active = "active" if (c["id"] == active_course and slug == active_ch) else ""
             href = f'{root_prefix}{c["id"]}/{slug}.html'
-            items.append(f'<a class="nav-link {active}" href="{href}"><span class="ch-badge">{num}</span>{title}</a>')
+            items.append(f'<a class="nav-link {active}" href="{href}"><span class="ch-num">{num}</span><span>{title}</span></a>')
         items.append("</div>")
     return "\n".join(items)
 
 
-def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, is_home: bool = False) -> str:
+def build_toc(toc_items: list[tuple[int, str, str]]) -> str:
+    if not toc_items:
+        return ""
+    min_lvl = min(lvl for lvl, _, _ in toc_items)
+    links = []
+    for lvl, slug, label in toc_items:
+        depth = min(lvl - min_lvl, 2)
+        links.append(f'<a class="toc-link toc-d{depth}" href="#{slug}">{html.escape(label)}</a>')
+    return (
+        '<aside class="toc" aria-label="本頁目錄">'
+        '<div class="toc-title">On this page</div>'
+        f'<nav class="toc-nav">{"".join(links)}</nav>'
+        "</aside>"
+    )
+
+
+MENU_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>'
+THEME_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>'
+
+
+def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, toc_html: str = "") -> str:
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{html.escape(title)} — 工程學科筆記</title>
+  <title>{html.escape(title)} — Course Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{root_prefix}style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -364,19 +383,28 @@ def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, i
 </head>
 <body>
   <header class="topbar">
-    <button class="menu-btn" onclick="toggleSidebar()" aria-label="開啟選單">☰</button>
-    <a class="brand" href="{root_prefix}index.html">📘 電磁學 &amp; 控制系統筆記</a>
-    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" aria-label="切換深淺色">🌙</button>
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" onclick="toggleSidebar()" aria-label="開啟目錄">{MENU_SVG}</button>
+      <a class="brand" href="{root_prefix}index.html">
+        <span class="brand-main">Electrical Engineering Notes</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">電磁學與控制系統</span>
+      </a>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" aria-label="切換深淺色主題" title="切換深淺色主題">{THEME_SVG}</button>
+    </div>
   </header>
 
-  <div class="layout">
+  <div class="shell">
     <aside class="sidebar" id="sidebar">
       <nav>{sidebar_html}</nav>
     </aside>
     <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
-    <main class="content {'home-content' if is_home else ''}">
+
+    <main class="manuscript">
       {main_html}
     </main>
+
+    {toc_html}
   </div>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -385,17 +413,14 @@ def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, i
 
   <script>
     (function() {{
-      const saved = localStorage.getItem('theme');
-      if (saved === 'dark') {{
+      if (localStorage.getItem('theme') === 'dark') {{
         document.documentElement.setAttribute('data-theme', 'dark');
-        document.getElementById('themeBtn').textContent = '☀️';
       }}
     }})();
     function toggleTheme() {{
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
-      document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
     }}
     function toggleSidebar() {{
       document.getElementById('sidebar').classList.toggle('open');
@@ -409,176 +434,409 @@ def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, i
       document.getElementById('lightbox').classList.remove('open');
     }}
     document.addEventListener('keydown', e => {{ if (e.key === 'Escape') closeLightbox(); }});
+
+    // Subtle scrollspy for On This Page TOC
+    (function() {{
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if (!links.length) return;
+      const targets = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+      const onScroll = () => {{
+        const y = window.scrollY + 110;
+        let current = targets[0];
+        for (const el of targets) {{ if (el.offsetTop <= y) current = el; }}
+        links.forEach(l => l.classList.toggle('active', current && l.getAttribute('href') === '#' + current.id));
+      }};
+      window.addEventListener('scroll', onScroll, {{ passive: true }});
+      onScroll();
+    }})();
   </script>
 </body>
 </html>
 """
 
 
-CSS = """/* Clean academic light-mode default + dark-mode toggle */
+CSS = """/* Manubot-inspired academic publication typography & clean paper layout */
 :root {
-  --bg: #f4f6f9;
-  --surface: #ffffff;
-  --surface-alt: #f8fafc;
-  --navy: #1b314b;
-  --text: #1e293b;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --accent: #0d9488;
-  --accent-soft: #e0f2f1;
-  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --bg: #ffffff;
+  --sidebar-bg: #fafafa;
+  --surface-tint: #f7f8fa;
+  --text: #1c2026;
+  --text-strong: #0f1419;
+  --muted: #5c6672;
+  --rule: #e4e7ec;
+  --rule-strong: #1c2026;
+  --accent: #1d4ed8;
+  --accent-muted: #1e40af;
+  --font-serif: "Source Serif 4", "Noto Serif TC", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+
 [data-theme="dark"] {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --surface-alt: #162032;
-  --navy: #0b1524;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --border: #334155;
-  --accent: #2dd4bf;
-  --accent-soft: rgba(45, 212, 191, 0.14);
-  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --bg: #12151a;
+  --sidebar-bg: #171b22;
+  --surface-tint: #1b2029;
+  --text: #dde2ea;
+  --text-strong: #f4f6f9;
+  --muted: #939eac;
+  --rule: #2a313d;
+  --rule-strong: #cbd5e1;
+  --accent: #60a5fa;
+  --accent-muted: #93c5fd;
 }
+
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 18px; }
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.85;
   color: var(--text);
-  line-height: 1.75;
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
+/* Minimal academic header */
 .topbar {
   position: sticky; top: 0; z-index: 40;
-  height: 56px; padding: 0 18px;
-  background: var(--navy); color: #fff;
-  display: flex; align-items: center; gap: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  height: 58px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
 }
-.brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem; flex: 1; }
-.menu-btn, .theme-btn {
-  background: rgba(255,255,255,0.12); color: #fff; border: none;
-  border-radius: 8px; width: 38px; height: 38px; cursor: pointer; font-size: 1.1rem;
+.topbar-inner {
+  height: 100%; padding: 0 24px;
+  display: flex; align-items: center; gap: 14px;
 }
+.brand {
+  display: flex; align-items: baseline; gap: 10px; flex: 1;
+  text-decoration: none; color: var(--text-strong);
+  min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.brand-main { font-family: var(--font-serif); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+.brand-sep { color: var(--rule); font-weight: 400; }
+.brand-sub { color: var(--muted); font-size: 0.88rem; font-weight: 500; }
+
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 6px;
+  background: transparent; border: 1px solid transparent;
+  color: var(--muted); cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.icon-btn:hover { color: var(--text-strong); border-color: var(--rule); background: var(--surface-tint); }
 .menu-btn { display: none; }
-.layout { display: flex; min-height: calc(100vh - 56px); }
+
+/* Three-column editorial shell */
+.shell {
+  display: grid;
+  grid-template-columns: 276px minmax(0, 1fr) 232px;
+  min-height: calc(100vh - 58px);
+}
+
+/* Left navigation sidebar */
 .sidebar {
-  width: 268px; flex-shrink: 0;
-  background: var(--surface); border-right: 1px solid var(--border);
-  padding: 18px 14px; position: sticky; top: 56px; height: calc(100vh - 56px);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--rule);
+  padding: 28px 18px 40px;
+  position: sticky; top: 58px; height: calc(100vh - 58px);
   overflow-y: auto;
 }
-.nav-home, .nav-link {
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px 10px; border-radius: 8px; text-decoration: none;
-  color: var(--text); font-size: 0.93rem; margin-bottom: 3px;
-  transition: background 0.15s;
+.nav-home {
+  display: block; padding: 7px 12px; margin-bottom: 14px;
+  font-size: 0.88rem; font-weight: 600; text-decoration: none;
+  color: var(--muted); border-left: 2px solid transparent;
 }
-.nav-home:hover, .nav-link:hover { background: var(--surface-alt); }
-.nav-home.active, .nav-link.active {
-  background: var(--accent-soft); color: var(--accent); font-weight: 700;
-}
-.nav-group { margin-top: 16px; }
+.nav-home:hover { color: var(--text-strong); }
+.nav-home.active { color: var(--accent); border-left-color: var(--accent); }
+
+.nav-group { margin-top: 22px; }
 .nav-group-title {
-  font-size: 0.82rem; font-weight: 700; text-transform: uppercase;
-  color: var(--muted); padding: 4px 10px; letter-spacing: 0.04em;
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 0 12px 8px; margin-bottom: 6px;
+  font-size: 0.82rem; font-weight: 700; color: var(--text-strong);
+  border-bottom: 1px solid var(--rule);
 }
-.ch-badge {
-  font-size: 0.75rem; font-weight: 700; padding: 1px 7px; border-radius: 6px;
-  background: var(--surface-alt); border: 1px solid var(--border); color: var(--muted);
+.nav-group-en {
+  font-family: var(--font-sans); font-size: 0.68rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
 }
-.nav-link.active .ch-badge { border-color: var(--accent); color: var(--accent); }
-.content {
-  flex: 1; max-width: 960px; margin: 28px auto; padding: 36px 42px;
-  background: var(--surface); border-radius: 16px; box-shadow: var(--shadow);
-  border: 1px solid var(--border); min-width: 0;
+.nav-link {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 7px 12px; margin: 2px 0;
+  font-size: 0.86rem; line-height: 1.45; text-decoration: none;
+  color: var(--muted); border-left: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
 }
-.home-content { background: transparent; border: none; box-shadow: none; padding: 10px 24px; }
-.hero {
-  background: linear-gradient(135deg, #1b314b 0%, #0f4c5c 100%);
-  color: #fff; padding: 40px 36px; border-radius: 18px; margin-bottom: 28px;
-  box-shadow: var(--shadow);
+.nav-link:hover { color: var(--text-strong); }
+.nav-link.active { color: var(--accent); font-weight: 600; border-left-color: var(--accent); }
+.ch-num {
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted);
+  font-variant-numeric: tabular-nums; flex-shrink: 0;
 }
-.hero h1 { margin: 0 0 10px; font-size: 1.9rem; border: none; color: #fff; }
-.hero p { margin: 0; opacity: 0.9; font-size: 1.02rem; }
-.course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
-.course-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 16px; padding: 24px; box-shadow: var(--shadow);
+.nav-link.active .ch-num { color: var(--accent); }
+
+/* Main manuscript column */
+.manuscript {
+  max-width: 880px; width: 100%;
+  margin: 0 auto;
+  padding: 48px 56px 84px;
+  min-width: 0;
 }
-.course-card h2 { margin: 0 0 6px; font-size: 1.35rem; border: none; padding: 0; }
-.course-en { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
-.course-desc { color: var(--muted); font-size: 0.93rem; margin-bottom: 16px; }
-.ch-list { display: flex; flex-direction: column; gap: 8px; }
-.ch-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 14px; border-radius: 10px; text-decoration: none;
-  background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
-  transition: transform 0.12s, border-color 0.15s;
+
+/* Academic article header */
+.article-header {
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
 }
-.ch-item:hover { transform: translateX(3px); border-color: var(--accent); }
-.ch-item .ch-num { font-weight: 700; color: var(--accent); min-width: 46px; }
-h1 { font-size: 1.85rem; margin-top: 0; padding-bottom: 12px; border-bottom: 2px solid var(--border); }
-h2 { font-size: 1.4rem; margin-top: 2.2rem; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--text); }
-h3 { font-size: 1.15rem; margin-top: 1.5rem; }
-h4 { font-size: 1.03rem; margin-top: 1.2rem; }
-hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
-.note-figure { margin: 20px 0; text-align: center; }
-.note-figure img {
-  max-width: 100%; height: auto; border-radius: 12px;
-  border: 1px solid var(--border); box-shadow: var(--shadow); cursor: zoom-in;
+.article-kicker {
+  font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--accent); margin-bottom: 10px;
 }
-.math-block { overflow-x: auto; padding: 6px 0; text-align: center; }
-.table-wrap { overflow-x: auto; margin: 16px 0; }
-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
-th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
-th { background: var(--surface-alt); font-weight: 700; }
-pre {
-  background: var(--surface-alt); border: 1px solid var(--border);
-  padding: 14px 16px; border-radius: 10px; overflow-x: auto;
+.article-header h1 {
+  font-family: var(--font-serif); font-size: 2.1rem; font-weight: 700;
+  line-height: 1.3; letter-spacing: -0.015em;
+  color: var(--text-strong); margin: 0 0 10px;
 }
-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
-p code, li code { background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; }
+.article-subtitle {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 1.05rem; color: var(--muted); margin: 0 0 14px;
+}
+.article-meta {
+  display: flex; flex-wrap: wrap; gap: 18px;
+  font-size: 0.8rem; color: var(--muted);
+}
+
+/* Home editorial layout */
+.home-header {
+  margin-bottom: 44px; padding-bottom: 28px;
+  border-bottom: 2px solid var(--rule-strong);
+}
+.home-kicker {
+  font-family: var(--font-mono); font-size: 0.76rem;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted);
+  margin-bottom: 12px;
+}
+.home-header h1 {
+  font-family: var(--font-serif); font-size: 2.3rem; font-weight: 700;
+  line-height: 1.25; color: var(--text-strong); margin: 0 0 14px;
+}
+.home-abstract {
+  font-size: 1rem; color: var(--muted); max-width: 64ch; margin: 0;
+}
+.course-section { margin-bottom: 48px; }
+.course-section-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding-bottom: 10px; margin-bottom: 10px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.course-section-head h2 {
+  font-family: var(--font-serif); font-size: 1.45rem;
+  margin: 0; padding: 0; border: none; color: var(--text-strong);
+}
+.course-code {
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.course-desc { font-size: 0.92rem; color: var(--muted); margin: 0 0 18px; }
+.chapter-index { list-style: none; padding: 0; margin: 0; }
+.chapter-index li { border-bottom: 1px solid var(--rule); }
+.chapter-index a {
+  display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; gap: 14px;
+  padding: 13px 6px; text-decoration: none; color: var(--text);
+  transition: background 0.12s, color 0.12s;
+}
+.chapter-index a:hover { background: var(--surface-tint); color: var(--accent); }
+.chapter-index .idx-num {
+  font-family: var(--font-mono); font-size: 0.84rem; color: var(--muted);
+}
+.chapter-index .idx-zh { font-weight: 600; font-size: 1rem; }
+.chapter-index .idx-en {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 0.86rem; color: var(--muted);
+}
+
+/* Prose typography */
+h2 {
+  font-family: var(--font-serif); font-size: 1.48rem; font-weight: 700;
+  line-height: 1.35; color: var(--text-strong);
+  margin: 2.5rem 0 0.9rem; padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 76px;
+}
+h3 {
+  font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700;
+  line-height: 1.4; color: var(--text-strong);
+  margin: 1.8rem 0 0.6rem;
+  scroll-margin-top: 76px;
+}
+h4 {
+  font-size: 1.05rem; font-weight: 700; color: var(--text-strong);
+  margin: 1.4rem 0 0.5rem;
+  scroll-margin-top: 76px;
+}
+p { margin: 0 0 1.15rem; }
+ul, ol { margin: 0 0 1.2rem; padding-left: 1.55rem; }
+li { margin-bottom: 0.45rem; }
+li > ul, li > ol { margin-top: 0.4rem; margin-bottom: 0.4rem; }
+strong { color: var(--text-strong); font-weight: 700; }
+hr { border: none; border-top: 1px solid var(--rule); margin: 2.4rem 0; }
+
+/* KaTeX harmonization with 18px CJK */
+.katex { font-size: 1.04em; }
+.math-block { overflow-x: auto; padding: 0.4rem 0; margin: 1rem 0; text-align: center; }
+
+/* Booktabs-style academic tables */
+.table-wrap { overflow-x: auto; margin: 1.6rem 0; }
+table {
+  width: 100%; border-collapse: collapse;
+  font-size: 0.92rem; line-height: 1.65;
+  border-top: 2px solid var(--rule-strong);
+  border-bottom: 2px solid var(--rule-strong);
+}
+thead th {
+  font-weight: 700; color: var(--text-strong);
+  text-align: left; padding: 11px 14px;
+  border-bottom: 1px solid var(--rule-strong);
+  background: transparent;
+}
+tbody td {
+  padding: 10px 14px; vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+tbody tr:last-child td { border-bottom: none; }
+
+/* Academic callout / theorem-style blocks */
 .callout {
-  border-left: 4px solid var(--accent); background: var(--surface-alt);
-  border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 18px 0;
+  margin: 1.6rem 0; padding: 16px 20px;
+  background: var(--surface-tint);
+  border-left: 3px solid var(--muted);
+  border-radius: 0 4px 4px 0;
 }
-.callout-title { font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
-.callout-info { border-left-color: #2563eb; }
-.callout-tip { border-left-color: #0d9488; }
-.callout-note { border-left-color: #6d28d9; }
-.callout-warning { border-left-color: #ea580c; }
+.callout-info { border-left-color: #1d4ed8; }
+.callout-tip { border-left-color: #0f766e; }
+.callout-note { border-left-color: #475569; }
+.callout-warning { border-left-color: #b45309; }
+.callout-header {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-bottom: 8px;
+}
+.callout-kicker {
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.08em; color: var(--muted);
+}
+.callout-heading { font-weight: 700; font-size: 0.95rem; color: var(--text-strong); }
+.callout-body { font-size: 0.94rem; }
 .callout-body > :first-child { margin-top: 0; }
 .callout-body > :last-child { margin-bottom: 0; }
-mark { padding: 1px 5px; border-radius: 4px; color: inherit; }
-.hl-red { background: rgba(239, 68, 68, 0.18); }
-.hl-green { background: rgba(16, 185, 129, 0.2); }
-.hl-yellow, .hl-default { background: rgba(245, 158, 11, 0.24); }
-.hl-blue { background: rgba(59, 130, 246, 0.2); }
-.hl-orange { background: rgba(249, 115, 22, 0.22); }
-.hl-purple { background: rgba(168, 85, 247, 0.2); }
+
+blockquote {
+  margin: 1.4rem 0; padding: 4px 0 4px 18px;
+  border-left: 2px solid var(--rule-strong);
+  color: var(--muted);
+}
+
+/* Understated academic highlights */
+mark { padding: 1px 4px; border-radius: 2px; color: inherit; }
+.hl-red { background: rgba(185, 28, 28, 0.11); border-bottom: 1.5px solid rgba(185, 28, 28, 0.45); }
+.hl-green { background: rgba(15, 118, 110, 0.11); border-bottom: 1.5px solid rgba(15, 118, 110, 0.45); }
+.hl-yellow, .hl-default { background: rgba(202, 138, 4, 0.16); }
+.hl-blue { background: rgba(29, 78, 216, 0.11); }
+.hl-orange { background: rgba(194, 65, 12, 0.12); }
+.hl-purple { background: rgba(109, 40, 217, 0.11); }
+
+/* Code blocks */
+pre {
+  background: var(--surface-tint); border: 1px solid var(--rule);
+  padding: 16px 18px; border-radius: 6px; overflow-x: auto;
+  font-size: 0.85rem; line-height: 1.6;
+}
+code { font-family: var(--font-mono); font-size: 0.86em; }
+p code, li code {
+  background: var(--surface-tint); border: 1px solid var(--rule);
+  padding: 1px 5px; border-radius: 4px;
+}
+
+/* Figures */
+.note-figure { margin: 1.8rem 0; text-align: center; }
+.note-figure img {
+  max-width: 100%; height: auto;
+  border: 1px solid var(--rule); border-radius: 6px;
+  cursor: zoom-in;
+}
+
+/* Right-side On This Page TOC */
+.toc {
+  position: sticky; top: 58px; height: calc(100vh - 58px);
+  overflow-y: auto; padding: 36px 20px 40px 10px;
+}
+.toc-title {
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); margin-bottom: 12px; padding-left: 10px;
+}
+.toc-nav { display: flex; flex-direction: column; border-left: 1px solid var(--rule); }
+.toc-link {
+  font-size: 0.78rem; line-height: 1.45; text-decoration: none;
+  color: var(--muted); padding: 4px 0 4px 12px;
+  border-left: 2px solid transparent; margin-left: -1px;
+}
+.toc-link:hover { color: var(--text-strong); }
+.toc-link.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+.toc-d1 { padding-left: 22px; font-size: 0.75rem; }
+.toc-d2 { padding-left: 32px; font-size: 0.73rem; }
+
+/* Chapter Pager */
 .pager {
-  display: flex; justify-content: space-between; gap: 12px;
-  margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--rule);
 }
 .pager a {
-  padding: 10px 16px; border-radius: 10px; text-decoration: none;
-  background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); font-weight: 600;
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 12px 16px; border: 1px solid var(--rule); border-radius: 6px;
+  text-decoration: none; color: var(--text-strong);
+  transition: border-color 0.15s, background 0.15s;
 }
-.pager a:hover { border-color: var(--accent); color: var(--accent); }
+.pager a:hover { border-color: var(--accent); background: var(--surface-tint); }
+.pager-next { text-align: right; }
+.pager-lbl {
+  font-family: var(--font-mono); font-size: 0.7rem;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+}
+.pager-title { font-size: 0.92rem; font-weight: 600; }
+
+/* Lightbox */
 .lightbox {
   display: none; position: fixed; inset: 0; z-index: 100;
-  background: rgba(0,0,0,0.86); align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+  background: rgba(15, 20, 25, 0.9); align-items: center; justify-content: center;
+  padding: 24px; cursor: zoom-out;
 }
 .lightbox.open { display: flex; }
-.lightbox img { max-width: 96vw; max-height: 94vh; border-radius: 10px; }
-.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 25; }
+.lightbox img { max-width: 96vw; max-height: 94vh; border-radius: 4px; }
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 25; }
+
+/* Responsive breakpoints */
+@media (max-width: 1240px) {
+  .shell { grid-template-columns: 260px minmax(0, 1fr); }
+  .toc { display: none; }
+}
 @media (max-width: 900px) {
-  .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
-  .sidebar { position: fixed; left: -280px; top: 56px; z-index: 30; transition: left 0.2s; }
+  html { font-size: 17px; }
+  .menu-btn { display: inline-flex; }
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: fixed; left: -290px; top: 58px; width: 276px; z-index: 30; transition: left 0.2s; }
   .sidebar.open { left: 0; }
   .overlay.show { display: block; }
-  .content { margin: 12px; padding: 20px 18px; }
+  .manuscript { padding: 28px 22px 64px; }
+  .chapter-index a { grid-template-columns: 36px 1fr; }
+  .chapter-index .idx-en { display: none; }
+  .pager { grid-template-columns: 1fr; }
+  .pager-next { text-align: left; }
 }
 """
 
@@ -586,64 +844,89 @@ mark { padding: 1px 5px; border-radius: 4px; color: inherit; }
 def main():
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     copied_assets: set[str] = set()
+    today = date.today().isoformat()
 
-    # Write CSS & .nojekyll
     (OUT_DIR / "style.css").write_text(CSS, encoding="utf-8")
     (OUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
-    # Build chapter pages
     for c in COURSES:
         cdir = OUT_DIR / c["id"]
         cdir.mkdir(parents=True, exist_ok=True)
         chapters = c["chapters"]
-        for idx, (slug, num, short_title, md_path) in enumerate(chapters):
+        for idx, (slug, num, short_title, en_title, md_path) in enumerate(chapters):
             md_text = md_path.read_text(encoding="utf-8")
-            page_title, body_html = md_to_html(md_text, "../assets/", copied_assets)
+            page_title, body_html, toc_items = md_to_html(md_text, "../assets/", copied_assets)
 
-            prev_link = ""
+            header_html = (
+                '<header class="article-header">'
+                f'<div class="article-kicker">{c["en"]} · Chapter {int(num)}</div>'
+                f'<h1>{html.escape(short_title)}</h1>'
+                f'<p class="article-subtitle">{html.escape(en_title)}</p>'
+                f'<div class="article-meta"><span>課程：{c["name"]} ({c["code"]})</span>'
+                f'<span>更新日期：{today}</span></div>'
+                "</header>"
+            )
+
+            prev_link = "<div></div>"
             if idx > 0:
-                pslug, pnum, ptitle, _ = chapters[idx - 1]
-                prev_link = f'<a href="{pslug}.html">← {pnum} {ptitle}</a>'
-            next_link = ""
+                pslug, pnum, ptitle, _, _ = chapters[idx - 1]
+                prev_link = (
+                    f'<a href="{pslug}.html"><span class="pager-lbl">Previous · Ch {int(pnum)}</span>'
+                    f'<span class="pager-title">{ptitle}</span></a>'
+                )
+            next_link = "<div></div>"
             if idx + 1 < len(chapters):
-                nslug, nnum, ntitle, _ = chapters[idx + 1]
-                next_link = f'<a href="{nslug}.html">{nnum} {ntitle} →</a>'
-            pager = f'<div class="pager"><div>{prev_link}</div><div>{next_link}</div></div>'
+                nslug, nnum, ntitle, _, _ = chapters[idx + 1]
+                next_link = (
+                    f'<a class="pager-next" href="{nslug}.html"><span class="pager-lbl">Next · Ch {int(nnum)}</span>'
+                    f'<span class="pager-title">{ntitle}</span></a>'
+                )
+            pager = f'<nav class="pager" aria-label="章節切換">{prev_link}{next_link}</nav>'
 
             sidebar = build_sidebar("../", c["id"], slug)
-            full_html = wrap_page(f'{c["name"]} {num} {short_title}', "../", sidebar, body_html + pager)
+            toc_html = build_toc(toc_items)
+            full_html = wrap_page(
+                f'{c["name"]} Ch {int(num)} — {short_title}',
+                "../",
+                sidebar,
+                header_html + body_html + pager,
+                toc_html=toc_html,
+            )
             (cdir / f"{slug}.html").write_text(full_html, encoding="utf-8")
 
-    # Copy referenced images
     for fname in sorted(copied_assets):
         shutil.copy2(VAULT_ATTACHMENTS / fname, ASSETS_DIR / fname)
 
-    # Build index.html
-    cards = []
+    sections = []
     for c in COURSES:
-        ch_links = "\n".join(
-            f'<a class="ch-item" href="{c["id"]}/{slug}.html"><span class="ch-num">{num}</span><span>{title}</span></a>'
-            for slug, num, title, _ in c["chapters"]
+        rows = "\n".join(
+            f'<li><a href="{c["id"]}/{slug}.html">'
+            f'<span class="idx-num">{num}</span>'
+            f'<span class="idx-zh">{title}</span>'
+            f'<span class="idx-en">{en_title}</span>'
+            f"</a></li>"
+            for slug, num, title, en_title, _ in c["chapters"]
         )
-        cards.append(
-            f'<section class="course-card">'
-            f'<h2>{c["icon"]} {c["name"]}</h2>'
-            f'<div class="course-en">{c["en"]} · 共 {len(c["chapters"])} 章</div>'
+        sections.append(
+            f'<section class="course-section">'
+            f'<div class="course-section-head"><h2>{c["name"]}</h2><span class="course-code">{c["en"]} · {len(c["chapters"])} Chapters</span></div>'
             f'<p class="course-desc">{c["desc"]}</p>'
-            f'<div class="ch-list">{ch_links}</div>'
+            f'<ul class="chapter-index">{rows}</ul>'
             f"</section>"
         )
+
     home_html = (
-        '<div class="hero">'
-        "<h1>📘 電磁學 &amp; 控制系統筆記</h1>"
-        "<p>收錄大學核心課程重點整理、數學公式推導與精繪觀念圖卡，支援深淺色切換與點擊圖片放大檢視。</p>"
-        "</div>"
-        f'<div class="course-grid">{"".join(cards)}</div>'
+        '<header class="home-header">'
+        '<div class="home-kicker">Open Course Manuscript · Electrical Engineering</div>'
+        "<h1>電磁學與控制系統課程筆記</h1>"
+        '<p class="home-abstract">系統化整理大學電機核心課程之數學推導、物理觀念與圖解對照，提供完整數學公式排版、章節導覽與圖片放大檢視。</p>'
+        "</header>"
+        + "".join(sections)
     )
     (OUT_DIR / "index.html").write_text(
-        wrap_page("首頁", "", build_sidebar(""), home_html, is_home=True), encoding="utf-8"
+        wrap_page("目錄總覽", "", build_sidebar(""), home_html), encoding="utf-8"
     )
-    print(f"Built site in {OUT_DIR}: {sum(len(c['chapters']) for c in COURSES)} chapters, {len(copied_assets)} assets.")
+    print(f"Rebuilt academic site: {sum(len(c['chapters']) for c in COURSES)} chapters, {len(copied_assets)} assets.")
 
 
 if __name__ == "__main__":
