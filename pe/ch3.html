@@ -168,7 +168,7 @@ V_m\sin\omega t &amp; \text{diode on} \\
 (V_m\sin\theta)e^{-\frac{\omega t - \theta}{\omega RC}} &amp; \text{diode off}
 \end{cases}
 $$</div>
-<h3 id="sec-187">6.1 <mark class="hl-yellow">精確方程式 <span class="heading-en">Exact Equations</span></mark></h3>
+<h3 id="sec-187">6.1 精確方程式 <span class="heading-en">Exact Equations</span></h3>
 <ul><li><strong>截止角（Cut-off Angle, $\theta$）</strong>：</li></ul>
 <div class="math-block">$$
   \theta = \boxed{\pi - \tan^{-1}(\omega RC)} \approx \frac{\pi}{2}
@@ -182,7 +182,7 @@ $$</div>
 <div class="math-block">$$
   \Delta V_o = V_{o,\max} - V_{o,\min} = \boxed{V_m(1 - \sin\alpha)}
 $$</div>
-<h3 id="sec-212">6.2 <mark class="hl-yellow">大 $\omega RC$ 近似 - Approximation for Large $\omega RC$</mark></h3>
+<h3 id="sec-212">6.2 大 $\omega RC$ 近似 - Approximation for Large $\omega RC$</h3>
 <div class="math-block">$$
 \Delta V_o \approx \frac{I_o}{fC}
 \approx \frac{V_o}{fRC}
@@ -193,7 +193,7 @@ $$</div>
 <hr>
 <h2 id="sec-224">7. <mark class="hl-red">可控半波整流器 <span class="heading-en">Controlled Half-Wave Rectifier</span></mark></h2>
 <aside class="callout callout-note"><div class="callout-header"><span class="callout-heading">矽控整流器<span class="term-en">（SCR / Thyristor）</span></span></div><div class="callout-body"><p>將一般二極體換成矽控整流器，就從「不可控」變成「可控」，可以動態調整整流器的參數。設從 $\alpha$ 角開始導通。</p></div></aside>
-<h3 id="sec-229">7.1 <mark class="hl-yellow">電阻負載 <span class="heading-en">R Load</span></mark></h3>
+<h3 id="sec-229">7.1 電阻負載 <span class="heading-en">R Load</span></h3>
 <div class="math-block">$$
 \begin{aligned}
 V_o &amp;= \frac{1}{2\pi}\int_\alpha^\pi V_m\sin(\omega t)\,d(\omega t) \\
@@ -206,14 +206,14 @@ V_{rms} &amp;= \sqrt{\frac{1}{2\pi}\int_\alpha^\pi \left[V_m\sin(\omega t)\right
 &amp;= \frac{V_m}{2}\sqrt{1 - \frac{\alpha}{\pi} + \frac{\sin(2\alpha)}{2\pi}}
 \end{aligned}
 $$</div>
-<h3 id="sec-245">7.2 <mark class="hl-yellow">電阻電感負載 <span class="heading-en">RL Load</span></mark></h3>
+<h3 id="sec-245">7.2 電阻電感負載 <span class="heading-en">RL Load</span></h3>
 <div class="math-block">$$
 i(\omega t) = \frac{V_m}{Z}\sin(\omega t - \theta) + A e^{-\omega t/(\omega\tau)}
 $$</div>
 <div class="math-block">$$
 A = \left[-\frac{V_m}{Z}\sin(\alpha - \theta)\right]e^{\alpha/(\omega\tau)}
 $$</div>
-<h3 id="sec-255">7.3 <mark class="hl-yellow">電阻電感含直流源負載 <span class="heading-en">RL-Source Load</span></mark></h3>
+<h3 id="sec-255">7.3 電阻電感含直流源負載 <span class="heading-en">RL-Source Load</span></h3>
 <div class="math-block">$$
 \alpha_{\min} = \sin^{-1}\left(\frac{V_{dc}}{V_m}\right)
 $$</div><nav class="pager" aria-label="章節切換"><a href="ch2.html"><span class="pager-lbl">Previous · Ch 2</span><span class="pager-title">功率計算</span></a><div></div></nav>

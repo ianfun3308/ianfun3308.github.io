@@ -52,14 +52,14 @@
     <main class="manuscript">
       <header class="article-header"><div class="article-kicker">Electromagnetics · Chapter 3</div><h1>向量分析</h1><p class="article-subtitle">Vector Analysis</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>向量分析是電磁學（特別是 Maxwell&#x27;s Equations）的數學基礎。本章核心在於掌握<strong>三大座標系轉換</strong>、<strong>微分算子（梯度、散度、旋度）的物理意義與計算</strong>，以及<strong>三大積分定理</strong>。</p></div></aside>
 <hr>
-<h2 id="sec-7">3.1 向量代數 <span class="heading-en">Vector Algebra</span></h2>
+<h2 id="sec-7">3.1 <mark class="hl-purple">向量代數 <span class="heading-en">Vector Algebra</span></mark></h2>
 <h3 id="sec-9">3.1.1 基本運算 <span class="heading-en">Basic Operations</span></h3>
 <p>設兩向量 $\mathbf{A} = A_x \hat{x} + A_y \hat{y} + A_z \hat{z}$ 與 $\mathbf{B} = B_x \hat{x} + B_y \hat{y} + B_z \hat{z}$：</p>
 <ul><li><strong><mark class="hl-green">內積<span class="term-en">（Dot Product）</span></mark></strong>：結果為純量<div class='li-cont'><div class="math-block">$$\mathbf{A} \cdot \mathbf{B} = AB \cos\theta = A_x B_x + A_y B_y + A_z B_z $$</div></div></li><li><strong><mark class="hl-green">外積<span class="term-en">（Cross Product）</span></mark></strong>：結果為向量，方向遵循右手定則<div class='li-cont'><div class="math-block">$$\mathbf{A} \times \mathbf{B} = \begin{vmatrix} \hat{x} &amp; \hat{y} &amp; \hat{z} \\ A_x &amp; A_y &amp; A_z \\ B_x &amp; B_y &amp; B_z \end{vmatrix} $$</div></div></li></ul>
 <h3 id="sec-18">3.1.2 三重積 <span class="heading-en">Triple Products</span></h3>
 <ul><li><strong>純量三重積</strong>（代表平行六面體體積）：<div class='li-cont'><div class="math-block">$$\mathbf{A} \cdot (\mathbf{B} \times \mathbf{C}) = \mathbf{B} \cdot (\mathbf{C} \times \mathbf{A}) = \mathbf{C} \cdot (\mathbf{A} \times \mathbf{B}) $$</div></div></li><li><strong>向量三重積</strong>（BAC-CAB 公式）：<div class='li-cont'><div class="math-block">$$\mathbf{A} \times (\mathbf{B} \times \mathbf{C}) = \mathbf{B}(\mathbf{A} \cdot \mathbf{C}) - \mathbf{C}(\mathbf{A} \cdot \mathbf{B}) $$</div></div></li></ul>
 <hr>
-<h2 id="sec-27">3.2 向量微積分與微分算子 <span class="heading-en">Vector Calculus</span></h2>
+<h2 id="sec-27">3.2 <mark class="hl-purple">向量微積分與微分算子 <span class="heading-en">Vector Calculus</span></mark></h2>
 <p>在直角座標系中，定義 <strong><mark class="hl-green">Del 算子（$\nabla$）</mark></strong>：</p>
 <div class="math-block">$$
 \nabla = \hat{x}\frac{\partial}{\partial x} + \hat{y}\frac{\partial}{\partial y} + \hat{z}\frac{\partial}{\partial z}
@@ -74,7 +74,7 @@ $$</div>
 <aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">必背兩大零恆等式</span></div><div class="callout-body"><ol><li>任何梯度的旋度恆為零（沿山坡繞一圈回到原點，不會憑空變高，故沒有漩渦）：<div class='li-cont'><div class="math-block">$$\nabla \times (\nabla T) = \mathbf{0} $$</div></div></li><li>任何旋度的散度恆為零（純粹打轉的漩渦沒有起點也沒有終點，淨流出必為 0）：<div class='li-cont'><div class="math-block">$$\nabla \cdot (\nabla \times \mathbf{v}) = 0 $$</div></div></li></ol></div></aside>
 <ul><li><strong>拉普拉斯算子<span class="term-en">（Laplacian）</span></strong>：<div class='li-cont'><div class="math-block">$$\nabla^2 T = \nabla \cdot (\nabla T) = \frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} + \frac{\partial^2 T}{\partial z^2} $$</div></div></li><li><strong>旋度的旋度</strong>：<div class='li-cont'><div class="math-block">$$\nabla \times (\nabla \times \mathbf{v}) = \nabla(\nabla \cdot \mathbf{v}) - \nabla^2 \mathbf{v} $$</div></div></li></ul>
 <hr>
-<h2 id="sec-74">3.3 基本積分定理 <span class="heading-en">Fundamental Theorems</span></h2>
+<h2 id="sec-74">3.3 <mark class="hl-purple">基本積分定理 <span class="heading-en">Fundamental Theorems</span></mark></h2>
 <h3 id="sec-76">3.3.1 梯度基本定理 <span class="heading-en">Fundamental Theorem for Gradients</span></h3>
 <div class="math-block">$$
 \int_{\mathbf{a}}^{\mathbf{b}} (\nabla T) \cdot d\mathbf{l} = T(\mathbf{b}) - T(\mathbf{a})

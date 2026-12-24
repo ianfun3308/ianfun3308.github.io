@@ -50,7 +50,7 @@
     <main class="manuscript">
       <header class="article-header"><div class="article-kicker">Power Electronics · Chapter 2</div><h1>功率計算</h1><p class="article-subtitle">Power Computations</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章整理電力電子分析中常用的功率計算與波形指標，包含<strong>電路元件耗能</strong>、<strong>平均值與有效值<span class="term-en">（DC / RMS）</span></strong>、<strong>有效與視在功率／功率因數</strong>，以及評估非正弦波形品質的 <strong>DF、THD、CF 與 FF</strong>。</p></div></aside>
 <hr>
-<h2 id="sec-7">1. 電路元件耗能 <span class="heading-en">Power in Circuit Elements</span></h2>
+<h2 id="sec-7">1. <mark class="hl-red">電路元件耗能 <span class="heading-en">Power in Circuit Elements</span></mark></h2>
 <ul><li><strong><mark class="hl-yellow">電阻<span class="term-en">（Resistor）</span></mark></strong></li></ul>
 <div class="math-block">$$
   \boxed{\begin{aligned}
@@ -61,7 +61,7 @@
 $$</div>
 <ul><li><strong><mark class="hl-yellow">電容、電感<span class="term-en">（Capacitor and Inductor）</span></mark></strong><div class='li-cont'>理想電容與電感在穩態週期運作時，平均功率為零：它們會在部分時間吸收能量，並在其他時間將能量釋放回電路。這不代表瞬時功率永遠為零。</div></li></ul>
 <hr>
-<h2 id="sec-24">2. 平均值與有效值 <span class="heading-en">Average and RMS Values</span></h2>
+<h2 id="sec-24">2. <mark class="hl-red">平均值與有效值 <span class="heading-en">Average and RMS Values</span></mark></h2>
 <ul><li><strong><mark class="hl-yellow">平均值（Average Value, $\text{DC}$）</mark></strong></li></ul>
 <div class="math-block">$$
   I_{av} = \boxed{\frac{1}{T} \int_0^{T} i(t)\,dt}
@@ -75,7 +75,7 @@ $$</div>
   V_{rms} = \boxed{\sqrt{V_{dc}^2 + V_{ac1,rms}^2 + V_{ac2,rms}^2}}
 $$</div>
 <hr>
-<h2 id="sec-46">3. 功率指標 <span class="heading-en">Power Quantities</span></h2>
+<h2 id="sec-46">3. <mark class="hl-red">功率指標 <span class="heading-en">Power Quantities</span></mark></h2>
 <ul><li><strong><mark class="hl-yellow">有效功率（Active Power, $P$）</mark></strong></li></ul>
 <div class="math-block">$$
   P = \boxed{S \cos\theta} = \boxed{V_{rms} I_{rms} \cos\theta}
@@ -92,7 +92,7 @@ $$</div>
   \text{pf} = \boxed{\frac{P}{S}}
 $$</div>
 <hr>
-<h2 id="sec-72">4. 波形指標 <span class="heading-en">Waveform Factors</span></h2>
+<h2 id="sec-72">4. <mark class="hl-red">波形指標 <span class="heading-en">Waveform Factors</span></mark></h2>
 <ul><li><strong><mark class="hl-yellow">失真因數（Distortion Factor, $\text{DF}$）</mark></strong>：接近 $1$ 最好</li></ul>
 <div class="math-block">$$
   \text{DF} = \boxed{\frac{I_{rms,1}}{I_{rms}}}

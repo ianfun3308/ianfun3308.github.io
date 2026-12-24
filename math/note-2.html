@@ -49,7 +49,7 @@
     <main class="manuscript">
       <header class="article-header"><div class="article-kicker">Engineering Mathematics · Notes</div><h1>工程數學 下</h1><p class="article-subtitle">Engineering Mathematics II</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>工程數學（下）聚焦於<strong>轉換法與正交展開分析</strong>。核心在於掌握<strong>拉普拉斯轉換</strong>（含基本轉換對與性質定理）、<strong>正交函數集概念</strong>、<strong>傅立葉級數（實數與複數形式）</strong>，以及<strong>傅立葉積分與傅立葉轉換</strong>。</p></div></aside>
 <hr>
-<h2 id="sec-7">1. 拉普拉斯轉換 <span class="heading-en">Laplace Transform</span></h2>
+<h2 id="sec-7">1. <mark class="hl-green">拉普拉斯轉換 <span class="heading-en">Laplace Transform</span></mark></h2>
 <h3 id="sec-9">1.1 定義與平移定理 - Definition &amp; Shifting Theorems</h3>
 <p>設 $f(t)$ 在 $[0, \infty)$ 上為<strong>片段連續函數<span class="term-en">（Piecewise Continuous）</span></strong>且具<strong>指數階<span class="term-en">（Exponential Order）</span></strong>，則定義其拉普拉斯轉換與反轉換如下：</p>
 <div class="math-block">$$
@@ -62,7 +62,7 @@ $$</div>
 <h3 id="sec-25">1.2 常用拉普拉斯轉換對 <span class="heading-en">Common Transform Pairs</span></h3>
 <div class="table-wrap"><table><thead><tr><th>時域函數 $f(t)$</th><th>複頻域 $F(s) = \mathcal{L}\{f(t)\}$</th><th>備註</th></tr></thead><tbody><tr><td>$1$（或 $u(t)$）</td><td>$\dfrac{1}{s}$</td><td>單位步階函數</td></tr><tr><td>$e^{at}$</td><td>$\dfrac{1}{s - a}$</td><td>指數函數</td></tr><tr><td>$t^n$</td><td>$\dfrac{\Gamma(n + 1)}{s^{n + 1}} = \dfrac{n!}{s^{n + 1}}$</td><td>$n &gt; -1$（整數時用 $n!$）</td></tr><tr><td>$\sin(at)$</td><td>$\dfrac{a}{s^2 + a^2}$</td><td>正弦函數</td></tr><tr><td>$\cos(at)$</td><td>$\dfrac{s}{s^2 + a^2}$</td><td>餘弦函數</td></tr><tr><td>$\sinh(at)$</td><td>$\dfrac{a}{s^2 - a^2}$</td><td>雙曲正弦</td></tr><tr><td>$\cosh(at)$</td><td>$\dfrac{s}{s^2 - a^2}$</td><td>雙曲餘弦</td></tr></tbody></table></div>
 <hr>
-<h2 id="sec-39">2. 常用三角與雙曲恆等式 - Trigonometric &amp; Hyperbolic Identities</h2>
+<h2 id="sec-39">2. <mark class="hl-green">常用三角與雙曲恆等式 - Trigonometric &amp; Hyperbolic Identities</mark></h2>
 <h3 id="sec-41">2.1 降次公式 <span class="heading-en">Power-Reduction Identities</span></h3>
 <div class="math-block">$$
 \begin{aligned}
@@ -101,7 +101,7 @@ $$</div></li><li><strong>雙曲函數<span class="term-en">（Hyperbolic Functio
 \end{aligned}
 $$</div></li></ul>
 <hr>
-<h2 id="sec-91">3. 正交函數空間 <span class="heading-en">Orthogonal Functions</span></h2>
+<h2 id="sec-91">3. <mark class="hl-green">正交函數空間 <span class="heading-en">Orthogonal Functions</span></mark></h2>
 <h3 id="sec-93">3.1 內積、範數與正交 - Inner Product, Norm &amp; Orthogonality</h3>
 <p>在區間 $[a, b]$ 上，定義實函數 $f_1(x)$ 與 $f_2(x)$ 的基本幾何概念：</p>
 <ul><li><strong><mark class="hl-green">函數的內積<span class="term-en">（Inner Product）</span></mark></strong>：<div class='li-cont'><div class="math-block">$$(f_1, f_2) = \int_a^b f_1(x) f_2(x)\,dx $$</div></div></li><li><strong><mark class="hl-green">函數的範數 / 長度<span class="term-en">（Norm）</span></mark></strong>：衡量函數在區間上的大小<div class='li-cont'><div class="math-block">$$\|f\| = \sqrt{(f, f)} = \sqrt{\int_a^b f^2(x)\,dx} $$</div></div></li><li><strong><mark class="hl-green">正交性<span class="term-en">（Orthogonal）</span></mark></strong>：兩函數在整個區間上彼此互不影響<div class='li-cont'><div class="math-block">$$f_1 \perp f_2 \iff (f_1, f_2) = 0 $$</div></div></li></ul>
@@ -117,7 +117,7 @@ $$</div>
 <p>即可得到<strong>正交規範集<span class="term-en">（Orthonormal Set）</span></strong>。</p>
 <aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">傅立葉級數的基底</span></div><div class="callout-body"><p>三角函數集 $\{1, \sin x, \cos x, \sin(2x), \cos(2x), \dots\}$ 在區間 $[-\pi, \pi]$（或任一長度為 $2\pi$ 的區間）上構成正交函數集，這正是傅立葉級數得以獨立萃取各階係數的根本原因。</p></div></aside>
 <hr>
-<h2 id="sec-125">4. 傅立葉級數 <span class="heading-en">Fourier Series</span></h2>
+<h2 id="sec-125">4. <mark class="hl-green">傅立葉級數 <span class="heading-en">Fourier Series</span></mark></h2>
 <p>適用於週期為 $2p$ 的週期函數 $f(x)$。</p>
 <h3 id="sec-129">4.1 三角形式傅立葉級數 <span class="heading-en">Trigonometric Fourier Series</span></h3>
 <div class="math-block">$$
@@ -141,7 +141,7 @@ $$</div>
 c_n = \frac{1}{2p} \int_{-p}^{p} f(x) \exp\left(-\frac{n\pi}{p} i x\right)\,dx
 $$</div>
 <hr>
-<h2 id="sec-161">5. 傅立葉積分與傅立葉轉換 - Fourier Integral &amp; Transform</h2>
+<h2 id="sec-161">5. <mark class="hl-green">傅立葉積分與傅立葉轉換 - Fourier Integral &amp; Transform</mark></h2>
 <p>當函數不再具有週期性（視為週期 $p \to \infty$ 的極限情況），求和即演變為積分。</p>
 <h3 id="sec-165">5.1 傅立葉積分 <span class="heading-en">Fourier Integral</span></h3>
 <div class="math-block">$$

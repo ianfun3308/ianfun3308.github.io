@@ -52,7 +52,7 @@
     <main class="manuscript">
       <header class="article-header"><div class="article-kicker">Control Systems · Chapter 5</div><h1>系統化簡</h1><p class="article-subtitle">Reduction of Multiple Subsystems</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章探討如何將由多個子系統構成的複雜控制系統化簡為單一等效轉移函數或狀態空間模型。核心涵蓋<strong>方塊圖化簡與移動規則</strong>、<strong>訊號流程圖<span class="term-en">（SFG）</span>與梅森增益公式</strong>、<strong>狀態空間各種標準型</strong>，以及<strong>相似變換與對角化</strong>。</p></div></aside>
 <hr>
-<h2 id="sec-7">5.2 方塊圖化簡 <span class="heading-en">Block Diagrams</span></h2>
+<h2 id="sec-7">5.2 <mark class="hl-blue">方塊圖化簡 <span class="heading-en">Block Diagrams</span></mark></h2>
 <p>方塊圖由四個基本元素構成：<strong>子系統方塊<span class="term-en">（Block）</span></strong>、<strong>訊號線<span class="term-en">（Signal）</span></strong>、<strong>加法點<span class="term-en">（Summing Junction）</span></strong> 與 <strong>分支點<span class="term-en">（Pickoff Point）</span></strong>。</p>
 <h3 id="sec-11">1. 基本拓撲結構 <span class="heading-en">Basic Topologies</span></h3>
 <div class="table-wrap"><table><thead><tr><th>結構名稱</th><th>等效轉移函數 $G_{eq}(s)$</th><th>說明</th></tr></thead><tbody><tr><td><strong>串聯<span class="term-en">（Cascade）</span></strong></td><td>$G_1(s) G_2(s) G_3(s)$</td><td>訊號依序通過各子系統（假設無負載效應）。</td></tr><tr><td><strong>並聯<span class="term-en">（Parallel）</span></strong></td><td>$G_1(s) \pm G_2(s) \pm G_3(s)$</td><td>相同輸入同時進入多個子系統，輸出於加法點匯合。</td></tr><tr><td><strong>負回授<span class="term-en">（Negative Feedback）</span></strong></td><td>$T(s) = \frac{G(s)}{1 + G(s)H(s)}$</td><td>最常見的控制結構，$G(s)$ 為前向路徑，$H(s)$ 為回授路徑。</td></tr><tr><td><strong>正回授<span class="term-en">（Positive Feedback）</span></strong></td><td>$T(s) = \frac{G(s)}{1 - G(s)H(s)}$</td><td>分母為減號，需注意系統穩定性。</td></tr></tbody></table></div>
@@ -67,14 +67,14 @@
 <aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">記憶口訣：<strong><mark class="hl-green">訊號不變原則</mark></strong></span></div><div class="callout-body"><p>移動方塊 $G(s)$ 時，確保所有分支路徑與輸出端的最終訊號與移動前完全相同即可。</p></div></aside>
 <ul><li><strong>將加法點移至方塊 $G(s)$ 之前</strong>：進入加法點的另一路訊號需乘上 $\frac{1}{G(s)}$。</li><li><strong>將加法點移至方塊 $G(s)$ 之後</strong>：進入加法點的另一路訊號需乘上 $G(s)$。</li><li><strong>將分支點移至方塊 $G(s)$ 之前</strong>：分支出去的訊號需乘上 $G(s)$。</li><li><strong>將分支點移至方塊 $G(s)$ 之後</strong>：分支出去的訊號需乘上 $\frac{1}{G(s)}$。</li></ul>
 <hr>
-<h2 id="sec-43">5.3 回授系統分析與設計 <span class="heading-en">Analysis and Design of Feedback Systems</span></h2>
+<h2 id="sec-43">5.3 <mark class="hl-blue">回授系統分析與設計 <span class="heading-en">Analysis and Design of Feedback Systems</span></mark></h2>
 <p>利用閉迴路轉移函數 $T(s) = \frac{G(s)}{1 + G(s)H(s)}$，可以將系統化簡為標準二階系統形式，進而求得暫態響應參數（如 $\xi$、$\omega_n$、$\%OS$、$T_s$、$T_p$）：</p>
 <div class="math-block">$$
 T(s) = \frac{\omega_n^2}{s^2 + 2\xi\omega_n s + \omega_n^2}
 $$</div>
 <ul><li><strong>設計應用</strong>：常透過調整前向增益 $K$（例如 $G(s) = \frac{K}{s(s+a)}$）來改變閉迴路極點位置，以滿足特定的阻尼比 $\xi$ 或安定時間 $T_s$ 規格。</li></ul>
 <hr>
-<h2 id="sec-55">5.4 &amp; 5.5 訊號流程圖與梅森公式 - Signal-Flow Graphs &amp; Mason&#x27;s Rule</h2>
+<h2 id="sec-55">5.4 &amp; 5.5 <mark class="hl-blue">訊號流程圖與梅森公式 - Signal-Flow Graphs &amp; Mason&#x27;s Rule</mark></h2>
 <p>當方塊圖過於複雜時，轉成<strong><mark class="hl-green">訊號流程圖<span class="term-en">（SFG）</span></mark></strong>並套用<strong><mark class="hl-green">梅森增益公式（Mason&#x27;s Gain Formula）</mark></strong>是最快且最不容易出錯的方法。</p>
 <h3 id="sec-59">1. 訊號流程圖基本概念 <span class="heading-en">Basics of Signal-Flow Graphs</span></h3>
 <ul><li><strong>節點<span class="term-en">（Node）</span></strong>：代表系統變數（訊號），相當於方塊圖的加法點與分支點。</li><li><strong>支路<span class="term-en">（Branch）</span></strong>：帶箭頭的線段，上面標示轉移函數（增益），代表訊號的流向與乘積。</li></ul>
@@ -86,11 +86,11 @@ $$</div>
 <aside class="callout callout-warning"><div class="callout-header"><span class="callout-heading">常見錯誤提醒</span></div><div class="callout-body"><ol><li>判斷「接觸」與否是看<strong>共用節點<span class="term-en">（Node）</span></strong>，不是只看共用支路。</li><li>漏找高階迴路或前向路徑。建議依序從最短路徑／迴路開始列舉。</li></ol></div></aside>
 <figure class="note-figure"><img src="../assets/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%20Ch5_1.jpg" alt="控制系統 Ch5_1.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <hr>
-<h2 id="sec-89">5.6 狀態方程式的訊號流程圖 <span class="heading-en">Signal-Flow Graphs of State Equations</span></h2>
+<h2 id="sec-89">5.6 <mark class="hl-blue">狀態方程式的訊號流程圖 <span class="heading-en">Signal-Flow Graphs of State Equations</span></mark></h2>
 <p>將狀態空間方程式 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}u$ 與 $y = \mathbf{C}\mathbf{x} + Du$ 繪製成訊號流程圖的步驟：</p>
 <ol><li>為每個狀態變數 $x_i$ 及其導數 $\dot{x}_i$ 建立節點。</li><li>在 $\dot{x}_i$ 與 $x_i$ 之間連接一條增益為 $\frac{1}{s}$（積分器）的支路。</li><li>根據 $\dot{\mathbf{x}}$ 方程式，從各 $x_j$ 與輸入 $u$ 連接支路（增益為 $a_{ij}$ 與 $b_i$）回到 $\dot{x}_i$。</li><li>根據 $y$ 方程式，從各 $x_i$ 與 $u$ 連接支路（增益為 $c_i$ 與 $D$）至輸出 $y$。</li></ol>
 <hr>
-<h2 id="sec-100">5.7 狀態空間的其他標準型 <span class="heading-en">Alternative Representations in State Space</span></h2>
+<h2 id="sec-100">5.7 <mark class="hl-blue">狀態空間的其他標準型 <span class="heading-en">Alternative Representations in State Space</span></mark></h2>
 <p>同一個轉移函數 $T(s)$ 可以對應到無限多種狀態空間表示法，常見的標準型<span class="term-en">（Canonical Forms）</span>如下：</p>
 <h3 id="sec-104">1. 串聯型 <span class="heading-en">Cascade Form</span></h3>
 <p>將轉移函數分解為一階或二階子系統的<strong>乘積</strong>：</p>
@@ -111,7 +111,7 @@ $$</div>
 <p>可視為控制器標準型的<strong>對偶<span class="term-en">（Dual）</span></strong>形式：</p>
 <ul><li><strong>特徵</strong>：$\mathbf{A}_o = \mathbf{A}_c^T$，$\mathbf{B}_o = \mathbf{C}_c^T$，$\mathbf{C}_o = \mathbf{B}_c^T$。特徵多項式係數出現在 $\mathbf{A}$ 的第一行（或最後一行）。</li><li><strong>用途</strong>：方便進行<strong>狀態觀測器<span class="term-en">（Observer）</span>設計</strong>。</li></ul>
 <hr>
-<h2 id="sec-141">5.8 相似變換 <span class="heading-en">Similarity Transformations</span></h2>
+<h2 id="sec-141">5.8 <mark class="hl-blue">相似變換 <span class="heading-en">Similarity Transformations</span></mark></h2>
 <p>不同的狀態空間表示法之間，可以透過非奇異矩陣<span class="term-en">（Nonsingular Matrix）</span>$\mathbf{P}$ 進行線性變換。</p>
 <h3 id="sec-145">1. 變換公式 <span class="heading-en">Transformation Formulas</span></h3>
 <p>假設原狀態向量 $\mathbf{x}$ 與新狀態向量 $\mathbf{z}$ 的關係為：</p>
@@ -138,7 +138,7 @@ $$</div>
 \mathbf{A}_z = \mathbf{P}^{-1}\mathbf{A}\mathbf{P} = \begin{bmatrix} \lambda_1 &amp; 0 &amp; \cdots &amp; 0 \\ 0 &amp; \lambda_2 &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ 0 &amp; 0 &amp; \cdots &amp; \lambda_n \end{bmatrix}
 $$</div>
 <hr>
-<h2 id="sec-188">本章核心重點總整理 <span class="heading-en">Chapter 5 Summary</span></h2>
+<h2 id="sec-188"><mark class="hl-blue">本章核心重點總整理 <span class="heading-en">Chapter 5 Summary</span></mark></h2>
 <p>彙整方塊圖化簡與移動規則、狀態空間四種標準型實現，以及相似變換與對角化的核心解題心法：</p>
 <figure class="note-figure"><img src="../assets/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%20Ch5_2.jpg" alt="控制系統 Ch5_2.jpg" loading="lazy" onclick="openLightbox(this)"></figure><nav class="pager" aria-label="章節切換"><a href="ch4.html"><span class="pager-lbl">Previous · Ch 4</span><span class="pager-title">時域響應</span></a><div></div></nav>
     </main>

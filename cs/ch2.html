@@ -52,15 +52,15 @@
     <main class="manuscript">
       <header class="article-header"><div class="article-kicker">Control Systems · Chapter 2</div><h1>頻域建模</h1><p class="article-subtitle">Modeling in the Frequency Domain</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>平移與旋轉機械系統的頻域（$s$ 域）元件阻抗、物理直覺，以及三自由度通用矩陣方程式。</p></div></aside>
 <hr>
-<h2 id="sec-7">2.1 平移機械系統元件阻抗 <span class="heading-en">Translational Mechanical Elements</span></h2>
+<h2 id="sec-7">2.1 <mark class="hl-blue">平移機械系統元件阻抗 <span class="heading-en">Translational Mechanical Elements</span></mark></h2>
 <div class="table-wrap"><table><thead><tr><th>元件</th><th>特性</th><th>時域公式</th><th>阻抗 $Z(s)$</th></tr></thead><tbody><tr><td><strong>彈簧<span class="term-en">（Spring）</span></strong></td><td>彈性位能</td><td>$f(t) = K x(t)$（$W = \frac{1}{2} K x^2$）</td><td>$Z = K$</td></tr><tr><td><strong>黏滯阻尼器<span class="term-en">（Viscous Damper）</span></strong></td><td>耗能／摩擦</td><td>$f(t) = f_v v(t)$</td><td>$Z = f_v \cdot s$</td></tr><tr><td><strong>質量塊<span class="term-en">（Mass）</span></strong></td><td>慣性</td><td>$f(t) = M a(t)$（$W = \frac{1}{2} M v^2$）</td><td>$Z = M \cdot s^2$</td></tr></tbody></table></div>
 <hr>
-<h2 id="sec-17">2.2 旋轉機械系統元件阻抗 <span class="heading-en">Rotational Mechanical Elements</span></h2>
+<h2 id="sec-17">2.2 <mark class="hl-blue">旋轉機械系統元件阻抗 <span class="heading-en">Rotational Mechanical Elements</span></mark></h2>
 <div class="table-wrap"><table><thead><tr><th>元件</th><th>特性／對應</th><th>時域公式</th><th>阻抗 $Z(s)$</th><th>符號／單位</th><th>直覺</th></tr></thead><tbody><tr><td><strong>彈簧<span class="term-en">（Spring）</span></strong></td><td>儲能（位能）<br>虎克定律</td><td>$T(t) = K \theta(t)$</td><td>$Z = K$</td><td>$T$：力矩（$\text{N}\cdot\text{m}$）<br>$K$：扭轉剛性<br>$\theta$：角位移（$\text{rad}$）</td><td>扭力彈簧／發條，扭越緊回彈力矩越大</td></tr><tr><td><strong>黏滯阻尼器<span class="term-en">（Viscous Damper）</span></strong></td><td>耗能（熱能）<br>阻力損耗</td><td>$T(t) = D \omega(t)$</td><td>$Z = D \cdot s$</td><td>$T$：阻力矩（$\text{N}\cdot\text{m}$）<br>$D$：阻尼係數<br>$\omega$：角速度（$\text{rad/s}$）</td><td>攪拌蜂蜜／機油，轉越快阻力越大，停下即歸零</td></tr><tr><td><strong>轉動慣性<span class="term-en">（Inertia）</span></strong></td><td>儲能（動能）<br>牛頓第二定律</td><td>$T(t) = J \alpha(t)$</td><td>$Z = J \cdot s^2$</td><td>$T$：力矩（$\text{N}\cdot\text{m}$）<br>$J$：轉動慣量（$\text{kg}\cdot\text{m}^2$）<br>$\alpha$：角加速度（$\text{rad/s}^2$）</td><td>重飛輪<span class="term-en">（Flywheel）</span>，起動難、轉動後動能大</td></tr></tbody></table></div>
 <h3 id="sec-25">平移與旋轉系統對照 <span class="heading-en">Translational vs. Rotational Systems</span></h3>
 <div class="table-wrap"><table><thead><tr><th>項目</th><th>平移</th><th>旋轉</th></tr></thead><tbody><tr><td><strong>力／力矩</strong></td><td>$f(t)$</td><td>$T(t)$</td></tr><tr><td><strong>位移／速度／加速度</strong></td><td>$x(t),\; v(t),\; a(t)$</td><td>$\theta(t),\; \omega(t),\; \alpha(t)$</td></tr><tr><td><strong>彈簧／阻尼／慣性阻抗</strong></td><td>$K,\; f_v s,\; M s^2$</td><td>$K,\; D s,\; J s^2$</td></tr></tbody></table></div>
 <hr>
-<h2 id="sec-35">2.3 三自由度系統的通用矩陣方程式 <span class="heading-en">General Matrix Equation for 3-DOF Systems</span></h2>
+<h2 id="sec-35">2.3 <mark class="hl-blue">三自由度系統的通用矩陣方程式 <span class="heading-en">General Matrix Equation for 3-DOF Systems</span></mark></h2>
 <div class="math-block">$$
 \begin{bmatrix} Z_{11}(s) &amp; -Z_{12}(s) &amp; -Z_{13}(s) \\ -Z_{21}(s) &amp; Z_{22}(s) &amp; -Z_{23}(s) \\ -Z_{31}(s) &amp; -Z_{32}(s) &amp; Z_{33}(s) \end{bmatrix} \begin{bmatrix} X_1(s) \\ X_2(s) \\ X_3(s) \end{bmatrix} = \begin{bmatrix} F_1(s) \\ F_2(s) \\ F_3(s) \end{bmatrix}
 $$</div>

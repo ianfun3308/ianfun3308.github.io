@@ -49,7 +49,7 @@
     <main class="manuscript">
       <header class="article-header"><div class="article-kicker">Engineering Mathematics · Notes</div><h1>工程數學 上</h1><p class="article-subtitle">Engineering Mathematics I</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>工程數學（上）的核心在於求解<strong>二階線性常微分方程<span class="term-en">（ODE）</span></strong>。本章整理從<strong>齊性解（特徵方程）</strong>、<strong>降階法</strong>，到<strong>非齊性特解（待定係數法與參數變異法）</strong>的完整解題架構與關鍵公式。</p></div></aside>
 <hr>
-<h2 id="sec-7">1. 二階線性齊性常微分方程 <span class="heading-en">Second-Order Linear Homogeneous ODE</span></h2>
+<h2 id="sec-7">1. <mark class="hl-green">二階線性齊性常微分方程 <span class="heading-en">Second-Order Linear Homogeneous ODE</span></mark></h2>
 <p>考慮二階常係數線性齊性常微分方程：</p>
 <div class="math-block">$$
 a_2 y&#x27;&#x27; + a_1 y&#x27; + a_0 y = 0 \quad (a_2 \ne 0)
@@ -67,7 +67,7 @@ $$</div>
 <div class="table-wrap"><table><thead><tr><th>判別式條件</th><th>特徵根型態</th><th>齊性通解 $y_h(x)$</th></tr></thead><tbody><tr><td>$a_1^2 - 4a_2 a_0 &gt; 0$</td><td>相異兩實根 $m_1 \ne m_2$</td><td>$y_h = C_1 e^{m_1 x} + C_2 e^{m_2 x}$</td></tr><tr><td>$a_1^2 - 4a_2 a_0 = 0$</td><td>實重根 $m_1 = m_2 = m$</td><td>$y_h = (C_1 + C_2 x) e^{mx}$</td></tr><tr><td>$a_1^2 - 4a_2 a_0 &lt; 0$</td><td>共軛複根 $m = \alpha \pm i\beta$</td><td>$y_h = e^{\alpha x}\big(C_1 \cos(\beta x) + C_2 \sin(\beta x)\big)$</td></tr></tbody></table></div>
 <aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">判讀技巧</span></div><div class="callout-body"><p>面對共軛複根 $m = \alpha \pm i\beta$ 時，實部 $\alpha$ 決定<strong>指數成長或衰減</strong>（包絡線），虛部 $\beta$ 決定<strong>振盪角頻率</strong>；這是控制系統與電路暫態響應（阻尼振盪）的數學基礎。</p></div></aside>
 <hr>
-<h2 id="sec-42">2. 二階線性非齊性常微分方程 <span class="heading-en">Second-Order Linear Non-homogeneous ODE</span></h2>
+<h2 id="sec-42">2. <mark class="hl-green">二階線性非齊性常微分方程 <span class="heading-en">Second-Order Linear Non-homogeneous ODE</span></mark></h2>
 <p>考慮帶有外加輸入項（強迫項）$R(x)$ 的二階線性非齊性方程：</p>
 <div class="math-block">$$
 a_2 y&#x27;&#x27; + a_1 y&#x27; + a_0 y = R(x) \quad (a_2 \ne 0)
@@ -79,7 +79,7 @@ $$</div>
 <ul><li>其中齊性解為兩個線性獨立解的線性組合：<div class='li-cont'><div class="math-block">$$y_h(x) = C_1 y_1(x) + C_2 y_2(x) $$</div></div></li></ul>
 <aside class="callout callout-note"><div class="callout-header"><span class="callout-heading">與控制系統的對應</span></div><div class="callout-body"><p>在線性非時變<span class="term-en">（LTI）</span>系統中，齊性解 $y_h$ 對應由初始條件決定的<strong>自然響應<span class="term-en">（Natural Response）</span></strong>，而特解 $y_p$ 對應由輸入訊號 $R(x)$ 決定的<strong>強制響應<span class="term-en">（Forced Response）</span></strong>。</p></div></aside>
 <hr>
-<h2 id="sec-64">3. 降階法 <span class="heading-en">Reduction of Order</span></h2>
+<h2 id="sec-64">3. <mark class="hl-green">降階法 <span class="heading-en">Reduction of Order</span></mark></h2>
 <p>當二階線性齊性 ODE 為<strong>變係數</strong>形式，且已知一個非零解 $y_1(x)$ 時，可使用<strong><mark class="hl-green">降階法<span class="term-en">（Reduction of Order）</span></mark></strong>構造第二個線性獨立解 $y_2(x)$。</p>
 <h3 id="sec-68">3.1 標準形式與公式 - Standard Form &amp; Formula</h3>
 <p>先將方程化為<strong>標準形式</strong>（首項係數為 $1$）：</p>
@@ -93,7 +93,7 @@ $$</div>
 <ul><li><strong>線性獨立保證</strong>：由上述公式求得的 $y_1$ 與 $y_2$ 滿足朗斯基行列式 $W(y_1, y_2) \ne 0$，因此構成齊性方程的基底。</li></ul>
 <aside class="callout callout-warning"><div class="callout-header"><span class="callout-heading">常見錯誤</span></div><div class="callout-body"><p>代入公式前，務必確認原方程已除以 $y&#x27;&#x27;$ 的係數化為 $y&#x27;&#x27; + p(x)y&#x27; + q(x)y = 0$，不可直接取未標準化前的 $a_1(x)$ 當作 $p(x)$。</p></div></aside>
 <hr>
-<h2 id="sec-89">4. 待定係數法 <span class="heading-en">Method of Undetermined Coefficients</span></h2>
+<h2 id="sec-89">4. <mark class="hl-green">待定係數法 <span class="heading-en">Method of Undetermined Coefficients</span></mark></h2>
 <p>適用於<strong>常係數</strong>線性非齊性 ODE，且強迫項 $R(x)$ 為多項式、指數函數、正餘弦函數或其乘積與線性組合。</p>
 <h3 id="sec-93">4.1 特解假設對照表 <span class="heading-en">Trial Solution Table</span></h3>
 <div class="table-wrap"><table><thead><tr><th>強迫項 $R(x)$</th><th>特解假設 $y_p(x)$</th></tr></thead><tbody><tr><td>$c$（常數）</td><td>$A$</td></tr><tr><td>$c x^n$</td><td>$c_n x^n + c_{n-1} x^{n-1} + \cdots + c_1 x + c_0$</td></tr><tr><td>$e^{ax}$</td><td>$A e^{ax}$</td></tr><tr><td>$\sin(ax)$ 或 $\cos(ax)$</td><td>$A \cos(ax) + B \sin(ax)$</td></tr><tr><td>$e^{ax} \sin(bx)$ 或 $e^{ax} \cos(bx)$</td><td>$e^{ax}\big[A \cos(bx) + B \sin(bx)\big]$</td></tr><tr><td>$e^{ax} x^n$</td><td>$e^{ax}(c_n x^n + c_{n-1} x^{n-1} + \cdots + c_1 x + c_0)$</td></tr><tr><td>$x^n \cos(ax)$ 或 $x^n \sin(ax)$</td><td>$\cos(ax)(A_n x^n + \cdots + A_0) + \sin(ax)(B_n x^n + \cdots + B_0)$</td></tr></tbody></table></div>
@@ -101,7 +101,7 @@ $$</div>
 <h3 id="sec-107">4.2 共振修正 <span class="heading-en">Resonance Modification</span></h3>
 <aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading"><mark class="hl-red">重合處理規則</mark></span></div><div class="callout-body"><p>若所選取的特解假設 $y_p(x)$ 中有任何一項與齊性解 $y_h(x)$ <strong>重合（即本身已是齊性解）</strong>，必須將該組假設乘上 $x^k$，其中 $k$ 為最小的整數（通常為重合重數，常見 $k = 1$ 或 $k = 2$），直到與 $y_h(x)$ 不再有任何重複項為止。</p></div></aside>
 <hr>
-<h2 id="sec-114">5. 參數變異法 <span class="heading-en">Variation of Parameters</span></h2>
+<h2 id="sec-114">5. <mark class="hl-green">參數變異法 <span class="heading-en">Variation of Parameters</span></mark></h2>
 <p>當 ODE 為<strong>變係數</strong>，或強迫項 $R(x)$ 無法使用待定係數法處理（例如 $\tan x$、$\sec x$、$\ln x$、$x^{-1} e^x$）時，可採用通用性更高的<strong><mark class="hl-green">參數變異法<span class="term-en">（Variation of Parameters）</span></mark></strong>。</p>
 <h3 id="sec-118">5.1 朗斯基行列式 <span class="heading-en">Wronskian</span></h3>
 <p>給定齊性解的兩個線性獨立基底 $y_1(x)$ 與 $y_2(x)$，定義朗斯基行列式：</p>

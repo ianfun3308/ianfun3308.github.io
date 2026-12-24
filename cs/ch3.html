@@ -52,14 +52,14 @@
     <main class="manuscript">
       <header class="article-header"><div class="article-kicker">Control Systems · Chapter 3</div><h1>時域建模與狀態空間</h1><p class="article-subtitle">Modeling in the Time Domain</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章從時域切入現代控制理論核心——<strong>狀態空間表示法<span class="term-en">（State-Space Representation, SSR）</span></strong>，包含狀態變數選取原則、電路與機械系統建模、轉移函數與狀態空間的雙向轉換（含相位變數形式與分子多項式拆解），以及非線性系統在平衡點附近的線性化。</p></div></aside>
 <hr>
-<h2 id="sec-7">3.1 狀態空間表示法與核心概念 <span class="heading-en">State-Space Representation</span></h2>
+<h2 id="sec-7">3.1 <mark class="hl-blue">狀態空間表示法與核心概念 <span class="heading-en">State-Space Representation</span></mark></h2>
 <p><strong><mark class="hl-green">狀態空間表示法<span class="term-en">（State-Space Representation, SSR）</span></mark></strong>是現代控制理論的核心工具。它的核心精神是將高階微分方程式拆解為一組<strong>一階聯立微分方程式</strong>，以矩陣形式在時域<span class="term-en">（Time Domain）</span>中完整描述系統的內部動態。</p>
 <p>如果把傳統的轉移函數<span class="term-en">（Transfer Function）</span>比喻成只看輸入與輸出的黑盒子，狀態空間則是把盒子打開，清楚呈現系統內部每一個儲能元件在每一瞬間的狀態變化。</p>
 <h3 id="sec-13">核心名詞定義 <span class="heading-en">Key Definitions</span></h3>
 <ul><li><strong>系統變數<span class="term-en">（System Variable）</span></strong>：系統中任何會對輸入或初始條件產生響應的變數。</li><li><strong><mark class="hl-green">狀態變數<span class="term-en">（State Variables）</span></mark></strong>：能夠決定系統未來行為的<strong>最小一組線性獨立</strong>系統變數；只要已知 $t = t_0$ 時的所有狀態變數值與 $t \ge t_0$ 的外部輸入，即可完全決定系統在 $t \ge t_0$ 時所有系統變數的值。</li><li><strong>狀態向量<span class="term-en">（State Vector）</span></strong> $\mathbf{x}(t)$：由所有狀態變數組成的行向量。</li><li><strong>狀態空間<span class="term-en">（State Space）</span></strong>：以 $n$ 個狀態變數為座標軸所張成的 $n$ 維空間。</li></ul>
 <aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">選取狀態變數的兩大原則與 SSR 不唯一性</span></div><div class="callout-body"><ol><li><strong>最小個數原則<span class="term-en">（Minimum Number）</span></strong>：選取足以完整描述系統狀態的最少變數數量（通常等於系統中獨立儲能元件的數量）。</li><li><strong>線性獨立原則<span class="term-en">（Linearly Independent）</span></strong>：各狀態變數彼此不可互相線性組合表示。</li><li><strong>唯一性對照</strong>：同一系統的<strong>微分方程式與轉移函數是唯一的</strong>，但<strong>狀態空間表示法<span class="term-en">（SSR）</span>不是唯一的</strong>（選取不同組狀態變數會得到不同矩陣，但描述同一物理系統）。</li></ol></div></aside>
 <hr>
-<h2 id="sec-27">3.2 標準數學形式與四大矩陣 - Standard Form &amp; System Matrices</h2>
+<h2 id="sec-27">3.2 <mark class="hl-blue">標準數學形式與四大矩陣 - Standard Form &amp; System Matrices</mark></h2>
 <p>對於連續時間線性非時變<span class="term-en">（LTI）</span>系統，狀態空間表示法由兩條矩陣方程式組成：</p>
 <div class="math-block">$$
 \dot{\mathbf{x}}(t) = \mathbf{A}\mathbf{x}(t) + \mathbf{B}\mathbf{u}(t)
@@ -71,13 +71,13 @@ $$</div>
 <p>假設系統有 $n$ 個狀態變數、$r$ 個輸入、$m$ 個輸出：</p>
 <div class="table-wrap"><table><thead><tr><th>符號</th><th>名稱</th><th>維度</th><th>物理與工程意義</th></tr></thead><tbody><tr><td>$\mathbf{x}(t)$</td><td><strong>狀態向量<span class="term-en">（State Vector）</span></strong></td><td>$n \times 1$</td><td>系統內部的核心記憶，包含 $n$ 個狀態變數。</td></tr><tr><td>$\mathbf{u}(t)$</td><td><strong>輸入向量<span class="term-en">（Input Vector）</span></strong></td><td>$r \times 1$</td><td>外部施加的控制訊號或激勵源（如輸入電壓、推力）。</td></tr><tr><td>$\mathbf{y}(t)$</td><td><strong>輸出向量<span class="term-en">（Output Vector）</span></strong></td><td>$m \times 1$</td><td>感興趣或感測器實際測得的物理量。</td></tr><tr><td>$\mathbf{A}$</td><td><strong>系統矩陣<span class="term-en">（System Matrix）</span></strong></td><td>$n \times n$</td><td><strong>決定系統本質特性</strong>；其特徵值<span class="term-en">（Eigenvalues）</span>即系統<strong>極點<span class="term-en">（Poles）</span></strong>，直接決定穩定性。</td></tr><tr><td>$\mathbf{B}$</td><td><strong>輸入矩陣<span class="term-en">（Input Matrix）</span></strong></td><td>$n \times r$</td><td>描述外部輸入對內部狀態的驅動方式（與<strong>可控制性<span class="term-en">（Controllability）</span></strong>相關）。</td></tr><tr><td>$\mathbf{C}$</td><td><strong>輸出矩陣<span class="term-en">（Output Matrix）</span></strong></td><td>$m \times n$</td><td>描述內部狀態如何組合成外部輸出（與<strong>可觀測性<span class="term-en">（Observability）</span></strong>相關）。</td></tr><tr><td>$\mathbf{D}$</td><td><strong>前饋矩陣<span class="term-en">（Feedthrough Matrix）</span></strong></td><td>$m \times r$</td><td>輸入不經內部狀態直接穿透到輸出的比例；多數具慣性的物理系統中 $\mathbf{D} = \mathbf{0}$。</td></tr></tbody></table></div>
 <hr>
-<h2 id="sec-56">3.3 物理系統建立狀態空間步驟 <span class="heading-en">Modeling Physical Systems</span></h2>
+<h2 id="sec-56">3.3 <mark class="hl-blue">物理系統建立狀態空間步驟 <span class="heading-en">Modeling Physical Systems</span></mark></h2>
 <h3 id="sec-58">電路網路 <span class="heading-en">Electrical Networks</span></h3>
 <ol><li>選取所有獨立儲能元件變數作為狀態變數：<strong>電容電壓 $v_C(t)$</strong> 與 <strong>電感電流 $i_L(t)$</strong>。</li><li>寫出各儲能元件的微分關係：$i_C = C\frac{dv_C}{dt}$、$v_L = L\frac{di_L}{dt}$。</li><li>運用 <strong>KCL 與 KVL</strong>（若有相依電源則一併代入其控制關係），將等式右側所有非狀態變數消去，僅保留狀態變數與外部輸入。</li><li>整理成 $\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}\mathbf{u}$ 與所需的輸出方程式 $\mathbf{y} = \mathbf{C}\mathbf{x} + \mathbf{D}\mathbf{u}$。</li></ol>
 <h3 id="sec-65">平移機械系統 <span class="heading-en">Translational Mechanical Systems</span></h3>
 <ol><li>對每個獨立質量塊選取<strong>位移 $x_i(t)$</strong> 與 <strong>速度 $v_i(t)$</strong> 作為狀態變數（如兩質量塊系統選 $x_1, v_1, x_2, v_2$）。</li><li>利用 $\dot{x}_i = v_i$ 與各質量塊的自由體圖（牛頓第二定律 $M_i \dot{v}_i = \sum F$），將加速度以位移、速度與外力表示。</li><li>整理為標準矩陣形式。</li></ol>
 <hr>
-<h2 id="sec-73">3.4 轉移函數轉狀態空間：相位變數形式 <span class="heading-en">Phase Variable Form</span></h2>
+<h2 id="sec-73">3.4 <mark class="hl-blue">轉移函數轉狀態空間：相位變數形式 <span class="heading-en">Phase Variable Form</span></mark></h2>
 <p><strong><mark class="hl-green">相位變數形式<span class="term-en">（Phase Variable Form）</span></mark></strong>是將高階微分方程或轉移函數轉為狀態空間最常用的標準形式，其核心是選取輸出（或中間變數）及其各階導數作為狀態變數。</p>
 <h3 id="sec-77">情況一：分子為常數 <span class="heading-en">Constant Numerator</span></h3>
 <p>假設三階系統的微分方程式為：</p>
@@ -97,7 +97,7 @@ $$</div>
 <div class="math-block">$$T(s) = \frac{X_1(s)}{R(s)} \cdot \frac{C(s)}{X_1(s)} = \left(\frac{1}{s^3 + a_2 s^2 + a_1 s + a_0}\right)\left(b_2 s^2 + b_1 s + b_0\right)$$</div>
 <ol><li><strong>第一方塊（僅含分母）</strong>：依情況一建立狀態方程式，$\mathbf{A}$ 矩陣最後一列為 $[-a_0, -a_1, -a_2]$，$\mathbf{B} = [0, 0, 1]^T$。</li><li><strong>第二方塊（僅含分子）</strong>：反拉氏轉換得 $c(t) = b_2 \ddot{x}_1 + b_1 \dot{x}_1 + b_0 x_1 = b_0 x_1 + b_1 x_2 + b_2 x_3$，故輸出矩陣直接由分子係數由低階到高階讀出：<div class='li-cont'><div class="math-block">$$\mathbf{C} = \begin{bmatrix} b_0 &amp; b_1 &amp; b_2 \end{bmatrix} $$</div></div></li></ol></div></aside>
 <hr>
-<h2 id="sec-108">3.5 狀態空間轉轉移函數 <span class="heading-en">State Space to Transfer Function</span></h2>
+<h2 id="sec-108">3.5 <mark class="hl-blue">狀態空間轉轉移函數 <span class="heading-en">State Space to Transfer Function</span></mark></h2>
 <p>假設初始狀態為零（$\mathbf{x}(0) = \mathbf{0}$），對狀態空間方程式取拉普拉斯轉換<span class="term-en">（Laplace Transform）</span>：</p>
 <ol><li>$s\mathbf{X}(s) = \mathbf{A}\mathbf{X}(s) + \mathbf{B}\mathbf{U}(s) \implies \mathbf{X}(s) = (s\mathbf{I} - \mathbf{A})^{-1}\mathbf{B}\mathbf{U}(s)$</li><li>代入輸出方程式 $\mathbf{Y}(s) = \mathbf{C}\mathbf{X}(s) + \mathbf{D}\mathbf{U}(s)$，即得<strong><mark class="hl-green">轉移函數矩陣</mark></strong>：</li></ol>
 <div class="math-block">$$
@@ -105,7 +105,7 @@ $$</div>
 $$</div>
 <aside class="callout callout-note"><div class="callout-header"><span class="callout-heading">關鍵連結：特徵值即極點</span></div><div class="callout-body"><p>由於反矩陣 $(s\mathbf{I} - \mathbf{A})^{-1} = \frac{\text{adj}(s\mathbf{I} - \mathbf{A})}{\det(s\mathbf{I} - \mathbf{A})}$，轉移函數的分母（特徵多項式）正是 $\det(s\mathbf{I} - \mathbf{A}) = 0$。這直接證明了<strong>系統矩陣 $\mathbf{A}$ 的特徵值<span class="term-en">（Eigenvalues）</span>完全等於轉移函數的極點<span class="term-en">（Poles）</span></strong>。</p></div></aside>
 <hr>
-<h2 id="sec-124">3.6 非線性系統線性化 <span class="heading-en">Linearization</span></h2>
+<h2 id="sec-124">3.6 <mark class="hl-blue">非線性系統線性化 <span class="heading-en">Linearization</span></mark></h2>
 <p>真實物理系統常含非線性項（例如單擺的 $\sin\theta$），可在<strong>平衡點<span class="term-en">（Equilibrium Point）</span></strong>或操作點附近利用泰勒展開式<span class="term-en">（Taylor Series）</span>取一階線性近似，將非線性狀態方程式轉為線性狀態空間模型。</p>
 <ul><li><strong>單擺系統範例<span class="term-en">（Simple Pendulum）</span></strong>：設擺長 $L$、重量 $Mg$、外加力矩 $T$，選狀態變數 $x_1 = \theta$、$x_2 = \dot{\theta}$，非線性狀態方程式為：<div class="math-block">$$
 \dot{x}_1 = x_2, \qquad \dot{x}_2 = -\frac{g}{L}\sin x_1 + \frac{T}{J}
@@ -113,7 +113,7 @@ $$</div></li><li>在垂直平衡點（$x_1 = 0, x_2 = 0$）附近取小角度近
 \begin{bmatrix} \delta\dot{x}_1 \\ \delta\dot{x}_2 \end{bmatrix} = \begin{bmatrix} 0 &amp; 1 \\ -\frac{g}{L} &amp; 0 \end{bmatrix} \begin{bmatrix} \delta x_1 \\ \delta x_2 \end{bmatrix} + \begin{bmatrix} 0 \\ \frac{1}{J} \end{bmatrix} \delta T
 $$</div></li></ul>
 <hr>
-<h2 id="sec-139">3.7 古典控制 vs. 現代控制對照表 <span class="heading-en">Classical vs. Modern Control</span></h2>
+<h2 id="sec-139">3.7 <mark class="hl-blue">古典控制 vs. 現代控制對照表 <span class="heading-en">Classical vs. Modern Control</span></mark></h2>
 <div class="table-wrap"><table><thead><tr><th>比較維度</th><th>轉移函數（古典控制）</th><th>狀態空間表示法（現代控制）</th></tr></thead><tbody><tr><td><strong>分析領域</strong></td><td>頻域／$s$ 域（Laplace 轉換）</td><td>時域（微分方程與線性代數）</td></tr><tr><td><strong>輸入與輸出限制</strong></td><td>適合<strong>單輸入單輸出<span class="term-en">（SISO）</span></strong>；多變數時轉移函數矩陣會極度龐大複雜。</td><td>天生支援<strong>多輸入多輸出<span class="term-en">（MIMO）</span></strong>，矩陣維度擴大但公式結構完全不變。</td></tr><tr><td><strong>初始條件</strong></td><td>必須假設所有初始狀態為 $0$。</td><td>可直接將初始條件 $\mathbf{x}(0)$ 代入求解。</td></tr><tr><td><strong>系統限制</strong></td><td>僅限於線性非時變<span class="term-en">（LTI）</span>系統。</td><td>可擴展至<strong>時變系統</strong>（$\mathbf{A}(t)$）與<strong>非線性系統</strong>（$\dot{\mathbf{x}} = f(\mathbf{x}, \mathbf{u})$）。</td></tr><tr><td><strong>內部透明度</strong></td><td>黑盒子視角，若發生極零點對消<span class="term-en">（Pole-Zero Cancellation）</span>，會看不見內部的潛在不穩定。</td><td>透明視角，完整保留內部所有狀態的動態，可分析可控制性與可觀測性。</td></tr><tr><td><strong>電腦實現</strong></td><td>較不直觀，需先轉回差分方程。</td><td>矩陣形式極度適合電腦數值積分、離散化與微控制器實作（如卡爾曼濾波器、LQR 控制）。</td></tr></tbody></table></div><nav class="pager" aria-label="章節切換"><a href="ch2.html"><span class="pager-lbl">Previous · Ch 2</span><span class="pager-title">頻域建模</span></a><a class="pager-next" href="ch4.html"><span class="pager-lbl">Next · Ch 4</span><span class="pager-title">時域響應</span></a></nav>
     </main>
 

@@ -52,7 +52,7 @@
     <main class="manuscript">
       <header class="article-header"><div class="article-kicker">Electromagnetics · Chapter 5</div><h1>靜磁學</h1><p class="article-subtitle">Magnetostatics</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>靜磁學研究穩定電流（$\frac{\partial}{\partial t} = 0$）產生的磁場，核心包含<strong>磁力與磁力矩</strong>、<strong>必歐-沙伐定律與安培定律求場</strong>、<strong>磁向量位勢與磁場邊界條件</strong>、<strong>磁性材料特性</strong>，以及<strong>電感與磁能</strong>（並可與第四章靜電學對偶記憶）。</p></div></aside>
 <hr>
-<h2 id="sec-7">5.1 磁力與磁力矩 <span class="heading-en">Magnetic Forces and Torques</span></h2>
+<h2 id="sec-7">5.1 <mark class="hl-purple">磁力與磁力矩 <span class="heading-en">Magnetic Forces and Torques</span></mark></h2>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch5_1.jpg" alt="電磁學 Ch5_1.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <h3 id="sec-11">5.1.1 勞侖茲力 <span class="heading-en">Lorentz Force</span></h3>
 <p>帶電量 $q$ 的粒子以速度 $\mathbf{u}$ 通過同時存在電場 $\mathbf{E}$ 與磁通密度 $\mathbf{B}$ 的區域時，所受的總力為<strong><mark class="hl-green">勞侖茲力<span class="term-en">（Lorentz Force）</span></mark></strong>：</p>
@@ -84,7 +84,7 @@ $$</div>
 $$</div>
 <ul><li>大小：$T = N I A B \sin\theta$（$\theta$ 為 $\hat{\mathbf{n}}$ 與 $\mathbf{B}$ 之間的夾角）。</li><li>穩定平衡位置：當 $\mathbf{m}$ 與 $\mathbf{B}$ 同向（$\theta = 0^\circ$）時，力矩為零且系統位能最低。</li></ul>
 <hr>
-<h2 id="sec-63">5.2 必歐-沙伐定律 - The Biot–Savart Law</h2>
+<h2 id="sec-63">5.2 <mark class="hl-purple">必歐-沙伐定律 - The Biot–Savart Law</mark></h2>
 <p>必歐-沙伐定律用來直接計算任意電流分布所產生的磁場強度 $\mathbf{H}$（$\text{A/m}$）與磁通密度 $\mathbf{B}$（$\text{T}$），在靜磁學中的地位等同於靜電學的庫侖定律。</p>
 <p>對於攜帶電流 $I$ 的微元導線 $d\mathbf{l}$，在距離向量為 $\mathbf{R} = R\hat{\mathbf{R}}$（由源點指向觀察點）處所產生的微元磁場為：</p>
 <div class="math-block">$$
@@ -112,7 +112,7 @@ $$</div>
 $$</div>
 <ul><li><strong>同向電流</strong>：互相<strong>吸引<span class="term-en">（Attract）</span></strong>。</li><li><strong>反向電流</strong>：互相<strong>排斥<span class="term-en">（Repel）</span></strong>。</li></ul>
 <hr>
-<h2 id="sec-123">5.3 靜磁學的馬克士威方程式 - Maxwell&#x27;s Magnetostatic Equations</h2>
+<h2 id="sec-123">5.3 <mark class="hl-purple">靜磁學的馬克士威方程式 - Maxwell&#x27;s Magnetostatic Equations</mark></h2>
 <p>靜磁學由兩條基本馬克士威方程式所支配，分別描述磁場的散度（源頭特性）與旋度（渦旋特性）：</p>
 <div class="table-wrap"><table><thead><tr><th>定律名稱</th><th>微分形式<span class="term-en">（Differential Form）</span></th><th>積分形式<span class="term-en">（Integral Form）</span></th><th>物理意義</th></tr></thead><tbody><tr><td><strong>高斯磁定律</strong></td><td>$\nabla \cdot \mathbf{B} = 0$</td><td>$\oint_S \mathbf{B} \cdot d\mathbf{s} = 0$</td><td>宇宙中不存在磁單極，磁力線必為封閉迴路</td></tr><tr><td><strong>安培定律</strong></td><td>$\nabla \times \mathbf{H} = \mathbf{J}$</td><td>$\oint_C \mathbf{H} \cdot d\mathbf{l} = I_{\text{enc}}$</td><td>穩定電流是產生渦旋磁場的源頭</td></tr></tbody></table></div>
 <h3 id="sec-132">5.3.1 高斯磁定律 - Gauss&#x27;s Law for Magnetism</h3>
@@ -137,7 +137,7 @@ $$</div>
 <ol><li><strong>半徑為 $a$ 的無限長均勻圓柱導線</strong>（總電流 $I$）：<ul><li>導線內部（$r &lt; a$）：$B_\phi = \frac{\mu_0 I r}{2\pi a^2}$（隨 $r$ 線性增加）</li><li>導線外部（$r \ge a$）：$B_\phi = \frac{\mu_0 I}{2\pi r}$（隨 $1/r$ 遞減）</li></ul></li><li><strong>無限大均勻面電流片</strong>（面電流密度 $\mathbf{J}_s$）：<div class='li-cont'><div class="math-block">$$\mathbf{H} = \frac{1}{2} \mathbf{J}_s \times \hat{\mathbf{n}} \quad \left(H = \frac{J_s}{2}\right) $$</div></div><div class='li-cont'>磁場大小與距離電流片的遠近無關。</div></li><li><strong>長螺線管<span class="term-en">（Solenoid）</span></strong>（單位長度匝數 $n = N/l$）：<ul><li>管內近似均勻：$B = \mu n I$；管外近似為 $0$。</li></ul></li><li><strong>環形線圈<span class="term-en">（Toroid）</span></strong>（總匝數 $N$，半徑 $r$）：<ul><li>環內：$B_\phi = \frac{\mu N I}{2\pi r}$；環外為 $0$。</li></ul></li></ol></div></aside>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch5_2.jpg" alt="電磁學 Ch5_2.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <hr>
-<h2 id="sec-177">5.4 磁向量位勢 <span class="heading-en">Vector Magnetic Potential</span></h2>
+<h2 id="sec-177">5.4 <mark class="hl-purple">磁向量位勢 <span class="heading-en">Vector Magnetic Potential</span></mark></h2>
 <p>在靜電學中，因 $\nabla \times \mathbf{E} = \mathbf{0}$，我們引入純量電位 $V$（$\mathbf{E} = -\nabla V$）。 在靜磁學中，因為 $\nabla \cdot \mathbf{B} = 0$，且任意向量場的旋度其散度恆為零（$\nabla \cdot (\nabla \times \mathbf{A}) = 0$），故可定義<strong><mark class="hl-green">磁向量位勢<span class="term-en">（Vector Magnetic Potential）</span></mark></strong> $\mathbf{A}$（單位：$\text{Wb/m}$）：</p>
 <div class="math-block">$$
 \mathbf{B} = \nabla \times \mathbf{A}
@@ -155,7 +155,7 @@ $$</div>
 \Phi = \int_S \mathbf{B} \cdot d\mathbf{s} = \int_S (\nabla \times \mathbf{A}) \cdot d\mathbf{s} = \oint_C \mathbf{A} \cdot d\mathbf{l}
 $$</div>
 <hr>
-<h2 id="sec-206">5.5 材料的磁性 <span class="heading-en">Magnetic Properties of Materials</span></h2>
+<h2 id="sec-206">5.5 <mark class="hl-purple">材料的磁性 <span class="heading-en">Magnetic Properties of Materials</span></mark></h2>
 <p>物質的磁性源自原子內部電子的<strong>軌道角動量<span class="term-en">（Orbital Motion）</span></strong>與<strong>自旋角動量<span class="term-en">（Spin）</span></strong>所產生的微觀磁偶極矩。</p>
 <h3 id="sec-210">5.5.1 磁化強度與本構關係 <span class="heading-en">Magnetization and Constitutive Relation</span></h3>
 <p>定義<strong><mark class="hl-green">磁化向量<span class="term-en">（Magnetization Vector）</span></mark></strong> $\mathbf{M}$（單位：$\text{A/m}$）為單位體積內的淨磁偶極矩。在物質內部，總磁通密度由外加磁場 $\mathbf{H}$ 與材料磁化 $\mathbf{M}$ 共同貢獻：</p>
@@ -176,7 +176,7 @@ $$</div>
 <h3 id="sec-240">5.5.3 鐵磁性與磁滯曲線 <span class="heading-en">Ferromagnetism and Hysteresis</span></h3>
 <ul><li><strong>居禮溫度（Curie Temperature, $T_c$）</strong>：當溫度高於 $T_c$ 時，熱擾動會破壞磁域排列，鐵磁性材料會退化為順磁性材料。</li><li><strong><mark class="hl-green">磁滯曲線（Hysteresis Loop, $B$-$H$ Curve）</mark></strong>：<ul><li><strong>磁飽和<span class="term-en">（Saturation）</span></strong>：所有磁域完全順著外場排列後，$B$ 不再隨 $H$ 快速上升。</li><li><strong>殘磁（Remanence, $B_r$）</strong>：外加磁場歸零（$H = 0$）後，材料內仍保留的磁通密度。</li><li><strong>矯頑力（Coercivity, $H_c$）</strong>：將殘磁消除至 $B = 0$ 所需的反向磁場強度。</li><li><strong>磁滯損耗<span class="term-en">（Hysteresis Loss）</span></strong>：磁滯迴路所包圍的面積，代表交流磁化每週期單位體積轉換為熱能的能量損耗。<ul><li><strong>軟磁材料</strong>（如矽鋼片）：迴路窄、$H_c$ 小、損耗低，適用於變壓器與馬達鐵芯。</li><li><strong>硬磁材料</strong>（如釹鐵硼）：迴路寬、$B_r$ 與 $H_c$ 皆大，適用於永久磁鐵。</li></ul></li></ul></li></ul>
 <hr>
-<h2 id="sec-253">5.6 磁場邊界條件 <span class="heading-en">Magnetic Boundary Conditions</span></h2>
+<h2 id="sec-253">5.6 <mark class="hl-purple">磁場邊界條件 <span class="heading-en">Magnetic Boundary Conditions</span></mark></h2>
 <p>考慮兩種不同導磁率（$\mu_1, \mu_2$）的媒質交界面，分別對極扁圓柱體應用高斯磁定律、對極扁矩形迴路應用安培定律，可推導出磁場跨越介面時必須滿足的邊界條件：</p>
 <h3 id="sec-257">5.6.1 法向分量 <span class="heading-en">Normal Component</span></h3>
 <div class="math-block">$$
@@ -200,7 +200,7 @@ $$</div>
 <aside class="callout callout-note"><div class="callout-header"><span class="callout-heading">高導磁率介質的「聚磁」效應</span></div><div class="callout-body"><p>若媒質 1 為空氣（$\mu_1 \approx \mu_0$），媒質 2 為鐵芯（$\mu_2 \gg \mu_1$），則由 $\frac{\tan\theta_1}{\tan\theta_2} = \frac{\mu_1}{\mu_2} \ll 1$ 可知 $\theta_1 \approx 0^\circ$，磁力線幾乎會<strong>垂直</strong>進出高導磁率材料的表面。</p></div></aside>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch5_3.jpg" alt="電磁學 Ch5_3.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <hr>
-<h2 id="sec-294">5.7 電感 <span class="heading-en">Inductance</span></h2>
+<h2 id="sec-294">5.7 <mark class="hl-purple">電感 <span class="heading-en">Inductance</span></mark></h2>
 <h3 id="sec-296">5.7.1 磁通鏈結與自感 <span class="heading-en">Flux Linkage and Self-Inductance</span></h3>
 <p>一個 $N$ 匝線圈通以電流 $I$，若每一匝所穿過的磁通量為 $\Phi$，則定義總<strong><mark class="hl-green">磁通鏈結<span class="term-en">（Magnetic Flux Linkage）</span></mark></strong>為 $\Lambda = N\Phi$。</p>
 <p><strong><mark class="hl-green">自感<span class="term-en">（Self-Inductance）</span></mark></strong> $L$（單位：亨利，$\text{H} = \text{Wb/A}$）定義為單位電流所產生的磁通鏈結：</p>
@@ -216,7 +216,7 @@ $$</div>
 L_{12} = \frac{\Lambda_{12}}{I_1} = \frac{N_2 \Phi_{12}}{I_1} = L_{21}
 $$</div>
 <hr>
-<h2 id="sec-329">5.8 磁能 <span class="heading-en">Magnetic Energy</span></h2>
+<h2 id="sec-329">5.8 <mark class="hl-purple">磁能 <span class="heading-en">Magnetic Energy</span></mark></h2>
 <p>建立磁場需要克服感應電動勢作功，這些能量儲存在磁場空間中。</p>
 <h3 id="sec-333">5.8.1 磁能密度與總磁能 <span class="heading-en">Magnetic Energy Density and Total Energy</span></h3>
 <p>空間中某一點的<strong><mark class="hl-green">磁能密度<span class="term-en">（Magnetic Energy Density）</span></mark></strong> $w_m$（單位：$\text{J/m}^3$）為：</p>
@@ -235,7 +235,7 @@ W_m = \frac{1}{2} L_1 I_1^2 + \frac{1}{2} L_2 I_2^2 \pm M I_1 I_2
 $$</div>
 <p>（正負號取決於兩線圈磁通為互助或互消。）</p>
 <hr>
-<h2 id="sec-361">附錄：靜電學與靜磁學核心對照表 <span class="heading-en">Electrostatics vs. Magnetostatics</span></h2>
+<h2 id="sec-361"><mark class="hl-purple">附錄：靜電學與靜磁學核心對照表 <span class="heading-en">Electrostatics vs. Magnetostatics</span></mark></h2>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch5_4.jpg" alt="電磁學 Ch5_4.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <div class="table-wrap"><table><thead><tr><th>比較項目</th><th>靜電學<span class="term-en">（Ch4）</span></th><th>靜磁學<span class="term-en">（Ch5）</span></th></tr></thead><tbody><tr><td><strong>場的源頭</strong></td><td>靜止電荷密度 $\rho_v$</td><td>穩定電流密度 $\mathbf{J}$</td></tr><tr><td><strong>基本場量</strong></td><td>$\mathbf{E}$（$\text{V/m}$）、$\mathbf{D}$（$\text{C/m}^2$）</td><td>$\mathbf{B}$（$\text{T}$）、$\mathbf{H}$（$\text{A/m}$）</td></tr><tr><td><strong>本構關係</strong></td><td>$\mathbf{D} = \varepsilon \mathbf{E}$</td><td>$\mathbf{B} = \mu \mathbf{H}$</td></tr><tr><td><strong>真空常數</strong></td><td>$\varepsilon_0 = 8.854 \times 10^{-12}\,\text{F/m}$</td><td>$\mu_0 = 4\pi \times 10^{-7}\,\text{H/m}$</td></tr><tr><td><strong>受力公式</strong></td><td>$\mathbf{F}_e = q\mathbf{E}$</td><td>$\mathbf{F}_m = q\mathbf{u} \times \mathbf{B}$</td></tr><tr><td><strong>積分定律（直接求場）</strong></td><td>庫侖定律</td><td>必歐-沙伐定律</td></tr><tr><td><strong>馬克士威方程式</strong></td><td>$\nabla \cdot \mathbf{D} = \rho_v$<br>$\nabla \times \mathbf{E} = \mathbf{0}$</td><td>$\nabla \cdot \mathbf{B} = 0$<br>$\nabla \times \mathbf{H} = \mathbf{J}$</td></tr><tr><td><strong>位勢定義</strong></td><td>$\mathbf{E} = -\nabla V$（純量電位）</td><td>$\mathbf{B} = \nabla \times \mathbf{A}$（向量磁位）</td></tr><tr><td><strong>帕松方程式</strong></td><td>$\nabla^2 V = -\frac{\rho_v}{\varepsilon}$</td><td>$\nabla^2 \mathbf{A} = -\mu \mathbf{J}$</td></tr><tr><td><strong>邊界條件（無自由源）</strong></td><td>$E_{1t} = E_{2t}$、$D_{1n} = D_{2n}$</td><td>$H_{1t} = H_{2t}$、$B_{1n} = B_{2n}$</td></tr><tr><td><strong>儲能元件</strong></td><td>電容 $C = \frac{Q}{V}$</td><td>電感 $L = \frac{\Lambda}{I}$</td></tr><tr><td><strong>能量密度</strong></td><td>$w_e = \frac{1}{2}\mathbf{D}\cdot\mathbf{E} = \frac{1}{2}\varepsilon E^2$</td><td>$w_m = \frac{1}{2}\mathbf{B}\cdot\mathbf{H} = \frac{1}{2}\mu H^2$</td></tr></tbody></table></div><nav class="pager" aria-label="章節切換"><a href="ch4.html"><span class="pager-lbl">Previous · Ch 4</span><span class="pager-title">靜電學</span></a><div></div></nav>
     </main>

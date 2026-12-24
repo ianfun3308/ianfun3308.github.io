@@ -48,13 +48,13 @@
     <main class="manuscript">
       <header class="article-header"><div class="article-kicker">Calculus · Notes</div><h1>微積分</h1><p class="article-subtitle">Calculus</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本筆記彙整工程微積分最常用的核心公式與解題工具，涵蓋<strong>微分定義</strong>、<strong>四大積分法（含分部積分 LIATE 法則與萬能代換法）</strong>、<strong>三角與反三角函數微積分</strong>、<strong>三次方代數展開式</strong>、<strong>曲線弧長</strong>與<strong>數列單調性判別</strong>。</p></div></aside>
 <hr>
-<h2 id="sec-7">1. 微分定義 <span class="heading-en">Differentiation</span></h2>
+<h2 id="sec-7">1. <mark class="hl-orange">微分定義 <span class="heading-en">Differentiation</span></mark></h2>
 <p>函數 $f(x)$ 的<strong><mark class="hl-green">導數<span class="term-en">（Derivative）</span></mark></strong>定義為割線斜率的極限：</p>
 <div class="math-block">$$
 f&#x27;(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}, \qquad f&#x27;(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}
 $$</div>
 <hr>
-<h2 id="sec-17">2. 積分技巧 <span class="heading-en">Integration Techniques</span></h2>
+<h2 id="sec-17">2. <mark class="hl-orange">積分技巧 <span class="heading-en">Integration Techniques</span></mark></h2>
 <h3 id="sec-19">2.1 四大積分法 <span class="heading-en">Four Integration Techniques</span></h3>
 <ol><li><strong>變數代換法<span class="term-en">（Integration by Substitution）</span></strong></li><li><strong>分部積分法<span class="term-en">（Integration by Parts）</span></strong></li><li><strong>三角代換法<span class="term-en">（Trigonometric Substitution）</span></strong></li><li><strong>部分分式法<span class="term-en">（Partial Fraction Decomposition）</span></strong></li></ol>
 <h3 id="sec-26">2.2 分部積分與 LIATE 法則 - Integration by Parts &amp; LIATE Rule</h3>
@@ -70,7 +70,7 @@ $$</div>
 \sin x = \frac{2t}{1 + t^2}, \qquad \cos x = \frac{1 - t^2}{1 + t^2}, \qquad dx = \frac{2}{1 + t^2}\,dt
 $$</div>
 <hr>
-<h2 id="sec-52">3. 三角與反三角函數 - Trigonometric &amp; Inverse Trigonometric Functions</h2>
+<h2 id="sec-52">3. <mark class="hl-orange">三角與反三角函數 - Trigonometric &amp; Inverse Trigonometric Functions</mark></h2>
 <h3 id="sec-54">3.1 基本恆等式 <span class="heading-en">Fundamental Identities</span></h3>
 <div class="table-wrap"><table><thead><tr><th>類型</th><th>公式</th></tr></thead><tbody><tr><td><strong>倒數關係<span class="term-en">（Reciprocal）</span></strong></td><td>$\csc x = \frac{1}{\sin x}$、$\sec x = \frac{1}{\cos x}$、$\cot x = \frac{1}{\tan x}$</td></tr><tr><td><strong>平方恆等式<span class="term-en">（Pythagorean）</span></strong></td><td>$\sin^2 x + \cos^2 x = 1$、$\sec^2 x - \tan^2 x = 1$、$\csc^2 x - \cot^2 x = 1$</td></tr><tr><td><strong>降次公式<span class="term-en">（Power-Reduction）</span></strong></td><td>$\sin^2 x = \frac{1 - \cos 2x}{2}$、$\cos^2 x = \frac{1 + \cos 2x}{2}$</td></tr></tbody></table></div>
 <h3 id="sec-62">3.2 三角函數微分 <span class="heading-en">Derivatives of Trigonometric Functions</span></h3>
@@ -81,16 +81,16 @@ $$</div>
 \arcsin x + \arccos x = \frac{\pi}{2}, \qquad \arctan x + \operatorname{arccot} x = \frac{\pi}{2}, \qquad \operatorname{arcsec} x + \operatorname{arccsc} x = \frac{\pi}{2}
 $$</div></li></ul>
 <hr>
-<h2 id="sec-88">4. 三次方代數公式 <span class="heading-en">Cubic Expansion Formulas</span></h2>
+<h2 id="sec-88">4. <mark class="hl-orange">三次方代數公式 <span class="heading-en">Cubic Expansion Formulas</span></mark></h2>
 <div class="table-wrap"><table><thead><tr><th>名稱</th><th>標準展開／因式分解</th><th>常用變形公式</th></tr></thead><tbody><tr><td><strong>和的立方<span class="term-en">（Cube of a Sum）</span></strong></td><td>$(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$</td><td>$(a + b)^3 = a^3 + b^3 + 3ab(a + b)$</td></tr><tr><td><strong>差的立方<span class="term-en">（Cube of a Difference）</span></strong></td><td>$(a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$</td><td>$(a - b)^3 = a^3 - b^3 - 3ab(a - b)$</td></tr><tr><td><strong>立方和<span class="term-en">（Sum of Cubes）</span></strong></td><td>$a^3 + b^3 = (a + b)(a^2 - ab + b^2)$</td><td>$a^3 + b^3 = (a + b)^3 - 3ab(a + b)$</td></tr><tr><td><strong>立方差<span class="term-en">（Difference of Cubes）</span></strong></td><td>$a^3 - b^3 = (a - b)(a^2 + ab + b^2)$</td><td>$a^3 - b^3 = (a - b)^3 + 3ab(a - b)$</td></tr></tbody></table></div>
 <hr>
-<h2 id="sec-99">5. 曲線弧長 <span class="heading-en">Arc Length</span></h2>
+<h2 id="sec-99">5. <mark class="hl-orange">曲線弧長 <span class="heading-en">Arc Length</span></mark></h2>
 <p>平面曲線 $y = f(x)$ 在區間 $[a, b]$ 上的<strong><mark class="hl-green">弧長<span class="term-en">（Arc Length）</span></mark></strong>為：</p>
 <div class="math-block">$$
 S = \int_a^b \sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx
 $$</div>
 <hr>
-<h2 id="sec-109">6. 數列單調性與級數基礎 <span class="heading-en">Sequences and Series</span></h2>
+<h2 id="sec-109">6. <mark class="hl-orange">數列單調性與級數基礎 <span class="heading-en">Sequences and Series</span></mark></h2>
 <div class="table-wrap"><table><thead><tr><th>單調性類別</th><th>數學定義</th></tr></thead><tbody><tr><td><strong>嚴格遞增<span class="term-en">（Increasing）</span></strong></td><td>$a_n &lt; a_{n+1}$</td></tr><tr><td><strong>非遞減<span class="term-en">（Nondecreasing）</span></strong></td><td>$a_n \le a_{n+1}$</td></tr><tr><td><strong>嚴格遞減<span class="term-en">（Decreasing）</span></strong></td><td>$a_n &gt; a_{n+1}$</td></tr><tr><td><strong>非遞增<span class="term-en">（Nonincreasing）</span></strong></td><td>$a_n \ge a_{n+1}$</td></tr></tbody></table></div>
 <aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">數列單調性三種判別方法</span></div><div class="callout-body"><ol><li><strong>比值法</strong>：比較 $\frac{a_{n+1}}{a_n}$ 與 $1$ 的大小（限正項數列）。</li><li><strong>差值法</strong>：判斷 $a_{n+1} - a_n$ 的正負號。</li><li><strong>微分法</strong>：將 $a_n$ 視為連續函數 $f(n)$，判斷 $\frac{df}{dn}$ 的正負號。</li></ol></div></aside><nav class="pager" aria-label="章節切換"><div></div><div></div></nav>
     </main>
