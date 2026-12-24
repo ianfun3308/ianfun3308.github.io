@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首頁 — 工程學科筆記</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-btn" onclick="toggleSidebar()" aria-label="開啟選單">☰</button>
+    <a class="brand" href="index.html">📘 電磁學 &amp; 控制系統筆記</a>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" aria-label="切換深淺色">🌙</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <nav><a class="nav-home active" href="index.html">🏠 首頁總覽</a>
+<div class="nav-group"><div class="nav-group-title">⚡ 電磁學</div>
+<a class="nav-link " href="em/ch1.html"><span class="ch-badge">Ch 1</span>波動與電磁學基礎</a>
+<a class="nav-link " href="em/ch2.html"><span class="ch-badge">Ch 2</span>傳輸線</a>
+<a class="nav-link " href="em/ch3.html"><span class="ch-badge">Ch 3</span>向量分析</a>
+<a class="nav-link " href="em/ch4.html"><span class="ch-badge">Ch 4</span>靜電學</a>
+<a class="nav-link " href="em/ch5.html"><span class="ch-badge">Ch 5</span>靜磁學</a>
+</div>
+<div class="nav-group"><div class="nav-group-title">🎛️ 控制系統</div>
+<a class="nav-link " href="cs/ch1.html"><span class="ch-badge">Ch 1</span>緒論</a>
+<a class="nav-link " href="cs/ch2.html"><span class="ch-badge">Ch 2</span>頻域與狀態空間建模</a>
+<a class="nav-link " href="cs/ch4.html"><span class="ch-badge">Ch 4</span>時域響應</a>
+<a class="nav-link " href="cs/ch5.html"><span class="ch-badge">Ch 5</span>系統化簡</a>
+</div></nav>
+    </aside>
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <main class="content home-content">
+      <div class="hero"><h1>📘 電磁學 &amp; 控制系統筆記</h1><p>收錄大學核心課程重點整理、數學公式推導與精繪觀念圖卡，支援深淺色切換與點擊圖片放大檢視。</p></div><div class="course-grid"><section class="course-card"><h2>⚡ 電磁學</h2><div class="course-en">Electromagnetics · 共 5 章</div><p class="course-desc">波動基礎、傳輸線、向量分析、靜電學與靜磁學完整圖文筆記。</p><div class="ch-list"><a class="ch-item" href="em/ch1.html"><span class="ch-num">Ch 1</span><span>波動與電磁學基礎</span></a>
+<a class="ch-item" href="em/ch2.html"><span class="ch-num">Ch 2</span><span>傳輸線</span></a>
+<a class="ch-item" href="em/ch3.html"><span class="ch-num">Ch 3</span><span>向量分析</span></a>
+<a class="ch-item" href="em/ch4.html"><span class="ch-num">Ch 4</span><span>靜電學</span></a>
+<a class="ch-item" href="em/ch5.html"><span class="ch-num">Ch 5</span><span>靜磁學</span></a></div></section><section class="course-card"><h2>🎛️ 控制系統</h2><div class="course-en">Control Systems · 共 4 章</div><p class="course-desc">系統建模、頻域與狀態空間、時域響應與方塊圖系統化簡。</p><div class="ch-list"><a class="ch-item" href="cs/ch1.html"><span class="ch-num">Ch 1</span><span>緒論</span></a>
+<a class="ch-item" href="cs/ch2.html"><span class="ch-num">Ch 2</span><span>頻域與狀態空間建模</span></a>
+<a class="ch-item" href="cs/ch4.html"><span class="ch-num">Ch 4</span><span>時域響應</span></a>
+<a class="ch-item" href="cs/ch5.html"><span class="ch-num">Ch 5</span><span>系統化簡</span></a></div></section></div>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeBtn').textContent = '☀️';
+      }
+    })();
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+    }
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+    function openLightbox(img) {
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
