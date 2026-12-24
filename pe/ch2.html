@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電力電子 Ch 2 — 功率計算 — 電機工程筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']],
+        processEscapes: true
+      },
+      chtml: {
+        scale: 0.95,
+        matchFontHeight: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" onclick="toggleSidebar()" aria-label="開啟目錄"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <a class="brand" href="../index.html">
+        <span class="brand-main">電機工程筆記</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Electrical Engineering Notes</span>
+      </a>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" aria-label="切換深淺色主題" title="切換深淺色主題"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg></button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">電力電子</div>
+<a class="nav-link " href="../pe/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
+<a class="nav-link active" href="../pe/ch2.html"><span class="ch-num">02</span><span>功率計算</span></a>
+<a class="nav-link " href="../pe/ch3.html"><span class="ch-num">03</span><span>半波整流器</span></a>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <main class="manuscript">
+      <header class="article-header"><div class="article-kicker">Power Electronics · Chapter 2</div><h1>功率計算</h1><p class="article-subtitle">Power Computations</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章整理電力電子分析中常用的功率計算與波形指標，包含<strong>電路元件耗能</strong>、<strong>平均值與有效值<span class="term-en">（DC / RMS）</span></strong>、<strong>有效與視在功率／功率因數</strong>，以及評估非正弦波形品質的 <strong>DF、THD、CF 與 FF</strong>。</p></div></aside>
+<hr>
+<h2 id="sec-7">1. 電路元件耗能 <span class="heading-en">Power in Circuit Elements</span></h2>
+<ul><li><strong><mark class="hl-yellow">電阻<span class="term-en">（Resistor）</span></mark></strong></li></ul>
+<div class="math-block">$$
+  \boxed{\begin{aligned}
+  P &amp;= V_{rms} I_{rms} \\
+    &amp;= \frac{V_{rms}^2}{R} \\
+    &amp;= I_{rms}^2 R
+  \end{aligned}}
+$$</div>
+<ul><li><strong><mark class="hl-yellow">電容、電感<span class="term-en">（Capacitor and Inductor）</span></mark></strong><div class='li-cont'>理想電容與電感在穩態週期運作時，平均功率為零：它們會在部分時間吸收能量，並在其他時間將能量釋放回電路。這不代表瞬時功率永遠為零。</div></li></ul>
+<hr>
+<h2 id="sec-24">2. 平均值與有效值 <span class="heading-en">Average and RMS Values</span></h2>
+<ul><li><strong><mark class="hl-yellow">平均值（Average Value, $\text{DC}$）</mark></strong></li></ul>
+<div class="math-block">$$
+  I_{av} = \boxed{\frac{1}{T} \int_0^{T} i(t)\,dt}
+$$</div>
+<ul><li><strong><mark class="hl-yellow">有效值（Effective Value, $\text{RMS}$）</mark></strong></li></ul>
+<div class="math-block">$$
+  I_{rms} = \boxed{\sqrt{\frac{1}{T} \int_0^{T} i(t)^2\,dt}}
+$$</div>
+<p>對於彼此正交的直流和交流波形，交叉項在整個週期的平均值為零，因此各分量的 RMS 平方相加：</p>
+<div class="math-block">$$
+  V_{rms} = \boxed{\sqrt{V_{dc}^2 + V_{ac1,rms}^2 + V_{ac2,rms}^2}}
+$$</div>
+<hr>
+<h2 id="sec-46">3. 功率指標 <span class="heading-en">Power Quantities</span></h2>
+<ul><li><strong><mark class="hl-yellow">有效功率（Active Power, $P$）</mark></strong></li></ul>
+<div class="math-block">$$
+  P = \boxed{S \cos\theta} = \boxed{V_{rms} I_{rms} \cos\theta}
+$$</div>
+<div class="math-block">$$
+  \theta = \boxed{\tan^{-1}\left(\frac{X}{R}\right) = \theta_v - \theta_i}
+$$</div>
+<ul><li><strong><mark class="hl-yellow">視在功率（Apparent Power, $S$）</mark></strong></li></ul>
+<div class="math-block">$$
+  S = \boxed{V_{rms} I_{rms}}
+$$</div>
+<ul><li><strong><mark class="hl-yellow">功率因數（Power Factor, $\text{pf}$）</mark></strong></li></ul>
+<div class="math-block">$$
+  \text{pf} = \boxed{\frac{P}{S}}
+$$</div>
+<hr>
+<h2 id="sec-72">4. 波形指標 <span class="heading-en">Waveform Factors</span></h2>
+<ul><li><strong><mark class="hl-yellow">失真因數（Distortion Factor, $\text{DF}$）</mark></strong>：接近 $1$ 最好</li></ul>
+<div class="math-block">$$
+  \text{DF} = \boxed{\frac{I_{rms,1}}{I_{rms}}}
+$$</div>
+<ul><li><strong><mark class="hl-yellow">總諧波失真（Total Harmonic Distortion, $\text{THD}$）</mark></strong>：接近 $0$ 最好</li></ul>
+<div class="math-block">$$
+  \text{THD} = \boxed{\frac{\sqrt{\sum_{n=2}^{\infty} I_{n,\text{rms}}^2}}{I_{1,\text{rms}}}}
+$$</div>
+<ul><li><strong><mark class="hl-yellow">波峰因數（Crest Factor, $\text{CF}$）</mark></strong>：峰值與有效值的比值</li></ul>
+<div class="math-block">$$
+  \text{CF} = \boxed{\frac{I_{\text{peak}}}{I_{\text{rms}}}}
+$$</div>
+<ul><li><strong><mark class="hl-yellow">形狀因數（Form Factor, $\text{FF}$）</mark></strong>：有效值與平均值的比值</li></ul>
+<div class="math-block">$$
+  \text{FF} = \boxed{\frac{I_{\text{rms}}}{I_{\text{avg}}}}
+$$</div><nav class="pager" aria-label="章節切換"><a href="ch1.html"><span class="pager-lbl">Previous · Ch 1</span><span class="pager-title">緒論</span></a><a class="pager-next" href="ch3.html"><span class="pager-lbl">Next · Ch 3</span><span class="pager-title">半波整流器</span></a></nav>
+    </main>
+
+    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">1. 電路元件耗能</a><a class="toc-link toc-d0" href="#sec-24">2. 平均值與有效值</a><a class="toc-link toc-d0" href="#sec-46">3. 功率指標</a><a class="toc-link toc-d0" href="#sec-72">4. 波形指標</a></nav></aside>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    (function() {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
+    }
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+    function openLightbox(img) {
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Subtle scrollspy for On This Page TOC
+    (function() {
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if (!links.length) return;
+      const targets = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+      const onScroll = () => {
+        const y = window.scrollY + 110;
+        let current = targets[0];
+        for (const el of targets) { if (el.offsetTop <= y) current = el; }
+        links.forEach(l => l.classList.toggle('active', current && l.getAttribute('href') === '#' + current.id));
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+</body>
+</html>

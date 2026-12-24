@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工程數學 — 工程數學 下 — 電機工程筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']],
+        processEscapes: true
+      },
+      chtml: {
+        scale: 0.95,
+        matchFontHeight: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" onclick="toggleSidebar()" aria-label="開啟目錄"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <a class="brand" href="../index.html">
+        <span class="brand-main">電機工程筆記</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Electrical Engineering Notes</span>
+      </a>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" aria-label="切換深淺色主題" title="切換深淺色主題"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg></button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">工程數學</div>
+<a class="nav-link " href="../math/note-1.html"><span class="ch-num">01</span><span>工程數學 上</span></a>
+<a class="nav-link active" href="../math/note-2.html"><span class="ch-num">02</span><span>工程數學 下</span></a>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <main class="manuscript">
+      <header class="article-header"><div class="article-kicker">Engineering Mathematics · Notes</div><h1>工程數學 下</h1><p class="article-subtitle">Engineering Mathematics II</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>工程數學（下）聚焦於<strong>轉換法與正交展開分析</strong>。核心在於掌握<strong>拉普拉斯轉換</strong>（含基本轉換對與性質定理）、<strong>正交函數集概念</strong>、<strong>傅立葉級數（實數與複數形式）</strong>，以及<strong>傅立葉積分與傅立葉轉換</strong>。</p></div></aside>
+<hr>
+<h2 id="sec-7">1. 拉普拉斯轉換 <span class="heading-en">Laplace Transform</span></h2>
+<h3 id="sec-9">1.1 定義與平移定理 - Definition &amp; Shifting Theorems</h3>
+<p>設 $f(t)$ 在 $[0, \infty)$ 上為<strong>片段連續函數<span class="term-en">（Piecewise Continuous）</span></strong>且具<strong>指數階<span class="term-en">（Exponential Order）</span></strong>，則定義其拉普拉斯轉換與反轉換如下：</p>
+<div class="math-block">$$
+\begin{aligned}
+F(s) &amp;= \mathcal{L}\{f(t)\} = \int_0^\infty f(t) e^{-st}\,dt \\
+f(t) &amp;= \mathcal{L}^{-1}\{F(s)\} = \frac{1}{2\pi i} \int_{a - i\infty}^{a + i\infty} F(s) e^{st}\,ds
+\end{aligned}
+$$</div>
+<ul><li><strong><mark class="hl-green">頻率平移（第一平移定理）</mark></strong>：<div class='li-cont'><div class="math-block">$$\mathcal{L}\{e^{at} f(t)\} = F(s - a) $$</div></div></li><li><strong><mark class="hl-green">時間平移（第二平移定理）</mark></strong>：其中 $u(t - a)$ 為單位步階函數<div class='li-cont'><div class="math-block">$$\mathcal{L}\{f(t - a) u(t - a)\} = e^{-as} F(s) $$</div></div></li></ul>
+<h3 id="sec-25">1.2 常用拉普拉斯轉換對 <span class="heading-en">Common Transform Pairs</span></h3>
+<div class="table-wrap"><table><thead><tr><th>時域函數 $f(t)$</th><th>複頻域 $F(s) = \mathcal{L}\{f(t)\}$</th><th>備註</th></tr></thead><tbody><tr><td>$1$（或 $u(t)$）</td><td>$\dfrac{1}{s}$</td><td>單位步階函數</td></tr><tr><td>$e^{at}$</td><td>$\dfrac{1}{s - a}$</td><td>指數函數</td></tr><tr><td>$t^n$</td><td>$\dfrac{\Gamma(n + 1)}{s^{n + 1}} = \dfrac{n!}{s^{n + 1}}$</td><td>$n &gt; -1$（整數時用 $n!$）</td></tr><tr><td>$\sin(at)$</td><td>$\dfrac{a}{s^2 + a^2}$</td><td>正弦函數</td></tr><tr><td>$\cos(at)$</td><td>$\dfrac{s}{s^2 + a^2}$</td><td>餘弦函數</td></tr><tr><td>$\sinh(at)$</td><td>$\dfrac{a}{s^2 - a^2}$</td><td>雙曲正弦</td></tr><tr><td>$\cosh(at)$</td><td>$\dfrac{s}{s^2 - a^2}$</td><td>雙曲餘弦</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-39">2. 常用三角與雙曲恆等式 - Trigonometric &amp; Hyperbolic Identities</h2>
+<h3 id="sec-41">2.1 降次公式 <span class="heading-en">Power-Reduction Identities</span></h3>
+<div class="math-block">$$
+\begin{aligned}
+\sin^2 x &amp;= \frac{1}{2} - \frac{1}{2} \cos(2x) \\
+\cos^2 x &amp;= \frac{1}{2} + \frac{1}{2} \cos(2x)
+\end{aligned}
+$$</div>
+<h3 id="sec-50">2.2 和差角公式 - Angle Sum &amp; Difference Identities</h3>
+<div class="math-block">$$
+\begin{aligned}
+\sin(A + B) &amp;= \sin A \cos B + \sin B \cos A \\
+\sin(A - B) &amp;= \sin A \cos B - \sin B \cos A \\
+\cos(A + B) &amp;= \cos A \cos B - \sin A \sin B \\
+\cos(A - B) &amp;= \cos A \cos B + \sin A \sin B
+\end{aligned}
+$$</div>
+<h3 id="sec-61">2.3 積化和差公式 <span class="heading-en">Product-to-Sum Identities</span></h3>
+<div class="math-block">$$
+\begin{aligned}
+\sin A \cos B &amp;= \frac{1}{2}\big[\sin(A + B) + \sin(A - B)\big] \\
+\sin B \cos A &amp;= \frac{1}{2}\big[\sin(A + B) - \sin(A - B)\big] \\
+\cos A \cos B &amp;= \frac{1}{2}\big[\cos(A + B) + \cos(A - B)\big] \\
+\sin A \sin B &amp;= \frac{1}{2}\big[\cos(A - B) - \cos(A + B)\big]
+\end{aligned}
+$$</div>
+<h3 id="sec-72">2.4 歐拉公式與雙曲函數 - Euler&#x27;s Formula &amp; Hyperbolic Functions</h3>
+<ul><li><strong>歐拉公式（Euler&#x27;s Formula）</strong>：<div class="math-block">$$
+\begin{aligned}
+e^{ix} &amp;= \cos x + i \sin x \\
+e^{-ix} &amp;= \cos x - i \sin x
+\end{aligned}
+$$</div></li><li><strong>雙曲函數<span class="term-en">（Hyperbolic Functions）</span></strong>：<div class="math-block">$$
+\begin{aligned}
+\sinh x &amp;= \frac{e^x - e^{-x}}{2} \\
+\cosh x &amp;= \frac{e^x + e^{-x}}{2}
+\end{aligned}
+$$</div></li></ul>
+<hr>
+<h2 id="sec-91">3. 正交函數空間 <span class="heading-en">Orthogonal Functions</span></h2>
+<h3 id="sec-93">3.1 內積、範數與正交 - Inner Product, Norm &amp; Orthogonality</h3>
+<p>在區間 $[a, b]$ 上，定義實函數 $f_1(x)$ 與 $f_2(x)$ 的基本幾何概念：</p>
+<ul><li><strong><mark class="hl-green">函數的內積<span class="term-en">（Inner Product）</span></mark></strong>：<div class='li-cont'><div class="math-block">$$(f_1, f_2) = \int_a^b f_1(x) f_2(x)\,dx $$</div></div></li><li><strong><mark class="hl-green">函數的範數 / 長度<span class="term-en">（Norm）</span></mark></strong>：衡量函數在區間上的大小<div class='li-cont'><div class="math-block">$$\|f\| = \sqrt{(f, f)} = \sqrt{\int_a^b f^2(x)\,dx} $$</div></div></li><li><strong><mark class="hl-green">正交性<span class="term-en">（Orthogonal）</span></mark></strong>：兩函數在整個區間上彼此互不影響<div class='li-cont'><div class="math-block">$$f_1 \perp f_2 \iff (f_1, f_2) = 0 $$</div></div></li></ul>
+<h3 id="sec-104">3.2 正交函數集與正交規範集 - Orthogonal &amp; Orthonormal Sets</h3>
+<p>若一函數集 $\{\phi_0(x), \phi_1(x), \phi_2(x), \dots\}$ 滿足：</p>
+<div class="math-block">$$
+(\phi_m, \phi_n) = \int_a^b \phi_m(x) \phi_n(x)\,dx = 0, \quad m \ne n
+$$</div>
+<p>則稱為區間 $[a, b]$ 上的<strong>正交函數集<span class="term-en">（Orthogonal Set）</span></strong>。進一步將每個基底函數正規化<span class="term-en">（Normalization）</span>：</p>
+<div class="math-block">$$
+e_n = \frac{\phi_n}{\|\phi_n\|} \implies \|e_n\| = 1
+$$</div>
+<p>即可得到<strong>正交規範集<span class="term-en">（Orthonormal Set）</span></strong>。</p>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">傅立葉級數的基底</span></div><div class="callout-body"><p>三角函數集 $\{1, \sin x, \cos x, \sin(2x), \cos(2x), \dots\}$ 在區間 $[-\pi, \pi]$（或任一長度為 $2\pi$ 的區間）上構成正交函數集，這正是傅立葉級數得以獨立萃取各階係數的根本原因。</p></div></aside>
+<hr>
+<h2 id="sec-125">4. 傅立葉級數 <span class="heading-en">Fourier Series</span></h2>
+<p>適用於週期為 $2p$ 的週期函數 $f(x)$。</p>
+<h3 id="sec-129">4.1 三角形式傅立葉級數 <span class="heading-en">Trigonometric Fourier Series</span></h3>
+<div class="math-block">$$
+f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty} \left[ a_n \cos\left(\frac{n\pi}{p} x\right) + b_n \sin\left(\frac{n\pi}{p} x\right) \right]
+$$</div>
+<p>其中各項傅立葉係數為：</p>
+<div class="math-block">$$
+\begin{aligned}
+a_0 &amp;= \frac{1}{p} \int_{-p}^{p} f(x)\,dx \\
+a_n &amp;= \frac{1}{p} \int_{-p}^{p} f(x) \cos\left(\frac{n\pi}{p} x\right)\,dx \\
+b_n &amp;= \frac{1}{p} \int_{-p}^{p} f(x) \sin\left(\frac{n\pi}{p} x\right)\,dx
+\end{aligned}
+$$</div>
+<h3 id="sec-145">4.2 複數形式傅立葉級數 <span class="heading-en">Complex Fourier Series</span></h3>
+<p>利用歐拉公式可將三角形式改寫為更精簡的指數形式：</p>
+<div class="math-block">$$
+f(x) = \sum_{n=-\infty}^{\infty} c_n \exp\left(\frac{n\pi}{p} i x\right)
+$$</div>
+<p>其中複數係數為（$n = 0, \pm 1, \pm 2, \dots$）：</p>
+<div class="math-block">$$
+c_n = \frac{1}{2p} \int_{-p}^{p} f(x) \exp\left(-\frac{n\pi}{p} i x\right)\,dx
+$$</div>
+<hr>
+<h2 id="sec-161">5. 傅立葉積分與傅立葉轉換 - Fourier Integral &amp; Transform</h2>
+<p>當函數不再具有週期性（視為週期 $p \to \infty$ 的極限情況），求和即演變為積分。</p>
+<h3 id="sec-165">5.1 傅立葉積分 <span class="heading-en">Fourier Integral</span></h3>
+<div class="math-block">$$
+\begin{aligned}
+f(x) &amp;= \frac{1}{\pi} \int_0^{\infty} \big[ A(\alpha) \cos(\alpha x) + B(\alpha) \sin(\alpha x) \big]\,d\alpha \\
+A(\alpha) &amp;= \int_{-\infty}^{\infty} f(x) \cos(\alpha x)\,dx \\
+B(\alpha) &amp;= \int_{-\infty}^{\infty} f(x) \sin(\alpha x)\,dx
+\end{aligned}
+$$</div>
+<h3 id="sec-175">5.2 傅立葉轉換 <span class="heading-en">Fourier Transform</span></h3>
+<div class="math-block">$$
+\begin{aligned}
+\mathcal{F}\{f(x)\} &amp;= F(\alpha) = \int_{-\infty}^{\infty} f(x) e^{i\alpha x}\,dx \\
+\mathcal{F}^{-1}\{F(\alpha)\} &amp;= f(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} F(\alpha) e^{-i\alpha x}\,d\alpha \\
+\mathcal{F}\{f^{(n)}(x)\} &amp;= (-i\alpha)^n F(\alpha)
+\end{aligned}
+$$</div>
+<aside class="callout callout-note"><div class="callout-header"><span class="callout-heading">正負號慣例提醒</span></div><div class="callout-body"><p>本筆記採用工程數學課本常見之 $e^{i\alpha x}$ 正轉換慣例（因此微分性質為 $(-i\alpha)^n F(\alpha)$）。若與信號與系統常用的 $e^{-j\omega t}$ 慣例對照時，兩者僅差一個頻率正負號方向，微分性質對應為 $(j\omega)^n F(\omega)$。</p></div></aside>
+<hr>
+<figure class="note-figure"><img src="../assets/%E5%B7%A5%E7%A8%8B%E6%95%B8%E5%AD%B8%20%E4%B8%8B_3.jpg" alt="工程數學 下_3.jpg" loading="lazy" onclick="openLightbox(this)"></figure><nav class="pager" aria-label="章節切換"><a href="note-1.html"><span class="pager-lbl">Previous · Ch 1</span><span class="pager-title">工程數學 上</span></a><div></div></nav>
+    </main>
+
+    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">1. 拉普拉斯轉換</a><a class="toc-link toc-d1" href="#sec-9">1.1 定義與平移定理</a><a class="toc-link toc-d1" href="#sec-25">1.2 常用拉普拉斯轉換對</a><a class="toc-link toc-d0" href="#sec-39">2. 常用三角與雙曲恆等式</a><a class="toc-link toc-d1" href="#sec-41">2.1 降次公式</a><a class="toc-link toc-d1" href="#sec-50">2.2 和差角公式</a><a class="toc-link toc-d1" href="#sec-61">2.3 積化和差公式</a><a class="toc-link toc-d1" href="#sec-72">2.4 歐拉公式與雙曲函數</a><a class="toc-link toc-d0" href="#sec-91">3. 正交函數空間</a><a class="toc-link toc-d1" href="#sec-93">3.1 內積、範數與正交</a><a class="toc-link toc-d1" href="#sec-104">3.2 正交函數集與正交規範集</a><a class="toc-link toc-d0" href="#sec-125">4. 傅立葉級數</a><a class="toc-link toc-d1" href="#sec-129">4.1 三角形式傅立葉級數</a><a class="toc-link toc-d1" href="#sec-145">4.2 複數形式傅立葉級數</a><a class="toc-link toc-d0" href="#sec-161">5. 傅立葉積分與傅立葉轉換</a><a class="toc-link toc-d1" href="#sec-165">5.1 傅立葉積分</a><a class="toc-link toc-d1" href="#sec-175">5.2 傅立葉轉換</a></nav></aside>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    (function() {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
+    }
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+    function openLightbox(img) {
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Subtle scrollspy for On This Page TOC
+    (function() {
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if (!links.length) return;
+      const targets = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+      const onScroll = () => {
+        const y = window.scrollY + 110;
+        let current = targets[0];
+        for (const el of targets) { if (el.offsetTop <= y) current = el; }
+        links.forEach(l => l.classList.toggle('active', current && l.getAttribute('href') === '#' + current.id));
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+</body>
+</html>

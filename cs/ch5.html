@@ -40,52 +40,39 @@
   </header>
 
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <nav><a class="nav-home " href="../index.html">目錄總覽</a>
-<div class="nav-group"><div class="nav-group-title">電磁學<span class="nav-group-en">Electromagnetics</span></div>
-<a class="nav-link " href="../em/ch1.html"><span class="ch-num">01</span><span>波動與電磁學基礎</span></a>
-<a class="nav-link " href="../em/ch2.html"><span class="ch-num">02</span><span>傳輸線</span></a>
-<a class="nav-link " href="../em/ch3.html"><span class="ch-num">03</span><span>向量分析</span></a>
-<a class="nav-link " href="../em/ch4.html"><span class="ch-num">04</span><span>靜電學</span></a>
-<a class="nav-link " href="../em/ch5.html"><span class="ch-num">05</span><span>靜磁學</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">控制系統<span class="nav-group-en">Control Systems</span></div>
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">控制系統</div>
 <a class="nav-link " href="../cs/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
 <a class="nav-link " href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域建模</span></a>
 <a class="nav-link " href="../cs/ch3.html"><span class="ch-num">03</span><span>時域建模與狀態空間</span></a>
 <a class="nav-link " href="../cs/ch4.html"><span class="ch-num">04</span><span>時域響應</span></a>
 <a class="nav-link active" href="../cs/ch5.html"><span class="ch-num">05</span><span>系統化簡</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">微積分<span class="nav-group-en">Calculus</span></div>
-<a class="nav-link " href="../calc/note-1.html"><span class="ch-num">01</span><span>微積分</span></a>
-</div></nav>
-    </aside>
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
     <main class="manuscript">
-      <header class="article-header"><div class="article-kicker">Control Systems · Chapter 5</div><h1>系統化簡</h1><p class="article-subtitle">Reduction of Multiple Subsystems</p><div class="article-meta"><span>課程：控制系統 (EE-CS)</span><span>更新日期：2026-12-24</span></div></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章探討如何將由多個子系統構成的複雜控制系統化簡為單一等效轉移函數或狀態空間模型。核心涵蓋<strong>方塊圖化簡與移動規則</strong>、<strong>訊號流程圖<span class="term-en">（SFG）</span>與梅森增益公式</strong>、<strong>狀態空間各種標準型</strong>，以及<strong>相似變換與對角化</strong>。</p></div></aside>
+      <header class="article-header"><div class="article-kicker">Control Systems · Chapter 5</div><h1>系統化簡</h1><p class="article-subtitle">Reduction of Multiple Subsystems</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章探討如何將由多個子系統構成的複雜控制系統化簡為單一等效轉移函數或狀態空間模型。核心涵蓋<strong>方塊圖化簡與移動規則</strong>、<strong>訊號流程圖<span class="term-en">（SFG）</span>與梅森增益公式</strong>、<strong>狀態空間各種標準型</strong>，以及<strong>相似變換與對角化</strong>。</p></div></aside>
 <hr>
 <h2 id="sec-7">5.2 方塊圖化簡 <span class="heading-en">Block Diagrams</span></h2>
 <p>方塊圖由四個基本元素構成：<strong>子系統方塊<span class="term-en">（Block）</span></strong>、<strong>訊號線<span class="term-en">（Signal）</span></strong>、<strong>加法點<span class="term-en">（Summing Junction）</span></strong> 與 <strong>分支點<span class="term-en">（Pickoff Point）</span></strong>。</p>
 <h3 id="sec-11">1. 基本拓撲結構 <span class="heading-en">Basic Topologies</span></h3>
 <div class="table-wrap"><table><thead><tr><th>結構名稱</th><th>等效轉移函數 $G_{eq}(s)$</th><th>說明</th></tr></thead><tbody><tr><td><strong>串聯<span class="term-en">（Cascade）</span></strong></td><td>$G_1(s) G_2(s) G_3(s)$</td><td>訊號依序通過各子系統（假設無負載效應）。</td></tr><tr><td><strong>並聯<span class="term-en">（Parallel）</span></strong></td><td>$G_1(s) \pm G_2(s) \pm G_3(s)$</td><td>相同輸入同時進入多個子系統，輸出於加法點匯合。</td></tr><tr><td><strong>負回授<span class="term-en">（Negative Feedback）</span></strong></td><td>$T(s) = \frac{G(s)}{1 + G(s)H(s)}$</td><td>最常見的控制結構，$G(s)$ 為前向路徑，$H(s)$ 為回授路徑。</td></tr><tr><td><strong>正回授<span class="term-en">（Positive Feedback）</span></strong></td><td>$T(s) = \frac{G(s)}{1 - G(s)H(s)}$</td><td>分母為減號，需注意系統穩定性。</td></tr></tbody></table></div>
-<pre><code class="language-mermaid">graph LR
+<div class="mermaid-wrap"><pre class="mermaid">graph LR
     R((&quot;R(s)&quot;)) --&gt; Sum((+ / -))
     Sum --&gt;|&quot;E(s)&quot;| G[&quot;G(s)&quot;]
     G --&gt; C((&quot;C(s)&quot;))
     G --&gt; H[&quot;H(s)&quot;]
-    H --&gt; Sum</code></pre>
+    H --&gt; Sum</pre></div>
 <h3 id="sec-29">2. 方塊移動等效規則 <span class="heading-en">Moving Blocks</span></h3>
 <p>當系統存在交錯的迴路，無法直接套用串並聯或回授公式時，需透過移動加法點或分支點來解耦：</p>
-<aside class="callout callout-tip"><div class="callout-header"><span class="callout-kicker">KEY POINT</span> <span class="callout-heading">記憶口訣：<strong><mark class="hl-green">訊號不變原則</mark></strong></span></div><div class="callout-body"><p>移動方塊 $G(s)$ 時，確保所有分支路徑與輸出端的最終訊號與移動前完全相同即可。</p></div></aside>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">記憶口訣：<strong><mark class="hl-green">訊號不變原則</mark></strong></span></div><div class="callout-body"><p>移動方塊 $G(s)$ 時，確保所有分支路徑與輸出端的最終訊號與移動前完全相同即可。</p></div></aside>
 <ul><li><strong>將加法點移至方塊 $G(s)$ 之前</strong>：進入加法點的另一路訊號需乘上 $\frac{1}{G(s)}$。</li><li><strong>將加法點移至方塊 $G(s)$ 之後</strong>：進入加法點的另一路訊號需乘上 $G(s)$。</li><li><strong>將分支點移至方塊 $G(s)$ 之前</strong>：分支出去的訊號需乘上 $G(s)$。</li><li><strong>將分支點移至方塊 $G(s)$ 之後</strong>：分支出去的訊號需乘上 $\frac{1}{G(s)}$。</li></ul>
 <hr>
 <h2 id="sec-43">5.3 回授系統分析與設計 <span class="heading-en">Analysis and Design of Feedback Systems</span></h2>
-<p>利用閉迴路轉移函數 $T(s) = \frac{G(s)}{1 + G(s)H(s)}$，可以將系統化簡為標準二階系統形式，進而求得暫態響應參數（如 $\zeta$、$\omega_n$、$\%OS$、$T_s$、$T_p$）：</p>
+<p>利用閉迴路轉移函數 $T(s) = \frac{G(s)}{1 + G(s)H(s)}$，可以將系統化簡為標準二階系統形式，進而求得暫態響應參數（如 $\xi$、$\omega_n$、$\%OS$、$T_s$、$T_p$）：</p>
 <div class="math-block">$$
-T(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}
+T(s) = \frac{\omega_n^2}{s^2 + 2\xi\omega_n s + \omega_n^2}
 $$</div>
-<ul><li><strong>設計應用</strong>：常透過調整前向增益 $K$（例如 $G(s) = \frac{K}{s(s+a)}$）來改變閉迴路極點位置，以滿足特定的阻尼比 $\zeta$ 或安定時間 $T_s$ 規格。</li></ul>
+<ul><li><strong>設計應用</strong>：常透過調整前向增益 $K$（例如 $G(s) = \frac{K}{s(s+a)}$）來改變閉迴路極點位置，以滿足特定的阻尼比 $\xi$ 或安定時間 $T_s$ 規格。</li></ul>
 <hr>
 <h2 id="sec-55">5.4 &amp; 5.5 訊號流程圖與梅森公式 - Signal-Flow Graphs &amp; Mason&#x27;s Rule</h2>
 <p>當方塊圖過於複雜時，轉成<strong><mark class="hl-green">訊號流程圖<span class="term-en">（SFG）</span></mark></strong>並套用<strong><mark class="hl-green">梅森增益公式（Mason&#x27;s Gain Formula）</mark></strong>是最快且最不容易出錯的方法。</p>
@@ -96,7 +83,7 @@ $$</div>
 T(s) = \frac{C(s)}{R(s)} = \frac{\sum_{k=1}^{n} T_k \Delta_k}{\Delta}
 $$</div>
 <aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">參數定義</span></div><div class="callout-body"><ul><li><strong>$T_k$（第 $k$ 條前向路徑增益）</strong>：從輸入節點到輸出節點，<strong>不重複經過任何節點</strong>的路徑上所有支路增益之乘積。</li><li><strong>迴路增益（Loop Gain, $L_i$）</strong>：從某節點出發並回到該節點，且不重複經過其他節點的封閉路徑增益。</li><li><strong>不接觸迴路<span class="term-en">（Nontouching Loops）</span></strong>：兩個或多個迴路之間<strong>沒有任何共用節點</strong>。</li><li><strong>$\Delta$（系統行列式）</strong>：<div class='li-cont'><div class="math-block">$$\Delta = 1 - \sum L_i + \sum L_i L_j - \sum L_i L_j L_k + \cdots $$</div></div><ul><li>$\sum L_i$：所有單獨迴路增益之和。</li><li>$\sum L_i L_j$：所有兩兩不接觸迴路增益乘積之和。</li><li>$\sum L_i L_j L_k$：所有三三不接觸迴路增益乘積之和（依此類推，正負交替）。</li></ul></li><li><strong>$\Delta_k$（第 $k$ 條前向路徑的餘因子）</strong>：將 $\Delta$ 中，<strong>所有與第 $k$ 條前向路徑 $T_k$ 有接觸（共用節點）的迴路刪除（設為 0）</strong>後所剩下的部分。</li></ul></div></aside>
-<aside class="callout callout-warning"><div class="callout-header"><span class="callout-kicker">CAUTION</span> <span class="callout-heading">常見錯誤提醒</span></div><div class="callout-body"><ol><li>判斷「接觸」與否是看<strong>共用節點<span class="term-en">（Node）</span></strong>，不是只看共用支路。</li><li>漏找高階迴路或前向路徑。建議依序從最短路徑／迴路開始列舉。</li></ol></div></aside>
+<aside class="callout callout-warning"><div class="callout-header"><span class="callout-heading">常見錯誤提醒</span></div><div class="callout-body"><ol><li>判斷「接觸」與否是看<strong>共用節點<span class="term-en">（Node）</span></strong>，不是只看共用支路。</li><li>漏找高階迴路或前向路徑。建議依序從最短路徑／迴路開始列舉。</li></ol></div></aside>
 <figure class="note-figure"><img src="../assets/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%20Ch5_1.jpg" alt="控制系統 Ch5_1.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <hr>
 <h2 id="sec-89">5.6 狀態方程式的訊號流程圖 <span class="heading-en">Signal-Flow Graphs of State Equations</span></h2>
@@ -173,6 +160,7 @@ $$</div>
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
     }
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
@@ -200,6 +188,29 @@ $$</div>
       };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    (function() {
+      const blocks = Array.from(document.querySelectorAll('pre.mermaid'));
+      blocks.forEach(el => { el.dataset.mermaidSrc = el.textContent; });
+      async function renderMermaid() {
+        if (!window.mermaid) return;
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        window.mermaid.initialize({
+          startOnLoad: false,
+          theme: isDark ? 'dark' : 'neutral',
+          fontFamily: '"Inter", "Noto Sans TC", sans-serif'
+        });
+        for (const el of blocks) {
+          el.removeAttribute('data-processed');
+          el.textContent = el.dataset.mermaidSrc;
+        }
+        await window.mermaid.run({ nodes: blocks });
+      }
+      window.rerenderMermaid = renderMermaid;
+      renderMermaid();
     })();
   </script>
 </body>

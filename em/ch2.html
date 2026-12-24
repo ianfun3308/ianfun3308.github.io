@@ -40,30 +40,17 @@
   </header>
 
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <nav><a class="nav-home " href="../index.html">目錄總覽</a>
-<div class="nav-group"><div class="nav-group-title">電磁學<span class="nav-group-en">Electromagnetics</span></div>
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">電磁學</div>
 <a class="nav-link " href="../em/ch1.html"><span class="ch-num">01</span><span>波動與電磁學基礎</span></a>
 <a class="nav-link active" href="../em/ch2.html"><span class="ch-num">02</span><span>傳輸線</span></a>
 <a class="nav-link " href="../em/ch3.html"><span class="ch-num">03</span><span>向量分析</span></a>
 <a class="nav-link " href="../em/ch4.html"><span class="ch-num">04</span><span>靜電學</span></a>
 <a class="nav-link " href="../em/ch5.html"><span class="ch-num">05</span><span>靜磁學</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">控制系統<span class="nav-group-en">Control Systems</span></div>
-<a class="nav-link " href="../cs/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
-<a class="nav-link " href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域建模</span></a>
-<a class="nav-link " href="../cs/ch3.html"><span class="ch-num">03</span><span>時域建模與狀態空間</span></a>
-<a class="nav-link " href="../cs/ch4.html"><span class="ch-num">04</span><span>時域響應</span></a>
-<a class="nav-link " href="../cs/ch5.html"><span class="ch-num">05</span><span>系統化簡</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">微積分<span class="nav-group-en">Calculus</span></div>
-<a class="nav-link " href="../calc/note-1.html"><span class="ch-num">01</span><span>微積分</span></a>
-</div></nav>
-    </aside>
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
     <main class="manuscript">
-      <header class="article-header"><div class="article-kicker">Electromagnetics · Chapter 2</div><h1>傳輸線</h1><p class="article-subtitle">Transmission Lines</p><div class="article-meta"><span>課程：電磁學 (EE-EM)</span><span>更新日期：2026-12-24</span></div></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章介紹高頻傳輸線的等效分布參數模型（$R&#x27;, L&#x27;, G&#x27;, C&#x27;$）、電報方程式、反射係數與駐波比<span class="term-en">（VSWR）</span>、輸入阻抗轉換與史密斯圖<span class="term-en">（Smith Chart）</span>等核心分析工具。</p></div></aside>
+      <header class="article-header"><div class="article-kicker">Electromagnetics · Chapter 2</div><h1>傳輸線</h1><p class="article-subtitle">Transmission Lines</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章介紹高頻傳輸線的等效分布參數模型（$R&#x27;, L&#x27;, G&#x27;, C&#x27;$）、電報方程式、反射係數與駐波比<span class="term-en">（VSWR）</span>、輸入阻抗轉換與史密斯圖<span class="term-en">（Smith Chart）</span>等核心分析工具。</p></div></aside>
 <hr>
 <h3 id="sec-7">可忽略的條件 <span class="heading-en">Negligible Line Length Condition</span></h3>
 <div class="math-block">$$
@@ -153,7 +140,7 @@ $$</div>
 <div class="math-block">$$
   Z_{in} = Z_0 \frac{Z_L + j Z_0 \tan(\beta l)}{Z_0 + j Z_L \tan(\beta l)}
 $$</div>
-<aside class="callout callout-note"><div class="callout-header"><span class="callout-kicker">REMARK</span> <span class="callout-heading">只要 $\alpha \ne 0$，一條無限長的傳輸線的輸入阻抗等於其特性阻抗</span></div><div class="callout-body"></div></aside>
+<aside class="callout callout-note"><div class="callout-header"><span class="callout-heading">只要 $\alpha \ne 0$，一條無限長的傳輸線的輸入阻抗等於其特性阻抗</span></div><div class="callout-body"></div></aside>
 <p>如果  $l = n (\lambda / 2)$</p>
 <div class="math-block">$$
 Z_{in} = Z_L
@@ -189,7 +176,7 @@ $$</div>
 <p>符號拆解： 上標的 $-$ 代表它是朝著負向（向後、從負載反射回來、朝向訊號源）前進的反射波。</p>
 <p>搭配的指數 $e^{\gamma z}$： 隨著 $z$ 增加（往回退），這個波會朝著訊號源方向傳播。</p>
 <hr>
-<aside class="callout callout-tip"><div class="callout-header"><span class="callout-kicker">KEY POINT</span> <span class="callout-heading">總結一個畫面</span></div><div class="callout-body"><p>想像你在丟球進一條長長的走廊（傳輸線）：</p>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">總結一個畫面</span></div><div class="callout-body"><p>想像你在丟球進一條長長的走廊（傳輸線）：</p>
 <ol><li>你丟出一顆球，它的初始力道就是 $V_0^+$（入射波）。</li><li>球滾到走廊盡頭撞到牆壁（負載阻抗 $Z_L$），牆壁阻力跟走廊本身不同（$Z_L \neq Z_0$）。</li><li>部分球的能量被彈了回來，彈回來的力道就是 $V_0^-$（反射波）。</li><li>彈回來的比例有多大？就是由電壓反射係數 $\Gamma = \frac{V_0^-}{V_0^+}$（也就是 $\frac{Z_L - Z_0}{Z_L + Z_0}$）來決定！</li></ol></div></aside>
 <hr>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch2_2.jpg" alt="電磁學 Ch2_2.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
@@ -226,6 +213,7 @@ $$</div>
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
     }
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
@@ -255,5 +243,6 @@ $$</div>
       onScroll();
     })();
   </script>
+
 </body>
 </html>

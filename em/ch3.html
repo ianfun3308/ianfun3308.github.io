@@ -40,65 +40,52 @@
   </header>
 
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <nav><a class="nav-home " href="../index.html">目錄總覽</a>
-<div class="nav-group"><div class="nav-group-title">電磁學<span class="nav-group-en">Electromagnetics</span></div>
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">電磁學</div>
 <a class="nav-link " href="../em/ch1.html"><span class="ch-num">01</span><span>波動與電磁學基礎</span></a>
 <a class="nav-link " href="../em/ch2.html"><span class="ch-num">02</span><span>傳輸線</span></a>
 <a class="nav-link active" href="../em/ch3.html"><span class="ch-num">03</span><span>向量分析</span></a>
 <a class="nav-link " href="../em/ch4.html"><span class="ch-num">04</span><span>靜電學</span></a>
 <a class="nav-link " href="../em/ch5.html"><span class="ch-num">05</span><span>靜磁學</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">控制系統<span class="nav-group-en">Control Systems</span></div>
-<a class="nav-link " href="../cs/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
-<a class="nav-link " href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域建模</span></a>
-<a class="nav-link " href="../cs/ch3.html"><span class="ch-num">03</span><span>時域建模與狀態空間</span></a>
-<a class="nav-link " href="../cs/ch4.html"><span class="ch-num">04</span><span>時域響應</span></a>
-<a class="nav-link " href="../cs/ch5.html"><span class="ch-num">05</span><span>系統化簡</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">微積分<span class="nav-group-en">Calculus</span></div>
-<a class="nav-link " href="../calc/note-1.html"><span class="ch-num">01</span><span>微積分</span></a>
-</div></nav>
-    </aside>
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
     <main class="manuscript">
-      <header class="article-header"><div class="article-kicker">Electromagnetics · Chapter 3</div><h1>向量分析</h1><p class="article-subtitle">Vector Analysis</p><div class="article-meta"><span>課程：電磁學 (EE-EM)</span><span>更新日期：2026-12-24</span></div></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>向量分析是電磁學（特別是 Maxwell&#x27;s Equations）的數學基礎。本章核心在於掌握<strong>三大座標系轉換</strong>、<strong>微分算子（梯度、散度、旋度）的物理意義與計算</strong>，以及<strong>三大積分定理</strong>。</p></div></aside>
+      <header class="article-header"><div class="article-kicker">Electromagnetics · Chapter 3</div><h1>向量分析</h1><p class="article-subtitle">Vector Analysis</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>向量分析是電磁學（特別是 Maxwell&#x27;s Equations）的數學基礎。本章核心在於掌握<strong>三大座標系轉換</strong>、<strong>微分算子（梯度、散度、旋度）的物理意義與計算</strong>，以及<strong>三大積分定理</strong>。</p></div></aside>
 <hr>
-<h2 id="sec-7">1. 向量代數 <span class="heading-en">Vector Algebra</span></h2>
-<h3 id="sec-9">1.1 基本運算 <span class="heading-en">Basic Operations</span></h3>
+<h2 id="sec-7">3.1 向量代數 <span class="heading-en">Vector Algebra</span></h2>
+<h3 id="sec-9">3.1.1 基本運算 <span class="heading-en">Basic Operations</span></h3>
 <p>設兩向量 $\mathbf{A} = A_x \hat{x} + A_y \hat{y} + A_z \hat{z}$ 與 $\mathbf{B} = B_x \hat{x} + B_y \hat{y} + B_z \hat{z}$：</p>
 <ul><li><strong><mark class="hl-green">內積<span class="term-en">（Dot Product）</span></mark></strong>：結果為純量<div class='li-cont'><div class="math-block">$$\mathbf{A} \cdot \mathbf{B} = AB \cos\theta = A_x B_x + A_y B_y + A_z B_z $$</div></div></li><li><strong><mark class="hl-green">外積<span class="term-en">（Cross Product）</span></mark></strong>：結果為向量，方向遵循右手定則<div class='li-cont'><div class="math-block">$$\mathbf{A} \times \mathbf{B} = \begin{vmatrix} \hat{x} &amp; \hat{y} &amp; \hat{z} \\ A_x &amp; A_y &amp; A_z \\ B_x &amp; B_y &amp; B_z \end{vmatrix} $$</div></div></li></ul>
-<h3 id="sec-18">1.2 三重積 <span class="heading-en">Triple Products</span></h3>
+<h3 id="sec-18">3.1.2 三重積 <span class="heading-en">Triple Products</span></h3>
 <ul><li><strong>純量三重積</strong>（代表平行六面體體積）：<div class='li-cont'><div class="math-block">$$\mathbf{A} \cdot (\mathbf{B} \times \mathbf{C}) = \mathbf{B} \cdot (\mathbf{C} \times \mathbf{A}) = \mathbf{C} \cdot (\mathbf{A} \times \mathbf{B}) $$</div></div></li><li><strong>向量三重積</strong>（BAC-CAB 公式）：<div class='li-cont'><div class="math-block">$$\mathbf{A} \times (\mathbf{B} \times \mathbf{C}) = \mathbf{B}(\mathbf{A} \cdot \mathbf{C}) - \mathbf{C}(\mathbf{A} \cdot \mathbf{B}) $$</div></div></li></ul>
 <hr>
-<h2 id="sec-27">2. 向量微積分與微分算子 <span class="heading-en">Vector Calculus</span></h2>
+<h2 id="sec-27">3.2 向量微積分與微分算子 <span class="heading-en">Vector Calculus</span></h2>
 <p>在直角座標系中，定義 <strong><mark class="hl-green">Del 算子（$\nabla$）</mark></strong>：</p>
 <div class="math-block">$$
 \nabla = \hat{x}\frac{\partial}{\partial x} + \hat{y}\frac{\partial}{\partial y} + \hat{z}\frac{\partial}{\partial z}
 $$</div>
-<h3 id="sec-35">2.1 梯度 <span class="heading-en">Gradient</span></h3>
+<h3 id="sec-35">3.2.1 梯度 <span class="heading-en">Gradient</span></h3>
 <ul><li><strong>作用對象</strong>：純量場 $T(x,y,z)$ $\rightarrow$ 產生<strong>向量場</strong></li><li><strong>定義</strong>：<div class='li-cont'><div class="math-block">$$\nabla T = \frac{\partial T}{\partial x}\hat{x} + \frac{\partial T}{\partial y}\hat{y} + \frac{\partial T}{\partial z}\hat{z} $$</div></div></li><li><strong>物理意義</strong>：指向純量場<strong>增加最快</strong>的方向，其大小為該方向的最大變化率。</li><li><strong>電磁學應用</strong>：電場與電位的關係 $\mathbf{E} = -\nabla V$。</li></ul>
-<h3 id="sec-43">2.2 散度 <span class="heading-en">Divergence</span></h3>
+<h3 id="sec-43">3.2.2 散度 <span class="heading-en">Divergence</span></h3>
 <ul><li><strong>作用對象</strong>：向量場 $\mathbf{v}$ $\rightarrow$ 產生<strong>純量場</strong></li><li><strong>定義</strong>：<div class='li-cont'><div class="math-block">$$\nabla \cdot \mathbf{v} = \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial v_z}{\partial z} $$</div></div></li><li><strong>物理意義</strong>：衡量向量場在某一點「發散（源頭, source）」或「匯聚（匯點, sink）」的程度。</li><li><strong>電磁學應用</strong>：高斯定律微分形式 $\nabla \cdot \mathbf{E} = \frac{\rho}{\epsilon_0}$、磁場無單極 $\nabla \cdot \mathbf{B} = 0$。</li></ul>
-<h3 id="sec-51">2.3 旋度 <span class="heading-en">Curl</span></h3>
+<h3 id="sec-51">3.2.3 旋度 <span class="heading-en">Curl</span></h3>
 <ul><li><strong>作用對象</strong>：向量場 $\mathbf{v}$ $\rightarrow$ 產生<strong>向量場</strong></li><li><strong>定義</strong>：<div class='li-cont'><div class="math-block">$$\nabla \times \mathbf{v} = \begin{vmatrix} \hat{x} &amp; \hat{y} &amp; \hat{z} \\ \frac{\partial}{\partial x} &amp; \frac{\partial}{\partial y} &amp; \frac{\partial}{\partial z} \\ v_x &amp; v_y &amp; v_z \end{vmatrix} $$</div></div></li><li><strong>物理意義</strong>：衡量向量場在某一點的「旋轉（渦流）」程度。</li><li><strong>電磁學應用</strong>：法拉第定律 $\nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}$、安培定律 $\nabla \times \mathbf{B} = \mu_0 \mathbf{J}$。</li></ul>
-<h3 id="sec-59">2.4 常用二階微分恆等式 <span class="heading-en">Second-Order Derivative Identities</span></h3>
-<aside class="callout callout-tip"><div class="callout-header"><span class="callout-kicker">KEY POINT</span> <span class="callout-heading">必背兩大零恆等式</span></div><div class="callout-body"><ol><li>任何梯度的旋度恆為零（高度變化會旋轉嗎？不會）：<div class='li-cont'><div class="math-block">$$\nabla \times (\nabla T) = \mathbf{0} $$</div></div></li><li>任何旋度的散度恆為零（漩渦中心的總和永遠等於 0）：<div class='li-cont'><div class="math-block">$$\nabla \cdot (\nabla \times \mathbf{v}) = 0 $$</div></div></li></ol></div></aside>
+<h3 id="sec-59">3.2.4 常用二階微分恆等式 <span class="heading-en">Second-Order Derivative Identities</span></h3>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">必背兩大零恆等式</span></div><div class="callout-body"><ol><li>任何梯度的旋度恆為零（沿山坡繞一圈回到原點，不會憑空變高，故沒有漩渦）：<div class='li-cont'><div class="math-block">$$\nabla \times (\nabla T) = \mathbf{0} $$</div></div></li><li>任何旋度的散度恆為零（純粹打轉的漩渦沒有起點也沒有終點，淨流出必為 0）：<div class='li-cont'><div class="math-block">$$\nabla \cdot (\nabla \times \mathbf{v}) = 0 $$</div></div></li></ol></div></aside>
 <ul><li><strong>拉普拉斯算子<span class="term-en">（Laplacian）</span></strong>：<div class='li-cont'><div class="math-block">$$\nabla^2 T = \nabla \cdot (\nabla T) = \frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} + \frac{\partial^2 T}{\partial z^2} $$</div></div></li><li><strong>旋度的旋度</strong>：<div class='li-cont'><div class="math-block">$$\nabla \times (\nabla \times \mathbf{v}) = \nabla(\nabla \cdot \mathbf{v}) - \nabla^2 \mathbf{v} $$</div></div></li></ul>
 <hr>
-<h2 id="sec-74">3. 基本積分定理 <span class="heading-en">Fundamental Theorems</span></h2>
-<h3 id="sec-76">3.1 梯度基本定理 <span class="heading-en">Fundamental Theorem for Gradients</span></h3>
+<h2 id="sec-74">3.3 基本積分定理 <span class="heading-en">Fundamental Theorems</span></h2>
+<h3 id="sec-76">3.3.1 梯度基本定理 <span class="heading-en">Fundamental Theorem for Gradients</span></h3>
 <div class="math-block">$$
 \int_{\mathbf{a}}^{\mathbf{b}} (\nabla T) \cdot d\mathbf{l} = T(\mathbf{b}) - T(\mathbf{a})
 $$</div>
 <ul><li><strong>推論</strong>：保守場的線積分與路徑無關，只與起點和終點有關；封閉路徑積分為零（$\oint (\nabla T) \cdot d\mathbf{l} = 0$）。</li></ul>
-<h3 id="sec-84">3.2 散度定理（高斯定理） <span class="heading-en">Divergence Theorem</span></h3>
+<h3 id="sec-84">3.3.2 散度定理（高斯定理） <span class="heading-en">Divergence Theorem</span></h3>
 <p>將<strong>體積分</strong>轉換為封閉曲面的<strong>面積分</strong>：</p>
 <div class="math-block">$$
 \int_{\mathcal{V}} (\nabla \cdot \mathbf{v}) \, d\tau = \oint_{\mathcal{S}} \mathbf{v} \cdot d\mathbf{a}
 $$</div>
-<h3 id="sec-92">3.3 旋度定理（斯托克斯定理） - Stokes&#x27; Theorem</h3>
+<h3 id="sec-92">3.3.3 旋度定理（斯托克斯定理） - Stokes&#x27; Theorem</h3>
 <p>將開曲面的<strong>面積分</strong>轉換為其邊界封閉曲線的<strong>線積分</strong>：</p>
 <div class="math-block">$$
 \int_{\mathcal{S}} (\nabla \times \mathbf{v}) \cdot d\mathbf{a} = \oint_{\mathcal{P}} \mathbf{v} \cdot d\mathbf{l}
@@ -111,7 +98,7 @@ $$</div>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch3_3.jpg" alt="電磁學 Ch3_3.jpg" loading="lazy" onclick="openLightbox(this)"></figure><nav class="pager" aria-label="章節切換"><a href="ch2.html"><span class="pager-lbl">Previous · Ch 2</span><span class="pager-title">傳輸線</span></a><a class="pager-next" href="ch4.html"><span class="pager-lbl">Next · Ch 4</span><span class="pager-title">靜電學</span></a></nav>
     </main>
 
-    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">1. 向量代數</a><a class="toc-link toc-d1" href="#sec-9">1.1 基本運算</a><a class="toc-link toc-d1" href="#sec-18">1.2 三重積</a><a class="toc-link toc-d0" href="#sec-27">2. 向量微積分與微分算子</a><a class="toc-link toc-d1" href="#sec-35">2.1 梯度</a><a class="toc-link toc-d1" href="#sec-43">2.2 散度</a><a class="toc-link toc-d1" href="#sec-51">2.3 旋度</a><a class="toc-link toc-d1" href="#sec-59">2.4 常用二階微分恆等式</a><a class="toc-link toc-d0" href="#sec-74">3. 基本積分定理</a><a class="toc-link toc-d1" href="#sec-76">3.1 梯度基本定理</a><a class="toc-link toc-d1" href="#sec-84">3.2 散度定理（高斯定理）</a><a class="toc-link toc-d1" href="#sec-92">3.3 旋度定理（斯托克斯定理）</a></nav></aside>
+    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">3.1 向量代數</a><a class="toc-link toc-d1" href="#sec-9">3.1.1 基本運算</a><a class="toc-link toc-d1" href="#sec-18">3.1.2 三重積</a><a class="toc-link toc-d0" href="#sec-27">3.2 向量微積分與微分算子</a><a class="toc-link toc-d1" href="#sec-35">3.2.1 梯度</a><a class="toc-link toc-d1" href="#sec-43">3.2.2 散度</a><a class="toc-link toc-d1" href="#sec-51">3.2.3 旋度</a><a class="toc-link toc-d1" href="#sec-59">3.2.4 常用二階微分恆等式</a><a class="toc-link toc-d0" href="#sec-74">3.3 基本積分定理</a><a class="toc-link toc-d1" href="#sec-76">3.3.1 梯度基本定理</a><a class="toc-link toc-d1" href="#sec-84">3.3.2 散度定理（高斯定理）</a><a class="toc-link toc-d1" href="#sec-92">3.3.3 旋度定理（斯托克斯定理）</a></nav></aside>
   </div>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -128,6 +115,7 @@ $$</div>
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
     }
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
@@ -157,5 +145,6 @@ $$</div>
       onScroll();
     })();
   </script>
+
 </body>
 </html>

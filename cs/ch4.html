@@ -40,42 +40,29 @@
   </header>
 
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <nav><a class="nav-home " href="../index.html">目錄總覽</a>
-<div class="nav-group"><div class="nav-group-title">電磁學<span class="nav-group-en">Electromagnetics</span></div>
-<a class="nav-link " href="../em/ch1.html"><span class="ch-num">01</span><span>波動與電磁學基礎</span></a>
-<a class="nav-link " href="../em/ch2.html"><span class="ch-num">02</span><span>傳輸線</span></a>
-<a class="nav-link " href="../em/ch3.html"><span class="ch-num">03</span><span>向量分析</span></a>
-<a class="nav-link " href="../em/ch4.html"><span class="ch-num">04</span><span>靜電學</span></a>
-<a class="nav-link " href="../em/ch5.html"><span class="ch-num">05</span><span>靜磁學</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">控制系統<span class="nav-group-en">Control Systems</span></div>
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">控制系統</div>
 <a class="nav-link " href="../cs/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
 <a class="nav-link " href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域建模</span></a>
 <a class="nav-link " href="../cs/ch3.html"><span class="ch-num">03</span><span>時域建模與狀態空間</span></a>
 <a class="nav-link active" href="../cs/ch4.html"><span class="ch-num">04</span><span>時域響應</span></a>
 <a class="nav-link " href="../cs/ch5.html"><span class="ch-num">05</span><span>系統化簡</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">微積分<span class="nav-group-en">Calculus</span></div>
-<a class="nav-link " href="../calc/note-1.html"><span class="ch-num">01</span><span>微積分</span></a>
-</div></nav>
-    </aside>
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
     <main class="manuscript">
-      <header class="article-header"><div class="article-kicker">Control Systems · Chapter 4</div><h1>時域響應</h1><p class="article-subtitle">Time Response</p><div class="article-meta"><span>課程：控制系統 (EE-CS)</span><span>更新日期：2026-12-24</span></div></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章探討線性非時變<span class="term-en">（LTI）</span>系統在時域中的動態行為。核心在於區分<strong>自然響應與強制響應</strong>、理解<strong>極點位置與主導極點</strong>對穩定性與暫態的影響，並熟練掌握<strong>一階系統</strong>與<strong>二階系統（特別是欠阻尼）</strong>的關鍵時域規格公式。</p></div></aside>
+      <header class="article-header"><div class="article-kicker">Control Systems · Chapter 4</div><h1>時域響應</h1><p class="article-subtitle">Time Response</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章探討線性非時變<span class="term-en">（LTI）</span>系統在時域中的動態行為。核心在於區分<strong>自然響應與強制響應</strong>、理解<strong>極點位置與主導極點</strong>對穩定性與暫態的影響，並熟練掌握<strong>一階系統</strong>與<strong>二階系統（特別是欠阻尼）</strong>的關鍵時域規格公式。</p></div></aside>
 <hr>
-<h2 id="sec-7">1. <mark class="hl-red">時間響應 <span class="heading-en">Time Response</span></mark></h2>
-<h3 id="sec-9">1.1 <mark class="hl-red">自然響應 / 齊性解 <span class="heading-en">Natural Response</span></mark></h3>
+<h2 id="sec-7">4.1 <mark class="hl-red">時間響應 <span class="heading-en">Time Response</span></mark></h2>
+<h3 id="sec-9">4.1.1 <mark class="hl-red">自然響應／齊性解 <span class="heading-en">Natural Response</span></mark></h3>
 <ul><li><strong>定義</strong>：系統在沒有外加激發源（外力或輸入設為零）的情況下，僅由初始條件（例如電容的初始電壓、電感的初始電流）所產生的響應。</li><li><strong>特性</strong>：<ul><li>反映了系統內部的能量釋放或轉移。</li><li>由系統的特徵方程式（系統的根或極點）決定。</li><li>通常會隨著時間衰減趨向於零（若系統有阻尼）。</li><li>也被稱為<strong>零輸入響應<span class="term-en">（Zero-Input Response, ZIR）</span></strong>。</li></ul></li></ul>
-<h3 id="sec-18">1.2 <mark class="hl-red">強制響應 / 特解 <span class="heading-en">Forced Response</span></mark></h3>
+<h3 id="sec-18">4.1.2 <mark class="hl-red">強制響應／特解 <span class="heading-en">Forced Response</span></mark></h3>
 <ul><li><strong>定義</strong>：系統在有外加激發源（輸入訊號或外力）的作用下，假設初始條件全為零時所產生的響應。</li><li><strong>特性</strong>：<ul><li>反映了系統對外部刺激的跟隨或穩定狀態。</li><li>其波形或形式會受到外部輸入函數的型態所影響（例如輸入是正弦波，強制響應最終也會呈現正弦波）。</li><li>在長期穩定後，通常對應到系統的<strong>穩態響應<span class="term-en">（Steady-State Response）</span></strong>。</li><li>也被稱為<strong>零狀態響應<span class="term-en">（Zero-State Response, ZSR）</span></strong>。</li></ul></li></ul>
-<h3 id="sec-27">1.3 <mark class="hl-red">總響應 <span class="heading-en">Total Response</span></mark></h3>
+<h3 id="sec-27">4.1.3 <mark class="hl-red">總響應 <span class="heading-en">Total Response</span></mark></h3>
 <div class="math-block">$$
 \boxed{\text{Total response} = \text{Natural response} + \text{Forced response}}
 $$</div>
 <hr>
-<h2 id="sec-35">2. <mark class="hl-green">極點與零點 <span class="heading-en">Poles and Zeros</span></mark></h2>
+<h2 id="sec-35">4.2 <mark class="hl-green">極點與零點 <span class="heading-en">Poles and Zeros</span></mark></h2>
 <div class="math-block">$$
 \begin{aligned}
 G(s) &amp;= \frac{Y(s)}{R(s)} \\
@@ -90,33 +77,33 @@ y(t) = A e^{pt}
 $$</div>
 <p>那麼，極點 $p$ 的位置會決定這個指數項的時域行為：</p>
 <div class="table-wrap"><table><thead><tr><th>極點位置</th><th>響應特性</th></tr></thead><tbody><tr><td>$p &lt; 0$</td><td>指數衰減（穩定）</td></tr><tr><td>$p &gt; 0$</td><td>指數成長，通常代表不穩定</td></tr><tr><td>$p = 0$</td><td>常數項</td></tr><tr><td>$p = \sigma + j\omega$，$\sigma &lt; 0$</td><td>衰減振盪（穩定）</td></tr><tr><td>$p = \sigma + j\omega$，$\sigma &gt; 0$</td><td>振幅逐漸增加的振盪（不穩定）</td></tr></tbody></table></div>
-<h3 id="sec-66">2.1 <mark class="hl-green">主導極點 <span class="heading-en">Dominant Poles</span></mark></h3>
-<aside class="callout callout-tip"><div class="callout-header"><span class="callout-kicker">KEY POINT</span> <span class="callout-heading">核心概念</span></div><div class="callout-body"><p><strong>主導極點是最影響系統長時間暫態響應的極點，通常是實部最接近虛軸的極點。</strong> 當系統有多個極點時，對穩定系統而言，通常衰減速度最慢的極點會對暫態響應產生最大的影響；若有零點或極零相消，仍需進一步檢查實際響應。</p></div></aside>
+<h3 id="sec-66">4.2.1 <mark class="hl-green">主導極點 <span class="heading-en">Dominant Poles</span></mark></h3>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">核心概念</span></div><div class="callout-body"><p><strong>主導極點是最影響系統長時間暫態響應的極點，通常是實部最接近虛軸的極點。</strong> 當系統有多個極點時，對穩定系統而言，通常衰減速度最慢的極點會對暫態響應產生最大的影響；若有零點或極零相消，仍需進一步檢查實際響應。</p></div></aside>
 <hr>
-<h2 id="sec-74">3. <mark class="hl-red">一階系統 <span class="heading-en">First-Order Systems</span></mark></h2>
+<h2 id="sec-74">4.3 <mark class="hl-red">一階系統 <span class="heading-en">First-Order Systems</span></mark></h2>
 <figure class="note-figure"><img src="../assets/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%20Ch4_1.png" alt="控制系統 Ch4_1.png" loading="lazy" onclick="openLightbox(this)"></figure>
 <p>若一階系統的極點為 $s = -a$（$a &gt; 0$），其單位步階響應的三項關鍵時域規格如下：</p>
 <ul><li><strong><mark class="hl-red">時間常數<span class="term-en">（Time Constant）</span></mark></strong>：到達終值 $63.2\%$ 所需時間<div class='li-cont'><div class="math-block">$$\boxed{\tau = \frac{1}{a}} $$</div></div></li><li><strong><mark class="hl-red">安定時間<span class="term-en">（Settling Time）</span></mark></strong>：採用 $2\%$ 準則（到達終值 $98\%$）<div class='li-cont'><div class="math-block">$$\boxed{t_s \approx 4\tau} $$</div></div></li><li><strong><mark class="hl-red">上升時間<span class="term-en">（Rise Time）</span></mark></strong>：採用 $10\%$ 到 $90\%$ 的定義<div class='li-cont'><div class="math-block">$$\boxed{t_r \approx 2.2\tau} $$</div></div></li></ul>
 <hr>
-<h2 id="sec-89">4. <mark class="hl-green">二階系統 <span class="heading-en">Second-Order Systems</span></mark></h2>
+<h2 id="sec-89">4.4 <mark class="hl-green">二階系統 <span class="heading-en">Second-Order Systems</span></mark></h2>
 <p>標準二階系統轉移函數與特徵根（極點）：</p>
 <div class="math-block">$$
-\boxed{G(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}}
+\boxed{G(s) = \frac{\omega_n^2}{s^2 + 2\xi\omega_n s + \omega_n^2}}
 $$</div>
 <div class="math-block">$$
-\boxed{s_{1,2} = -\zeta\omega_n \pm \omega_n\sqrt{\zeta^2 - 1}}
+\boxed{s_{1,2} = -\xi\omega_n \pm \omega_n\sqrt{\xi^2 - 1}}
 $$</div>
-<ul><li>$\omega_n$：<strong><mark class="hl-green">未阻尼自然頻率<span class="term-en">（Undamped Natural Frequency）</span></mark></strong>，系統在沒有任何能量損耗（阻尼為零）時振盪的角頻率，單位為 $\text{rad/s}$，決定系統反應的基本時間尺度（快慢）。</li><li>$\zeta$：<strong><mark class="hl-green">阻尼比<span class="term-en">（Damping Ratio）</span></mark></strong>，無因次參數，表示實際阻尼與臨界阻尼的比值，決定系統響應的振盪程度與形狀。</li></ul>
-<h3 id="sec-104">4.1 四種阻尼狀態比較 <span class="heading-en">Four Damping States</span></h3>
-<div class="table-wrap"><table><thead><tr><th>阻尼狀態</th><th>阻尼比</th><th>極點位置</th><th>響應特徵</th></tr></thead><tbody><tr><td><strong>無阻尼<span class="term-en">（Undamped）</span></strong></td><td>$\zeta = 0$</td><td>共軛純虛根 $\pm j\omega_n$</td><td>持續等幅振盪，永不收斂。</td></tr><tr><td><strong><mark class="hl-green">欠阻尼<span class="term-en">（Underdamped）</span></mark></strong></td><td>$0 &lt; \zeta &lt; 1$</td><td>共軛複數根 $-\sigma \pm j\omega_d$</td><td>帶有指數衰減的振盪，有超越量<span class="term-en">（Overshoot）</span>，實務最常見。</td></tr><tr><td><strong>臨界阻尼<span class="term-en">（Critically Damped）</span></strong></td><td>$\zeta = 1$</td><td>負實軸重根 $-\omega_n$</td><td><strong>無超越量</strong>且收斂速度最快的單調上升響應。</td></tr><tr><td><strong>過阻尼<span class="term-en">（Overdamped）</span></strong></td><td>$\zeta &gt; 1$</td><td>兩個相異負實根</td><td>無振盪、無超越量，但反應遲緩，由較靠近虛軸的主導極點決定速度。</td></tr></tbody></table></div>
+<ul><li>$\omega_n$：<strong><mark class="hl-green">未阻尼自然頻率<span class="term-en">（Undamped Natural Frequency）</span></mark></strong>，系統在沒有任何能量損耗（阻尼為零）時振盪的角頻率，單位為 $\text{rad/s}$，決定系統反應的基本時間尺度（快慢）。</li><li>$\xi$：<strong><mark class="hl-green">阻尼比<span class="term-en">（Damping Ratio）</span></mark></strong>，無因次參數，表示實際阻尼與臨界阻尼的比值，決定系統響應的振盪程度與形狀。</li></ul>
+<h3 id="sec-104">4.4.1 四種阻尼狀態比較 <span class="heading-en">Four Damping States</span></h3>
+<div class="table-wrap"><table><thead><tr><th>阻尼狀態</th><th>阻尼比</th><th>極點位置</th><th>響應特徵</th></tr></thead><tbody><tr><td><strong>無阻尼<span class="term-en">（Undamped）</span></strong></td><td>$\xi = 0$</td><td>共軛純虛根 $\pm j\omega_n$</td><td>持續等幅振盪，永不收斂。</td></tr><tr><td><strong><mark class="hl-green">欠阻尼<span class="term-en">（Underdamped）</span></mark></strong></td><td>$0 &lt; \xi &lt; 1$</td><td>共軛複數根 $-\sigma \pm j\omega_d$</td><td>帶有指數衰減的振盪，有超越量<span class="term-en">（Overshoot）</span>，實務最常見。</td></tr><tr><td><strong>臨界阻尼<span class="term-en">（Critically Damped）</span></strong></td><td>$\xi = 1$</td><td>負實軸重根 $-\omega_n$</td><td><strong>無超越量</strong>且收斂速度最快的單調上升響應。</td></tr><tr><td><strong>過阻尼<span class="term-en">（Overdamped）</span></strong></td><td>$\xi &gt; 1$</td><td>兩個相異負實根</td><td>無振盪、無超越量，但反應遲緩，由較靠近虛軸的主導極點決定速度。</td></tr></tbody></table></div>
 <p>在欠阻尼中，若 $\theta$ 定義為極點連線與負實軸之間的夾角，則：</p>
 <div class="math-block">$$
-\boxed{\cos\theta = \zeta}
+\boxed{\cos\theta = \xi}
 $$</div>
-<h3 id="sec-119">4.2 欠阻尼二階系統暫態規格 <span class="heading-en">Underdamped Performance Specifications</span></h3>
-<ul><li><strong><mark class="hl-green">尖峰時間<span class="term-en">（Peak Time）</span></mark></strong>：欠阻尼步階響應第一次到達最大峰值所需的時間。<div class='li-cont'><div class="math-block">$$T_p = \frac{\pi}{\omega_n\sqrt{1-\zeta^2}} $$</div></div></li><li><strong><mark class="hl-green">百分超越量<span class="term-en">（Percent Overshoot）</span></mark></strong>：輸出第一次峰值超過最終值的幅度，占最終值的百分比。<div class='li-cont'><div class="math-block">$$\%OS = \exp\left(-\frac{\zeta\pi}{\sqrt{1-\zeta^2}}\right) \times 100\% $$</div></div></li><li><strong><mark class="hl-green">安定時間<span class="term-en">（Settling Time）</span></mark></strong>：輸出進入並持續保持在最終值指定誤差範圍內所需的時間（採用 $2\%$ 準則時常用下式估算）。<div class='li-cont'><div class="math-block">$$T_s \approx \frac{4}{\zeta\omega_n} $$</div></div></li><li><strong><mark class="hl-green">上升時間<span class="term-en">（Rise Time）</span></mark></strong>：輸出從最終值的指定低百分比上升至指定高百分比所需的時間。對欠阻尼二階系統，通常依照課本定義或響應曲線查表；若採用 $0\%$ 到 $100\%$ 的首次到達時間，則可由阻尼振盪的解析式求得。</li></ul>
+<h3 id="sec-119">4.4.2 欠阻尼二階系統暫態規格 <span class="heading-en">Underdamped Performance Specifications</span></h3>
+<ul><li><strong><mark class="hl-green">尖峰時間<span class="term-en">（Peak Time）</span></mark></strong>：欠阻尼步階響應第一次到達最大峰值所需的時間。<div class='li-cont'><div class="math-block">$$T_p = \frac{\pi}{\omega_n\sqrt{1-\xi^2}} $$</div></div></li><li><strong><mark class="hl-green">百分超越量<span class="term-en">（Percent Overshoot）</span></mark></strong>：輸出第一次峰值超過最終值的幅度，占最終值的百分比。<div class='li-cont'><div class="math-block">$$\%OS = \exp\left(-\frac{\xi\pi}{\sqrt{1-\xi^2}}\right) \times 100\% $$</div></div></li><li><strong><mark class="hl-green">安定時間<span class="term-en">（Settling Time）</span></mark></strong>：輸出進入並持續保持在最終值指定誤差範圍內所需的時間（採用 $2\%$ 準則時常用下式估算）。<div class='li-cont'><div class="math-block">$$T_s \approx \frac{4}{\xi\omega_n} $$</div></div></li><li><strong><mark class="hl-green">上升時間<span class="term-en">（Rise Time）</span></mark></strong>：輸出從最終值的指定低百分比上升至指定高百分比所需的時間。對欠阻尼二階系統，通常依照課本定義或響應曲線查表；若採用 $0\%$ 到 $100\%$ 的首次到達時間，則可由阻尼振盪的解析式求得。</li></ul>
 <hr>
-<h2 id="sec-131">5. 補充：狀態方程式 $s$ 域解 vs. 轉移函數 - State Equations in $s$-Domain vs. Transfer Function</h2>
+<h2 id="sec-131">4.5 補充：狀態方程式 $s$ 域解 vs. 轉移函數 - State Equations in $s$-Domain vs. Transfer Function</h2>
 <p>對狀態空間方程式取拉普拉斯轉換，即可同時看見<strong>零輸入響應（由初始狀態 $\mathbf{x}(0)$ 決定）</strong>與<strong>零狀態響應（由轉移函數 $G(s)$ 決定）</strong>的完整結構：</p>
 <figure class="note-figure"><img src="../assets/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%20Ch4_2.jpg" alt="控制系統 Ch4_2.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <hr>
@@ -127,7 +114,7 @@ $$</div>
 <figure class="note-figure"><img src="../assets/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%B5%B1%20Ch4_4.jpg" alt="控制系統 Ch4_4.jpg" loading="lazy" onclick="openLightbox(this)"></figure><nav class="pager" aria-label="章節切換"><a href="ch3.html"><span class="pager-lbl">Previous · Ch 3</span><span class="pager-title">時域建模與狀態空間</span></a><a class="pager-next" href="ch5.html"><span class="pager-lbl">Next · Ch 5</span><span class="pager-title">系統化簡</span></a></nav>
     </main>
 
-    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">1. 時間響應</a><a class="toc-link toc-d1" href="#sec-9">1.1 自然響應 / 齊性解</a><a class="toc-link toc-d1" href="#sec-18">1.2 強制響應 / 特解</a><a class="toc-link toc-d1" href="#sec-27">1.3 總響應</a><a class="toc-link toc-d0" href="#sec-35">2. 極點與零點</a><a class="toc-link toc-d1" href="#sec-66">2.1 主導極點</a><a class="toc-link toc-d0" href="#sec-74">3. 一階系統</a><a class="toc-link toc-d0" href="#sec-89">4. 二階系統</a><a class="toc-link toc-d1" href="#sec-104">4.1 四種阻尼狀態比較</a><a class="toc-link toc-d1" href="#sec-119">4.2 欠阻尼二階系統暫態規格</a><a class="toc-link toc-d0" href="#sec-131">5. 補充：狀態方程式 $s$ 域解 vs. 轉移函數</a><a class="toc-link toc-d0" href="#sec-139">本章總複習速查圖</a></nav></aside>
+    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">4.1 時間響應</a><a class="toc-link toc-d1" href="#sec-9">4.1.1 自然響應／齊性解</a><a class="toc-link toc-d1" href="#sec-18">4.1.2 強制響應／特解</a><a class="toc-link toc-d1" href="#sec-27">4.1.3 總響應</a><a class="toc-link toc-d0" href="#sec-35">4.2 極點與零點</a><a class="toc-link toc-d1" href="#sec-66">4.2.1 主導極點</a><a class="toc-link toc-d0" href="#sec-74">4.3 一階系統</a><a class="toc-link toc-d0" href="#sec-89">4.4 二階系統</a><a class="toc-link toc-d1" href="#sec-104">4.4.1 四種阻尼狀態比較</a><a class="toc-link toc-d1" href="#sec-119">4.4.2 欠阻尼二階系統暫態規格</a><a class="toc-link toc-d0" href="#sec-131">4.5 補充：狀態方程式 $s$ 域解 vs. 轉移函數</a><a class="toc-link toc-d0" href="#sec-139">本章總複習速查圖</a></nav></aside>
   </div>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -144,6 +131,7 @@ $$</div>
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
     }
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
@@ -173,5 +161,6 @@ $$</div>
       onScroll();
     })();
   </script>
+
 </body>
 </html>

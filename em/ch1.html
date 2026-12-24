@@ -40,30 +40,17 @@
   </header>
 
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <nav><a class="nav-home " href="../index.html">目錄總覽</a>
-<div class="nav-group"><div class="nav-group-title">電磁學<span class="nav-group-en">Electromagnetics</span></div>
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">電磁學</div>
 <a class="nav-link active" href="../em/ch1.html"><span class="ch-num">01</span><span>波動與電磁學基礎</span></a>
 <a class="nav-link " href="../em/ch2.html"><span class="ch-num">02</span><span>傳輸線</span></a>
 <a class="nav-link " href="../em/ch3.html"><span class="ch-num">03</span><span>向量分析</span></a>
 <a class="nav-link " href="../em/ch4.html"><span class="ch-num">04</span><span>靜電學</span></a>
 <a class="nav-link " href="../em/ch5.html"><span class="ch-num">05</span><span>靜磁學</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">控制系統<span class="nav-group-en">Control Systems</span></div>
-<a class="nav-link " href="../cs/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
-<a class="nav-link " href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域建模</span></a>
-<a class="nav-link " href="../cs/ch3.html"><span class="ch-num">03</span><span>時域建模與狀態空間</span></a>
-<a class="nav-link " href="../cs/ch4.html"><span class="ch-num">04</span><span>時域響應</span></a>
-<a class="nav-link " href="../cs/ch5.html"><span class="ch-num">05</span><span>系統化簡</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">微積分<span class="nav-group-en">Calculus</span></div>
-<a class="nav-link " href="../calc/note-1.html"><span class="ch-num">01</span><span>微積分</span></a>
-</div></nav>
-    </aside>
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
     <main class="manuscript">
-      <header class="article-header"><div class="article-kicker">Electromagnetics · Chapter 1</div><h1>波動與電磁學基礎</h1><p class="article-subtitle">Waves and Electromagnetics Basics</p><div class="article-meta"><span>課程：電磁學 (EE-EM)</span><span>更新日期：2026-12-24</span></div></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章建立電磁波傳播的基本觀念，包含<strong>行波數學表達式與傳播方向判斷</strong>，以及<strong>傳輸線特徵阻抗、傳播常數與負載阻抗匹配</strong>等核心名詞。</p></div></aside>
+      <header class="article-header"><div class="article-kicker">Electromagnetics · Chapter 1</div><h1>波動與電磁學基礎</h1><p class="article-subtitle">Waves and Electromagnetics Basics</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章建立電磁波傳播的基本觀念，包含<strong>行波數學表達式與傳播方向判斷</strong>，以及<strong>傳輸線特徵阻抗、傳播常數與負載阻抗匹配</strong>等核心名詞。</p></div></aside>
 <hr>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch1_1.png" alt="電磁學 Ch1_1.png" loading="lazy" onclick="openLightbox(this)"></figure>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch1_2.png" alt="電磁學 Ch1_2.png" loading="lazy" onclick="openLightbox(this)"></figure>
@@ -74,7 +61,7 @@ y(x, t) &amp;= A \cos(\frac{2 \pi}{T} t - \frac{2 \pi}{\lambda} x + \phi_0) \\
 &amp;= A \cos(\omega t - \beta x + \phi_0)
 \end{aligned}
 $$</div>
-<aside class="callout callout-tip"><div class="callout-header"><span class="callout-kicker">KEY POINT</span> <span class="callout-heading">判斷行波的方向</span></div><div class="callout-body"><p>沿 $+x$ 方向：$\omega t - \beta x$ 沿 $-x$ 方向：$\omega t + \beta x$</p></div></aside>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">判斷行波的方向</span></div><div class="callout-body"><p>沿 $+x$ 方向：$\omega t - \beta x$ 沿 $-x$ 方向：$\omega t + \beta x$</p></div></aside>
 <p>常見名詞解釋：</p>
 <ul><li><strong><mark class="hl-purple">馬克士威方程組</mark> (Maxwell&#x27;s Equations)</strong><ul><li><em>簡介</em>：經典電磁學的基石，由四個偏微分方程式組成，分別描述電場、磁場與電荷、電流之間的關係（高斯定律、高斯磁定律、法拉第電磁感應定律、安培-馬克士威定律）。</li></ul></li><li><strong><mark class="hl-purple">勞侖茲力</mark> (Lorentz Force)</strong><ul><li><em>簡介</em>：運動電荷在電場與磁場中所受到的總力。公式為 $\mathbf{F} = q(\mathbf{E} + \mathbf{v} \times \mathbf{B})$。</li></ul></li><li><strong><mark class="hl-purple">電場強度</mark> (Electric Field Intensity, $\mathbf{E}$)</strong><ul><li><em>簡介</em>：單位正電荷在電場中所受的靜電力，單位為伏特每公尺 ($\text{V/m}$)。</li></ul></li><li><strong><mark class="hl-purple">磁通密度 / 磁感應強度</mark> (Magnetic Flux Density / Magnetic Induction, $\mathbf{B}$)</strong><ul><li><em>簡介</em>：通過單位面積的磁通量，單位為特斯拉 ($\text{T}$) 或韋伯每平方公尺 ($\text{Wb/m}^2$)。</li></ul></li><li><strong><mark class="hl-purple">波阻抗</mark> (Wave Impedance, $Z_0$ 或 $\eta$)</strong><ul><li><em>簡介</em>：在媒質中電場強度與磁場強度的比值（$\eta = \sqrt{\mu/\epsilon}$）。在自由空間中，其值約為 $377\,\Omega$。</li></ul></li><li><strong><mark class="hl-purple">坡印亭向量</mark> (Poynting Vector, $\mathbf{S}$)</strong><ul><li><em>簡介</em>：表示電磁場能量流動密度的向量，單位為瓦特每平方公尺 ($\text{W/m}^2$)，定義為 $\mathbf{S} = \mathbf{E} \times \mathbf{H}$。</li></ul></li><li><strong><mark class="hl-purple">導納與阻抗</mark> (Admittance and Impedance)</strong><ul><li><em>簡介</em>：阻抗 ($Z$) 為電壓與電流的比值；導納 ($Y$) 則為阻抗的倒數 ($Y = 1/Z$)，常用於高頻電路分析。</li></ul></li><li><strong><mark class="hl-purple">特性阻抗</mark> (Characteristic Impedance, $Z_0$)</strong><ul><li><em>簡介</em>：均勻傳輸線上行進波的電壓與電流比值。它與線的長度無關，僅取決於傳輸線的分布參數（單位長度的電感、電容、電阻、電導）。</li></ul></li><li><strong><mark class="hl-purple">傳播常數</mark> (Propagation Constant, $\gamma = \alpha + j\beta$)</strong><ul><li><em>簡介</em>：描述電磁波沿傳輸線傳遞時振幅衰減與相位變化的複數常數。其中實部 $\alpha$ 為<strong>衰減常數<span class="term-en">（Attenuation Constant）</span></strong>，虛部 $\beta$ 為<strong>相移常數<span class="term-en">（Phase Constant）</span></strong>。</li></ul></li><li><strong><mark class="hl-purple">反射係數</mark> (Reflection Coefficient, $\Gamma$)</strong><ul><li><em>簡介</em>：負載端阻抗與傳輸線特性阻抗不匹配時，反射波電壓（或電流）與入射波電壓（或電流）的比值。</li></ul></li><li><strong><mark class="hl-purple">電壓駐波比</mark> (Voltage Standing Wave Ratio, VSWR)</strong><ul><li><em>簡介</em>：傳輸線上最大電壓與最小電壓的比值，用來衡量傳輸線阻抗匹配的優劣。完全匹配時 $\text{VSWR} = 1$。</li></ul></li><li><strong><mark class="hl-purple">史密斯圓圖</mark> (Smith Chart)</strong><ul><li><em>簡介</em>：將複數阻抗（或導納）映射到極座標圓盤上的圖形工具，廣泛用於高頻電路與微波工程中的阻抗匹配計算。</li></ul></li><li><strong><mark class="hl-purple">負載阻抗</mark> (Load Impedance, $Z_L$)</strong><ul><li><em>簡介</em>：連接在傳輸線末端的阻抗。當 $Z_L = Z_0$ 時為<strong>阻抗匹配<span class="term-en">（Matched Load）</span></strong>，此時沒有能量反射。</li></ul></li><li><strong><mark class="hl-purple">短路與開路傳輸線</mark> (Short-Circuit and Open-Circuit Lines)</strong><ul><li><em>簡介</em>：末端分別為短路（$Z_L = 0$）或開路（$Z_L = \infty$）的傳輸線，常被利用來設計特定長度的電抗元件、濾波器或匹配網路（如 Stub 匹配）。</li></ul></li></ul><nav class="pager" aria-label="章節切換"><div></div><a class="pager-next" href="ch2.html"><span class="pager-lbl">Next · Ch 2</span><span class="pager-title">傳輸線</span></a></nav>
     </main>
@@ -96,6 +83,7 @@ $$</div>
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
     }
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
@@ -125,5 +113,6 @@ $$</div>
       onScroll();
     })();
   </script>
+
 </body>
 </html>

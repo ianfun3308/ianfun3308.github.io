@@ -40,30 +40,13 @@
   </header>
 
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <nav><a class="nav-home " href="../index.html">目錄總覽</a>
-<div class="nav-group"><div class="nav-group-title">電磁學<span class="nav-group-en">Electromagnetics</span></div>
-<a class="nav-link " href="../em/ch1.html"><span class="ch-num">01</span><span>波動與電磁學基礎</span></a>
-<a class="nav-link " href="../em/ch2.html"><span class="ch-num">02</span><span>傳輸線</span></a>
-<a class="nav-link " href="../em/ch3.html"><span class="ch-num">03</span><span>向量分析</span></a>
-<a class="nav-link " href="../em/ch4.html"><span class="ch-num">04</span><span>靜電學</span></a>
-<a class="nav-link " href="../em/ch5.html"><span class="ch-num">05</span><span>靜磁學</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">控制系統<span class="nav-group-en">Control Systems</span></div>
-<a class="nav-link " href="../cs/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
-<a class="nav-link " href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域建模</span></a>
-<a class="nav-link " href="../cs/ch3.html"><span class="ch-num">03</span><span>時域建模與狀態空間</span></a>
-<a class="nav-link " href="../cs/ch4.html"><span class="ch-num">04</span><span>時域響應</span></a>
-<a class="nav-link " href="../cs/ch5.html"><span class="ch-num">05</span><span>系統化簡</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">微積分<span class="nav-group-en">Calculus</span></div>
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">微積分</div>
 <a class="nav-link active" href="../calc/note-1.html"><span class="ch-num">01</span><span>微積分</span></a>
-</div></nav>
-    </aside>
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
     <main class="manuscript">
-      <header class="article-header"><div class="article-kicker">Calculus · Notes</div><h1>微積分</h1><p class="article-subtitle">Calculus</p><div class="article-meta"><span>課程：微積分 (MATH-CALC)</span><span>更新日期：2026-12-24</span></div></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本筆記彙整工程微積分最常用的核心公式與解題工具，涵蓋<strong>微分定義</strong>、<strong>四大積分法（含分部積分 LIATE 法則與萬能代換法）</strong>、<strong>三角與反三角函數微積分</strong>、<strong>三次方代數展開式</strong>、<strong>曲線弧長</strong>與<strong>數列單調性判別</strong>。</p></div></aside>
+      <header class="article-header"><div class="article-kicker">Calculus · Notes</div><h1>微積分</h1><p class="article-subtitle">Calculus</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本筆記彙整工程微積分最常用的核心公式與解題工具，涵蓋<strong>微分定義</strong>、<strong>四大積分法（含分部積分 LIATE 法則與萬能代換法）</strong>、<strong>三角與反三角函數微積分</strong>、<strong>三次方代數展開式</strong>、<strong>曲線弧長</strong>與<strong>數列單調性判別</strong>。</p></div></aside>
 <hr>
 <h2 id="sec-7">1. 微分定義 <span class="heading-en">Differentiation</span></h2>
 <p>函數 $f(x)$ 的<strong><mark class="hl-green">導數<span class="term-en">（Derivative）</span></mark></strong>定義為割線斜率的極限：</p>
@@ -79,7 +62,7 @@ $$</div>
 <div class="math-block">$$
 \int u\,dv = uv - \int v\,du
 $$</div>
-<aside class="callout callout-tip"><div class="callout-header"><span class="callout-kicker">KEY POINT</span> <span class="callout-heading">選取 $u$ 的優先順序：LIATE 法則<span class="term-en">（LIATE Rule）</span></span></div><div class="callout-body"><p>排在越前面的函數類型越優先設為 $u$（其餘部分設為 $dv$）：</p>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">選取 $u$ 的優先順序：LIATE 法則<span class="term-en">（LIATE Rule）</span></span></div><div class="callout-body"><p>排在越前面的函數類型越優先設為 $u$（其餘部分設為 $dv$）：</p>
 <ol><li><strong>L</strong> — 對數函數（Logarithmic，如 $\ln x$）</li><li><strong>I</strong> — 反三角函數（Inverse Trigonometric，如 $\arctan x$）</li><li><strong>A</strong> — 代數函數（Algebraic，如 $x^n$）</li><li><strong>T</strong> — 三角函數（Trigonometric，如 $\sin x, \cos x$）</li><li><strong>E</strong> — 指數函數（Exponential，如 $e^x$）</li></ol></div></aside>
 <h3 id="sec-42">2.3 萬能代換法 <span class="heading-en">Weierstrass Substitution</span></h3>
 <p>又稱<strong>半角正切代換法<span class="term-en">（Tangent Half-Angle Substitution）</span></strong>，專用於將三角有理函數轉為多項式有理函數積分。令 $t = \tan\left(\frac{x}{2}\right)$，則：</p>
@@ -93,7 +76,7 @@ $$</div>
 <h3 id="sec-62">3.2 三角函數微分 <span class="heading-en">Derivatives of Trigonometric Functions</span></h3>
 <div class="table-wrap"><table><thead><tr><th>函數</th><th>導數</th><th>函數（co- 前綴皆帶負號）</th><th>導數</th></tr></thead><tbody><tr><td>$\sin x$</td><td>$\cos x$</td><td>$\cos x$</td><td>$-\sin x$</td></tr><tr><td>$\tan x$</td><td>$\sec^2 x$</td><td>$\cot x$</td><td>$-\csc^2 x$</td></tr><tr><td>$\sec x$</td><td>$\sec x \tan x$</td><td>$\csc x$</td><td>$-\csc x \cot x$</td></tr></tbody></table></div>
 <h3 id="sec-70">3.3 反三角函數微分與積分 <span class="heading-en">Inverse Trigonometric Functions</span></h3>
-<div class="table-wrap"><table><thead><tr><th>函數</th><th>微分公式</th><th>積分公式（均省寫不定積分變數 $dx$）</th></tr></thead><tbody><tr><td>$\arcsin x$</td><td>$\frac{1}{\sqrt{1 - x^2}}$（$</td><td>x</td><td>&lt; 1$）</td><td>$x\arcsin x + \sqrt{1 - x^2} + C$</td></tr><tr><td>$\arccos x$</td><td>$-\frac{1}{\sqrt{1 - x^2}}$（$</td><td>x</td><td>&lt; 1$）</td><td>$x\arccos x - \sqrt{1 - x^2} + C$</td></tr><tr><td>$\arctan x$</td><td>$\frac{1}{1 + x^2}$</td><td>$x\arctan x - \frac{1}{2}\ln(1 + x^2) + C$</td></tr><tr><td>$\operatorname{arccot} x$</td><td>$-\frac{1}{1 + x^2}$</td><td>$x\operatorname{arccot} x + \frac{1}{2}\ln(1 + x^2) + C$</td></tr><tr><td>$\operatorname{arcsec} x$</td><td>$\frac{1}{</td><td>x</td><td>\sqrt{x^2 - 1}}$（$</td><td>x</td><td>&gt; 1$）</td><td>$x\operatorname{arcsec} x - \ln\left</td><td>x + \sqrt{x^2 - 1}\right</td><td>+ C$</td></tr><tr><td>$\operatorname{arccsc} x$</td><td>$-\frac{1}{</td><td>x</td><td>\sqrt{x^2 - 1}}$（$</td><td>x</td><td>&gt; 1$）</td><td>$x\operatorname{arccsc} x + \ln\left</td><td>x + \sqrt{x^2 - 1}\right</td><td>+ C$</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>函數</th><th>微分公式</th><th>積分公式（均省寫不定積分變數 $dx$）</th></tr></thead><tbody><tr><td>$\arcsin x$</td><td>$\frac{1}{\sqrt{1 - x^2}}$（$|x| &lt; 1$）</td><td>$x\arcsin x + \sqrt{1 - x^2} + C$</td></tr><tr><td>$\arccos x$</td><td>$-\frac{1}{\sqrt{1 - x^2}}$（$|x| &lt; 1$）</td><td>$x\arccos x - \sqrt{1 - x^2} + C$</td></tr><tr><td>$\arctan x$</td><td>$\frac{1}{1 + x^2}$</td><td>$x\arctan x - \frac{1}{2}\ln(1 + x^2) + C$</td></tr><tr><td>$\operatorname{arccot} x$</td><td>$-\frac{1}{1 + x^2}$</td><td>$x\operatorname{arccot} x + \frac{1}{2}\ln(1 + x^2) + C$</td></tr><tr><td>$\operatorname{arcsec} x$</td><td>$\frac{1}{|x|\sqrt{x^2 - 1}}$（$|x| &gt; 1$）</td><td>$x\operatorname{arcsec} x - \ln\left|x + \sqrt{x^2 - 1}\right| + C$</td></tr><tr><td>$\operatorname{arccsc} x$</td><td>$-\frac{1}{|x|\sqrt{x^2 - 1}}$（$|x| &gt; 1$）</td><td>$x\operatorname{arccsc} x + \ln\left|x + \sqrt{x^2 - 1}\right| + C$</td></tr></tbody></table></div>
 <ul><li><strong>互餘關係<span class="term-en">（Complementary Identities）</span></strong>：<div class="math-block">$$
 \arcsin x + \arccos x = \frac{\pi}{2}, \qquad \arctan x + \operatorname{arccot} x = \frac{\pi}{2}, \qquad \operatorname{arcsec} x + \operatorname{arccsc} x = \frac{\pi}{2}
 $$</div></li></ul>
@@ -109,7 +92,7 @@ $$</div>
 <hr>
 <h2 id="sec-109">6. 數列單調性與級數基礎 <span class="heading-en">Sequences and Series</span></h2>
 <div class="table-wrap"><table><thead><tr><th>單調性類別</th><th>數學定義</th></tr></thead><tbody><tr><td><strong>嚴格遞增<span class="term-en">（Increasing）</span></strong></td><td>$a_n &lt; a_{n+1}$</td></tr><tr><td><strong>非遞減<span class="term-en">（Nondecreasing）</span></strong></td><td>$a_n \le a_{n+1}$</td></tr><tr><td><strong>嚴格遞減<span class="term-en">（Decreasing）</span></strong></td><td>$a_n &gt; a_{n+1}$</td></tr><tr><td><strong>非遞增<span class="term-en">（Nonincreasing）</span></strong></td><td>$a_n \ge a_{n+1}$</td></tr></tbody></table></div>
-<aside class="callout callout-tip"><div class="callout-header"><span class="callout-kicker">KEY POINT</span> <span class="callout-heading">數列單調性三種判別方法</span></div><div class="callout-body"><ol><li><strong>比值法</strong>：比較 $\frac{a_{n+1}}{a_n}$ 與 $1$ 的大小（限正項數列）。</li><li><strong>差值法</strong>：判斷 $a_{n+1} - a_n$ 的正負號。</li><li><strong>微分法</strong>：將 $a_n$ 視為連續函數 $f(n)$，判斷 $\frac{df}{dn}$ 的正負號。</li></ol></div></aside><nav class="pager" aria-label="章節切換"><div></div><div></div></nav>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">數列單調性三種判別方法</span></div><div class="callout-body"><ol><li><strong>比值法</strong>：比較 $\frac{a_{n+1}}{a_n}$ 與 $1$ 的大小（限正項數列）。</li><li><strong>差值法</strong>：判斷 $a_{n+1} - a_n$ 的正負號。</li><li><strong>微分法</strong>：將 $a_n$ 視為連續函數 $f(n)$，判斷 $\frac{df}{dn}$ 的正負號。</li></ol></div></aside><nav class="pager" aria-label="章節切換"><div></div><div></div></nav>
     </main>
 
     <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">1. 微分定義</a><a class="toc-link toc-d0" href="#sec-17">2. 積分技巧</a><a class="toc-link toc-d1" href="#sec-19">2.1 四大積分法</a><a class="toc-link toc-d1" href="#sec-26">2.2 分部積分與 LIATE 法則</a><a class="toc-link toc-d1" href="#sec-42">2.3 萬能代換法</a><a class="toc-link toc-d0" href="#sec-52">3. 三角與反三角函數</a><a class="toc-link toc-d1" href="#sec-54">3.1 基本恆等式</a><a class="toc-link toc-d1" href="#sec-62">3.2 三角函數微分</a><a class="toc-link toc-d1" href="#sec-70">3.3 反三角函數微分與積分</a><a class="toc-link toc-d0" href="#sec-88">4. 三次方代數公式</a><a class="toc-link toc-d0" href="#sec-99">5. 曲線弧長</a><a class="toc-link toc-d0" href="#sec-109">6. 數列單調性與級數基礎</a></nav></aside>
@@ -129,6 +112,7 @@ $$</div>
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
     }
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
@@ -158,5 +142,6 @@ $$</div>
       onScroll();
     })();
   </script>
+
 </body>
 </html>

@@ -40,30 +40,18 @@
   </header>
 
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <nav><a class="nav-home " href="../index.html">目錄總覽</a>
-<div class="nav-group"><div class="nav-group-title">電磁學<span class="nav-group-en">Electromagnetics</span></div>
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">電磁學</div>
 <a class="nav-link " href="../em/ch1.html"><span class="ch-num">01</span><span>波動與電磁學基礎</span></a>
 <a class="nav-link " href="../em/ch2.html"><span class="ch-num">02</span><span>傳輸線</span></a>
 <a class="nav-link " href="../em/ch3.html"><span class="ch-num">03</span><span>向量分析</span></a>
 <a class="nav-link active" href="../em/ch4.html"><span class="ch-num">04</span><span>靜電學</span></a>
 <a class="nav-link " href="../em/ch5.html"><span class="ch-num">05</span><span>靜磁學</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">控制系統<span class="nav-group-en">Control Systems</span></div>
-<a class="nav-link " href="../cs/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
-<a class="nav-link " href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域建模</span></a>
-<a class="nav-link " href="../cs/ch3.html"><span class="ch-num">03</span><span>時域建模與狀態空間</span></a>
-<a class="nav-link " href="../cs/ch4.html"><span class="ch-num">04</span><span>時域響應</span></a>
-<a class="nav-link " href="../cs/ch5.html"><span class="ch-num">05</span><span>系統化簡</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">微積分<span class="nav-group-en">Calculus</span></div>
-<a class="nav-link " href="../calc/note-1.html"><span class="ch-num">01</span><span>微積分</span></a>
-</div></nav>
-    </aside>
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
     <main class="manuscript">
-      <header class="article-header"><div class="article-kicker">Electromagnetics · Chapter 4</div><h1>靜電學</h1><p class="article-subtitle">Electrostatics</p><div class="article-meta"><span>課程：電磁學 (EE-EM)</span><span>更新日期：2026-12-24</span></div></header><figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_1.png" alt="電磁學 Ch4_1.png" loading="lazy" onclick="openLightbox(this)"></figure>
+      <header class="article-header"><div class="article-kicker">Electromagnetics · Chapter 4</div><h1>靜電學</h1><p class="article-subtitle">Electrostatics</p></header><figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_1.jpg" alt="電磁學 Ch4_1.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_1.png" alt="電磁學 Ch4_1.png" loading="lazy" onclick="openLightbox(this)"></figure>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_2.png" alt="電磁學 Ch4_2.png" loading="lazy" onclick="openLightbox(this)"></figure>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_3.jpg" alt="電磁學 Ch4_3.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch4_4.jpg" alt="電磁學 Ch4_4.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
@@ -88,6 +76,7 @@
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
     }
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
@@ -117,5 +106,6 @@
       onScroll();
     })();
   </script>
+
 </body>
 </html>

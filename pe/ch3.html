@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電力電子 Ch 3 — 半波整流器 — 電機工程筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']],
+        processEscapes: true
+      },
+      chtml: {
+        scale: 0.95,
+        matchFontHeight: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" onclick="toggleSidebar()" aria-label="開啟目錄"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <a class="brand" href="../index.html">
+        <span class="brand-main">電機工程筆記</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Electrical Engineering Notes</span>
+      </a>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" aria-label="切換深淺色主題" title="切換深淺色主題"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg></button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">電力電子</div>
+<a class="nav-link " href="../pe/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
+<a class="nav-link " href="../pe/ch2.html"><span class="ch-num">02</span><span>功率計算</span></a>
+<a class="nav-link active" href="../pe/ch3.html"><span class="ch-num">03</span><span>半波整流器</span></a>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <main class="manuscript">
+      <header class="article-header"><div class="article-kicker">Power Electronics · Chapter 3</div><h1>半波整流器</h1><p class="article-subtitle">Half-Wave Rectifiers</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章探討各種負載條件下的半波整流器特性，包含<strong>電阻（R）</strong>、<strong>電阻電感<span class="term-en">（RL）</span></strong>、<strong>含直流源<span class="term-en">（RL-Source / L-Source）</span></strong>、<strong>飛輪二極體<span class="term-en">（Freewheeling Diode）</span></strong>、<strong>電容濾波整流器</strong>與<strong>可控半波整流器<span class="term-en">（SCR）</span></strong>的導通角、電流推導與輸出電壓計算。</p></div></aside>
+<hr>
+<h2 id="sec-7">1. <mark class="hl-red">電阻負載 <span class="heading-en">R Load</span></mark></h2>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch3_1.jpg" alt="電力電子 Ch3_1.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<div class="math-block">$$
+V_o = \frac{1}{2\pi}\int_0^\pi V_m\sin x\,dx
+= \frac{V_m}{2\pi}[-\cos x]_0^\pi
+= \boxed{\frac{V_m}{\pi}}
+$$</div>
+<div class="math-block">$$
+V_{rms} = \sqrt{\frac{1}{2\pi}\int_0^\pi V_m^2\sin^2 x\,dx}
+= \boxed{\frac{V_m}{2}}
+$$</div>
+<div class="math-block">$$
+i_o(\omega t) = \boxed{\frac{V_m}{R}\sin(\omega t)} \qquad \text{for } 0 \le \omega t \le \pi
+$$</div>
+<hr>
+<h2 id="sec-28">2. <mark class="hl-red">電阻電感負載 <span class="heading-en">RL Load</span></mark></h2>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch3_2.jpg" alt="電力電子 Ch3_2.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<ul><li><strong>$\beta$，電流熄滅角<span class="term-en">（Extinction Angle）</span></strong>：電感使電流延續到電源電壓過零之後；當電流降至零，二極體才截止。一般有 $\beta &gt; \pi$。</li></ul>
+<h3 id="sec-34">2.1 電流推導 <span class="heading-en">Current Derivation</span></h3>
+<p>導通期間串聯 RL 回路滿足 KVL：</p>
+<div class="math-block">$$
+L\frac{di}{dt} + Ri = V_m\sin\omega t
+$$</div>
+<p>令 $x = \omega t$、$\tau = L/R$，則：</p>
+<div class="math-block">$$
+\frac{di}{dx} + \frac{1}{\omega\tau}i = \frac{V_m}{\omega L}\sin x
+$$</div>
+<p>解由「正弦穩態特解 + 指數暫態齊次解」組成：</p>
+<div class="math-block">$$
+i(x) = \frac{V_m}{Z}\sin(x - \theta) + A e^{-x/(\omega\tau)}
+$$</div>
+<p>其中 $Z = \sqrt{R^2 + (\omega L)^2}$、$\theta = \tan^{-1}(\omega L/R)$。指數項的負號來自齊次方程 $\frac{di}{dt} + \frac{R}{L}i = 0$，故 $i_h = A e^{-t/\tau}$。</p>
+<p><strong>由初始條件求 $A$：</strong> 二極體在 $x = 0$ 開始導通，若初始電流 $i(0) = 0$，代入得：</p>
+<div class="math-block">$$
+0 = \frac{V_m}{Z}\sin(-\theta) + A \quad \Rightarrow \quad A = \frac{V_m}{Z}\sin\theta
+$$</div>
+<p>若初始電流不是零，則應使用 $A = i(0) + \frac{V_m}{Z}\sin\theta$。</p>
+<div class="math-block">$$
+\begin{aligned}
+i(\omega t) &amp;= \boxed{\frac{V_m}{Z}\sin(\omega t - \theta) + \frac{V_m}{Z}(\sin\theta)e^{\frac{-\omega t}{\omega\tau}}} \qquad \text{for } 0 \le \omega t \le \beta \\
+Z &amp;= \sqrt{R^2 + (\omega L)^2} \\
+\theta &amp;= \tan^{-1}\left(\frac{\omega L}{R}\right)
+\end{aligned}
+$$</div>
+<h3 id="sec-72">2.2 求解熄滅角 <span class="heading-en">Extinction Angle</span></h3>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">超越方程式求解</span></div><div class="callout-body"><p>電流第一次在 $x &gt; \pi$ 降至零時，二極體截止：</p>
+<div class="math-block">$$0 = \frac{V_m}{Z}\left[\sin(\beta - \theta) + \sin\theta\,e^{-\beta/(\omega\tau)}\right]$$</div>
+<p>此式同時含有三角函數與指數函數，通常以數值法求解。物理上要選擇 $\pi &lt; \beta &lt; 2\pi$ 範圍內符合電流由正值降至零的根。</p></div></aside>
+<hr>
+<h2 id="sec-81">3. <mark class="hl-red">電阻電感含直流源負載 <span class="heading-en">RL-Source Load</span></mark></h2>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch3_3.jpg" alt="電力電子 Ch3_3.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<h3 id="sec-85">3.1 電流推導 <span class="heading-en">Current Derivation</span></h3>
+<p>導通期間 KVL 為：</p>
+<div class="math-block">$$
+L\frac{di}{dt} + Ri + V_{dc} = V_m\sin\omega t
+$$</div>
+<p>其穩態特解由正弦輸入與直流輸入分別組成：</p>
+<div class="math-block">$$
+i_p = \frac{V_m}{Z}\sin(\omega t - \theta) - \frac{V_{dc}}{R}
+$$</div>
+<p>再加上齊次解 $A e^{-t/\tau}$，得到：</p>
+<div class="math-block">$$
+i = \frac{V_m}{Z}\sin(\omega t - \theta) - \frac{V_{dc}}{R} + A e^{-\omega t/(\omega\tau)}
+$$</div>
+<p><strong>由導通起點 $\omega t = \alpha$、$i(\alpha) = 0$ 求 $A$：</strong></p>
+<div class="math-block">$$
+0 = \frac{V_m}{Z}\sin(\alpha - \theta) - \frac{V_{dc}}{R} + A e^{-\alpha/(\omega\tau)}
+$$</div>
+<div class="math-block">$$
+A = \left(-\frac{V_m}{Z}\sin(\alpha - \theta) + \frac{V_{dc}}{R}\right)e^{\alpha/(\omega\tau)}
+$$</div>
+<p>指數暫態本身為負指數；只有在代入起始條件解出常數 $A$ 並移項時，才會出現正指數。</p>
+<h3 id="sec-117">3.2 關鍵公式 <span class="heading-en">Key Equations</span></h3>
+<div class="math-block">$$
+\boxed{i(\omega t) = \frac{V_m}{Z}\sin(\omega t - \theta) - \frac{V_{dc}}{R} + A e^{\frac{-\omega t}{\omega\tau}}} \qquad \text{for } \alpha \le \omega t \le \beta
+$$</div>
+<div class="math-block">$$
+\begin{aligned}
+\alpha &amp;= \boxed{\sin^{-1}\left(\frac{V_{dc}}{V_m}\right)} \\
+A &amp;= \boxed{\left[\frac{V_{dc}}{R} - \frac{V_m}{Z}\sin(\alpha - \theta)\right]e^{\frac{\alpha}{\omega\tau}}} \\
+P_{total} &amp;= P_R + P_{dc} = I_{rms}^2 R + I_o V_{dc}
+\end{aligned}
+$$</div>
+<hr>
+<h2 id="sec-133">4. <mark class="hl-red">飛輪二極體 <span class="heading-en">Freewheeling Diode</span></mark></h2>
+<ul><li>消除了 $\pi \sim \beta$ 的負電壓面積，使平均輸出電壓從 $\frac{V_m}{2\pi}(1 - \cos\beta)$ 回升到最大的 $\frac{V_m}{\pi}$。</li><li>如果電感很大（$\frac{\omega L}{R} \gg \pi$），負載電流 $i_o(t)$ 幾乎不會衰減到 $0$，形成<strong>連續導通模式<span class="term-en">（Continuous Conduction Mode, CCM）</span></strong>，負載電流近似一條平滑的直流電 $I_o \approx \frac{V_o}{R} = \frac{V_m}{\pi R}$，此時可以改用傅立葉級數<span class="term-en">（Fourier Series）</span>快速求各次諧波與 RMS 值：</li></ul>
+<div class="math-block">$$
+v_o(t) = \frac{V_m}{\pi} + \frac{V_m}{2}\sin(\omega t) + \frac{2V_m}{\pi}\sum_{n=2,4,6\dots}^{\infty}\frac{1}{1-n^2}\cos(n\omega t)
+$$</div>
+<p>常見的傅立葉展開中，基頻（$n = 1$）的電壓項振幅為 $\boxed{\frac{V_m}{2}}$，而直流項為 $\frac{V_m}{\pi}$。</p>
+<hr>
+<h2 id="sec-146">5. <mark class="hl-red">電感含直流源負載 <span class="heading-en">L-Source Load</span></mark></h2>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch3_4.jpg" alt="電力電子 Ch3_4.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<p>導通期間（純電感負載）滿足：</p>
+<div class="math-block">$$
+L\frac{di}{dt} + V_{dc} = V_m\sin\omega t
+$$</div>
+<p>整理並由 $t_\alpha = \alpha/\omega$ 積分至 $t$：</p>
+<div class="math-block">$$
+i(t) - i(t_\alpha) = \frac{1}{L}\int_{t_\alpha}^{t}(V_m\sin\omega u - V_{dc})\,du
+$$</div>
+<p>若起始電流 $i(t_\alpha) = 0$，積分得：</p>
+<div class="math-block">$$
+i(\omega t) = \frac{V_m}{\omega L}(\cos\alpha - \cos\omega t) - \frac{V_{dc}}{\omega L}(\omega t - \alpha)
+$$</div>
+<p>整理成等價形式，熄滅角仍由 $i(\beta) = 0$ 求得：</p>
+<div class="math-block">$$
+i(\omega t) = \boxed{\frac{V_m}{\omega L}(\cos\alpha - \cos\omega t) + \frac{V_{dc}}{\omega L}(\alpha - \omega t)} \qquad \text{for } \alpha \le \omega t \le \beta
+$$</div>
+<hr>
+<h2 id="sec-176">6. <mark class="hl-red">電容濾波整流器 <span class="heading-en">Capacitor Filter Rectifier</span></mark></h2>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch3_5.jpg" alt="電力電子 Ch3_5.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<div class="math-block">$$
+v_o(\omega t) = \begin{cases}
+V_m\sin\omega t &amp; \text{diode on} \\
+(V_m\sin\theta)e^{-\frac{\omega t - \theta}{\omega RC}} &amp; \text{diode off}
+\end{cases}
+$$</div>
+<h3 id="sec-187">6.1 <mark class="hl-yellow">精確方程式 <span class="heading-en">Exact Equations</span></mark></h3>
+<ul><li><strong>截止角（Cut-off Angle, $\theta$）</strong>：</li></ul>
+<div class="math-block">$$
+  \theta = \boxed{\pi - \tan^{-1}(\omega RC)} \approx \frac{\pi}{2}
+$$</div>
+<ul><li><strong>再度導通角（Turn-on Angle, $\alpha$）</strong>：二極體在下一週期輸入電壓再次上升並追上電容電壓時導通，兩者相等：</li></ul>
+<div class="math-block">$$
+  V_m\sin\alpha = V_m\sin\theta\,e^{-\frac{2\pi + \alpha - \theta}{\omega RC}}
+$$</div>
+<p>約去 $V_m$ 即得再導通條件。此式含有 $\alpha$ 的三角函數與指數項，通常需數值求解。</p>
+<ul><li><strong>二極體導通角寬度（Conduction Angle, $\gamma$）</strong>：$\gamma = \theta - \alpha$。</li><li><strong>輸出最高電壓</strong>：$V_{o,\max} = V_m$（因為 $\theta &gt; \frac{\pi}{2}$，導通期必跨越弦波峰值 $\frac{\pi}{2}$）。</li><li><strong>輸出最低電壓</strong>：$V_{o,\min} = V_m\sin\alpha$（發生在二極體剛要重新導通的 $\omega t = 2\pi + \alpha$ 瞬間）。</li><li><strong>精確漣波電壓公式</strong>：</li></ul>
+<div class="math-block">$$
+  \Delta V_o = V_{o,\max} - V_{o,\min} = \boxed{V_m(1 - \sin\alpha)}
+$$</div>
+<h3 id="sec-212">6.2 <mark class="hl-yellow">大 $\omega RC$ 近似 - Approximation for Large $\omega RC$</mark></h3>
+<div class="math-block">$$
+\Delta V_o \approx \frac{I_o}{fC}
+\approx \frac{V_o}{fRC}
+\approx \boxed{\frac{V_m}{fRC}},
+\qquad
+V_o \approx \boxed{V_m - \frac{\Delta V_o}{2}}
+$$</div>
+<hr>
+<h2 id="sec-224">7. <mark class="hl-red">可控半波整流器 <span class="heading-en">Controlled Half-Wave Rectifier</span></mark></h2>
+<aside class="callout callout-note"><div class="callout-header"><span class="callout-heading">矽控整流器<span class="term-en">（SCR / Thyristor）</span></span></div><div class="callout-body"><p>將一般二極體換成矽控整流器，就從「不可控」變成「可控」，可以動態調整整流器的參數。設從 $\alpha$ 角開始導通。</p></div></aside>
+<h3 id="sec-229">7.1 <mark class="hl-yellow">電阻負載 <span class="heading-en">R Load</span></mark></h3>
+<div class="math-block">$$
+\begin{aligned}
+V_o &amp;= \frac{1}{2\pi}\int_\alpha^\pi V_m\sin(\omega t)\,d(\omega t) \\
+&amp;= \frac{V_m}{2\pi}(1 + \cos\alpha)
+\end{aligned}
+$$</div>
+<div class="math-block">$$
+\begin{aligned}
+V_{rms} &amp;= \sqrt{\frac{1}{2\pi}\int_\alpha^\pi \left[V_m\sin(\omega t)\right]^2 d(\omega t)} \\
+&amp;= \frac{V_m}{2}\sqrt{1 - \frac{\alpha}{\pi} + \frac{\sin(2\alpha)}{2\pi}}
+\end{aligned}
+$$</div>
+<h3 id="sec-245">7.2 <mark class="hl-yellow">電阻電感負載 <span class="heading-en">RL Load</span></mark></h3>
+<div class="math-block">$$
+i(\omega t) = \frac{V_m}{Z}\sin(\omega t - \theta) + A e^{-\omega t/(\omega\tau)}
+$$</div>
+<div class="math-block">$$
+A = \left[-\frac{V_m}{Z}\sin(\alpha - \theta)\right]e^{\alpha/(\omega\tau)}
+$$</div>
+<h3 id="sec-255">7.3 <mark class="hl-yellow">電阻電感含直流源負載 <span class="heading-en">RL-Source Load</span></mark></h3>
+<div class="math-block">$$
+\alpha_{\min} = \sin^{-1}\left(\frac{V_{dc}}{V_m}\right)
+$$</div><nav class="pager" aria-label="章節切換"><a href="ch2.html"><span class="pager-lbl">Previous · Ch 2</span><span class="pager-title">功率計算</span></a><div></div></nav>
+    </main>
+
+    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">1. 電阻負載</a><a class="toc-link toc-d0" href="#sec-28">2. 電阻電感負載</a><a class="toc-link toc-d1" href="#sec-34">2.1 電流推導</a><a class="toc-link toc-d1" href="#sec-72">2.2 求解熄滅角</a><a class="toc-link toc-d0" href="#sec-81">3. 電阻電感含直流源負載</a><a class="toc-link toc-d1" href="#sec-85">3.1 電流推導</a><a class="toc-link toc-d1" href="#sec-117">3.2 關鍵公式</a><a class="toc-link toc-d0" href="#sec-133">4. 飛輪二極體</a><a class="toc-link toc-d0" href="#sec-146">5. 電感含直流源負載</a><a class="toc-link toc-d0" href="#sec-176">6. 電容濾波整流器</a><a class="toc-link toc-d1" href="#sec-187">6.1 精確方程式</a><a class="toc-link toc-d1" href="#sec-212">6.2 大 $\omega RC$ 近似</a><a class="toc-link toc-d0" href="#sec-224">7. 可控半波整流器</a><a class="toc-link toc-d1" href="#sec-229">7.1 電阻負載</a><a class="toc-link toc-d1" href="#sec-245">7.2 電阻電感負載</a><a class="toc-link toc-d1" href="#sec-255">7.3 電阻電感含直流源負載</a></nav></aside>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    (function() {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
+    }
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+    function openLightbox(img) {
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Subtle scrollspy for On This Page TOC
+    (function() {
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if (!links.length) return;
+      const targets = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+      const onScroll = () => {
+        const y = window.scrollY + 110;
+        let current = targets[0];
+        for (const el of targets) { if (el.offsetTop <= y) current = el; }
+        links.forEach(l => l.classList.toggle('active', current && l.getAttribute('href') === '#' + current.id));
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+</body>
+</html>

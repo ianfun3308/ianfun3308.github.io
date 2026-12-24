@@ -40,30 +40,17 @@
   </header>
 
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <nav><a class="nav-home " href="../index.html">目錄總覽</a>
-<div class="nav-group"><div class="nav-group-title">電磁學<span class="nav-group-en">Electromagnetics</span></div>
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">電磁學</div>
 <a class="nav-link " href="../em/ch1.html"><span class="ch-num">01</span><span>波動與電磁學基礎</span></a>
 <a class="nav-link " href="../em/ch2.html"><span class="ch-num">02</span><span>傳輸線</span></a>
 <a class="nav-link " href="../em/ch3.html"><span class="ch-num">03</span><span>向量分析</span></a>
 <a class="nav-link " href="../em/ch4.html"><span class="ch-num">04</span><span>靜電學</span></a>
 <a class="nav-link active" href="../em/ch5.html"><span class="ch-num">05</span><span>靜磁學</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">控制系統<span class="nav-group-en">Control Systems</span></div>
-<a class="nav-link " href="../cs/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
-<a class="nav-link " href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域建模</span></a>
-<a class="nav-link " href="../cs/ch3.html"><span class="ch-num">03</span><span>時域建模與狀態空間</span></a>
-<a class="nav-link " href="../cs/ch4.html"><span class="ch-num">04</span><span>時域響應</span></a>
-<a class="nav-link " href="../cs/ch5.html"><span class="ch-num">05</span><span>系統化簡</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">微積分<span class="nav-group-en">Calculus</span></div>
-<a class="nav-link " href="../calc/note-1.html"><span class="ch-num">01</span><span>微積分</span></a>
-</div></nav>
-    </aside>
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
     <main class="manuscript">
-      <header class="article-header"><div class="article-kicker">Electromagnetics · Chapter 5</div><h1>靜磁學</h1><p class="article-subtitle">Magnetostatics</p><div class="article-meta"><span>課程：電磁學 (EE-EM)</span><span>更新日期：2026-12-24</span></div></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>靜磁學研究穩定電流（$\frac{\partial}{\partial t} = 0$）產生的磁場，核心包含<strong>磁力與磁力矩</strong>、<strong>必歐-沙伐定律與安培定律求場</strong>、<strong>磁向量位勢與磁場邊界條件</strong>、<strong>磁性材料特性</strong>，以及<strong>電感與磁能</strong>（並可與第四章靜電學對偶記憶）。</p></div></aside>
+      <header class="article-header"><div class="article-kicker">Electromagnetics · Chapter 5</div><h1>靜磁學</h1><p class="article-subtitle">Magnetostatics</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>靜磁學研究穩定電流（$\frac{\partial}{\partial t} = 0$）產生的磁場，核心包含<strong>磁力與磁力矩</strong>、<strong>必歐-沙伐定律與安培定律求場</strong>、<strong>磁向量位勢與磁場邊界條件</strong>、<strong>磁性材料特性</strong>，以及<strong>電感與磁能</strong>（並可與第四章靜電學對偶記憶）。</p></div></aside>
 <hr>
 <h2 id="sec-7">5.1 磁力與磁力矩 <span class="heading-en">Magnetic Forces and Torques</span></h2>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch5_1.jpg" alt="電磁學 Ch5_1.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
@@ -82,7 +69,7 @@ $$</div>
 <div class="math-block">$$
 \mathbf{F}_m = I \int_C d\mathbf{l} \times \mathbf{B}
 $$</div>
-<aside class="callout callout-tip"><div class="callout-header"><span class="callout-kicker">KEY POINT</span> <span class="callout-heading">均勻磁場中的封閉線圈</span></div><div class="callout-body"><p>若封閉載流迴路處於<strong>均勻磁場</strong>（$\mathbf{B}$ 為常數）中，因為 $\oint_C d\mathbf{l} = \mathbf{0}$，其所受的<strong>總磁力恆為零</strong>：</p>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">均勻磁場中的封閉線圈</span></div><div class="callout-body"><p>若封閉載流迴路處於<strong>均勻磁場</strong>（$\mathbf{B}$ 為常數）中，因為 $\oint_C d\mathbf{l} = \mathbf{0}$，其所受的<strong>總磁力恆為零</strong>：</p>
 <div class="math-block">$$\mathbf{F}_m = I \left( \oint_C d\mathbf{l} \right) \times \mathbf{B} = \mathbf{0}$$</div>
 <p>但淨<strong>力矩<span class="term-en">（Torque）</span></strong>不一定為零，這正是電動馬達運轉的基本原理。</p></div></aside>
 <h3 id="sec-42">5.1.3 載流迴路所受的磁力矩 <span class="heading-en">Magnetic Torque on a Current-Carrying Loop</span></h3>
@@ -111,7 +98,7 @@ $$</div>
 <p>依照電流分布的幾何維度，將線電流微元 $I\,d\mathbf{l}$ 替換為對應的電流密度微元：</p>
 <div class="table-wrap"><table><thead><tr><th>電流類型</th><th>符號與單位</th><th>電流微元替換</th><th>磁場積分式</th></tr></thead><tbody><tr><td><strong>線電流<span class="term-en">（Line Current）</span></strong></td><td>$I$（$\text{A}$）</td><td>$I\,d\mathbf{l}$</td><td>$\mathbf{H} = \frac{1}{4\pi} \int_C \frac{I\,d\mathbf{l} \times \hat{\mathbf{R}}}{R^2}$</td></tr><tr><td><strong>面電流<span class="term-en">（Surface Current）</span></strong></td><td>$\mathbf{J}_s$（$\text{A/m}$）</td><td>$\mathbf{J}_s\,ds$</td><td>$\mathbf{H} = \frac{1}{4\pi} \int_S \frac{\mathbf{J}_s \times \hat{\mathbf{R}}}{R^2}\,ds$</td></tr><tr><td><strong>體電流<span class="term-en">（Volume Current）</span></strong></td><td>$\mathbf{J}$（$\text{A/m}^2$）</td><td>$\mathbf{J}\,dv$</td><td>$\mathbf{H} = \frac{1}{4\pi} \int_V \frac{\mathbf{J} \times \hat{\mathbf{R}}}{R^2}\,dv$</td></tr></tbody></table></div>
 <h3 id="sec-89">5.2.2 常見電流幾何之磁場公式 <span class="heading-en">Common Magnetic Field Formulas</span></h3>
-<aside class="callout callout-tip"><div class="callout-header"><span class="callout-kicker">KEY POINT</span> <span class="callout-heading">考試必背經典結果（圓柱半徑記為 $r$）</span></div><div class="callout-body"><ul><li><strong>無限長直導線</strong>（沿 $+z$ 軸，距離 $r$）：<div class='li-cont'><div class="math-block">$$\mathbf{B} = \hat{\phi} \frac{\mu_0 I}{2\pi r} $$</div></div></li><li><strong>有限長直導線</strong>（起點與終點對觀察點的夾角為 $\theta_1, \theta_2$，距離 $r$）：<div class='li-cont'><div class="math-block">$$\mathbf{B} = \hat{\phi} \frac{\mu_0 I}{4\pi r}(\cos\theta_1 - \cos\theta_2) $$</div></div></li><li><strong>圓形載流迴路中心軸線上</strong>（半徑 $a$，軸上高度 $z$）：<div class='li-cont'><div class="math-block">$$\mathbf{B} = \hat{z} \frac{\mu_0 I a^2}{2(a^2 + z^2)^{3/2}} $$</div></div><div class='li-cont'>在圓心處（$z = 0$）：$\mathbf{B} = \hat{z} \frac{\mu_0 I}{2a}$。</div></li></ul></div></aside>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">考試必背經典結果（圓柱半徑記為 $r$）</span></div><div class="callout-body"><ul><li><strong>無限長直導線</strong>（沿 $+z$ 軸，距離 $r$）：<div class='li-cont'><div class="math-block">$$\mathbf{B} = \hat{\phi} \frac{\mu_0 I}{2\pi r} $$</div></div></li><li><strong>有限長直導線</strong>（起點與終點對觀察點的夾角為 $\theta_1, \theta_2$，距離 $r$）：<div class='li-cont'><div class="math-block">$$\mathbf{B} = \hat{\phi} \frac{\mu_0 I}{4\pi r}(\cos\theta_1 - \cos\theta_2) $$</div></div></li><li><strong>圓形載流迴路中心軸線上</strong>（半徑 $a$，軸上高度 $z$）：<div class='li-cont'><div class="math-block">$$\mathbf{B} = \hat{z} \frac{\mu_0 I a^2}{2(a^2 + z^2)^{3/2}} $$</div></div><div class='li-cont'>在圓心處（$z = 0$）：$\mathbf{B} = \hat{z} \frac{\mu_0 I}{2a}$。</div></li></ul></div></aside>
 <h3 id="sec-100">5.2.3 磁偶極的磁場 <span class="heading-en">Magnetic Field of a Magnetic Dipole</span></h3>
 <p>當觀察點遠離半徑為 $a$ 的小圓形線圈（遠場條件 $R \gg a$）時，在球座標 $(R, \theta, \phi)$ 下，磁偶極矩 $\mathbf{m} = \hat{z} I \pi a^2$ 所產生的磁場為：</p>
 <div class="math-block">$$
@@ -146,7 +133,7 @@ $$</div>
 <div class="math-block">$$
 \nabla \times \mathbf{H} = \mathbf{J} \quad \Longleftrightarrow \quad \nabla \times \mathbf{B} = \mu \mathbf{J}
 $$</div>
-<aside class="callout callout-tip"><div class="callout-header"><span class="callout-kicker">KEY POINT</span> <span class="callout-heading">安培定律的四大對稱經典應用</span></div><div class="callout-body"><p>只要電流分布具有高度對稱性，即可挑選合適的安培迴路快速求得磁場：</p>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">安培定律的四大對稱經典應用</span></div><div class="callout-body"><p>只要電流分布具有高度對稱性，即可挑選合適的安培迴路快速求得磁場：</p>
 <ol><li><strong>半徑為 $a$ 的無限長均勻圓柱導線</strong>（總電流 $I$）：<ul><li>導線內部（$r &lt; a$）：$B_\phi = \frac{\mu_0 I r}{2\pi a^2}$（隨 $r$ 線性增加）</li><li>導線外部（$r \ge a$）：$B_\phi = \frac{\mu_0 I}{2\pi r}$（隨 $1/r$ 遞減）</li></ul></li><li><strong>無限大均勻面電流片</strong>（面電流密度 $\mathbf{J}_s$）：<div class='li-cont'><div class="math-block">$$\mathbf{H} = \frac{1}{2} \mathbf{J}_s \times \hat{\mathbf{n}} \quad \left(H = \frac{J_s}{2}\right) $$</div></div><div class='li-cont'>磁場大小與距離電流片的遠近無關。</div></li><li><strong>長螺線管<span class="term-en">（Solenoid）</span></strong>（單位長度匝數 $n = N/l$）：<ul><li>管內近似均勻：$B = \mu n I$；管外近似為 $0$。</li></ul></li><li><strong>環形線圈<span class="term-en">（Toroid）</span></strong>（總匝數 $N$，半徑 $r$）：<ul><li>環內：$B_\phi = \frac{\mu N I}{2\pi r}$；環外為 $0$。</li></ul></li></ol></div></aside>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch5_2.jpg" alt="電磁學 Ch5_2.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <hr>
@@ -210,7 +197,7 @@ $$</div>
 <div class="math-block">$$
 \frac{\tan\theta_1}{\tan\theta_2} = \frac{\mu_1}{\mu_2}
 $$</div>
-<aside class="callout callout-note"><div class="callout-header"><span class="callout-kicker">REMARK</span> <span class="callout-heading">高導磁率介質的「聚磁」效應</span></div><div class="callout-body"><p>若媒質 1 為空氣（$\mu_1 \approx \mu_0$），媒質 2 為鐵芯（$\mu_2 \gg \mu_1$），則由 $\frac{\tan\theta_1}{\tan\theta_2} = \frac{\mu_1}{\mu_2} \ll 1$ 可知 $\theta_1 \approx 0^\circ$，磁力線幾乎會<strong>垂直</strong>進出高導磁率材料的表面。</p></div></aside>
+<aside class="callout callout-note"><div class="callout-header"><span class="callout-heading">高導磁率介質的「聚磁」效應</span></div><div class="callout-body"><p>若媒質 1 為空氣（$\mu_1 \approx \mu_0$），媒質 2 為鐵芯（$\mu_2 \gg \mu_1$），則由 $\frac{\tan\theta_1}{\tan\theta_2} = \frac{\mu_1}{\mu_2} \ll 1$ 可知 $\theta_1 \approx 0^\circ$，磁力線幾乎會<strong>垂直</strong>進出高導磁率材料的表面。</p></div></aside>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E7%A3%81%E5%AD%B8%20Ch5_3.jpg" alt="電磁學 Ch5_3.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <hr>
 <h2 id="sec-294">5.7 電感 <span class="heading-en">Inductance</span></h2>
@@ -240,7 +227,7 @@ $$</div>
 <div class="math-block">$$
 W_m = \int_V w_m\,dv = \frac{1}{2} \int_V \mathbf{B} \cdot \mathbf{H}\,dv = \frac{1}{2} L I^2
 $$</div>
-<aside class="callout callout-tip"><div class="callout-header"><span class="callout-kicker">KEY POINT</span> <span class="callout-heading">能量法求電感</span></div><div class="callout-body"><p>當磁通鏈結不容易直接計算（例如求導線內部電感）時，可先算出總磁能 $W_m$，再反推電感值：</p>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">能量法求電感</span></div><div class="callout-body"><p>當磁通鏈結不容易直接計算（例如求導線內部電感）時，可先算出總磁能 $W_m$，再反推電感值：</p>
 <div class="math-block">$$L = \frac{2 W_m}{I^2} = \frac{1}{I^2} \int_V \mu H^2\,dv$$</div></div></aside>
 <ul><li><strong>兩個耦合電感的總儲存磁能</strong>：</li></ul>
 <div class="math-block">$$
@@ -270,6 +257,7 @@ $$</div>
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
     }
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
@@ -299,5 +287,6 @@ $$</div>
       onScroll();
     })();
   </script>
+
 </body>
 </html>

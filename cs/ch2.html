@@ -40,37 +40,24 @@
   </header>
 
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <nav><a class="nav-home " href="../index.html">目錄總覽</a>
-<div class="nav-group"><div class="nav-group-title">電磁學<span class="nav-group-en">Electromagnetics</span></div>
-<a class="nav-link " href="../em/ch1.html"><span class="ch-num">01</span><span>波動與電磁學基礎</span></a>
-<a class="nav-link " href="../em/ch2.html"><span class="ch-num">02</span><span>傳輸線</span></a>
-<a class="nav-link " href="../em/ch3.html"><span class="ch-num">03</span><span>向量分析</span></a>
-<a class="nav-link " href="../em/ch4.html"><span class="ch-num">04</span><span>靜電學</span></a>
-<a class="nav-link " href="../em/ch5.html"><span class="ch-num">05</span><span>靜磁學</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">控制系統<span class="nav-group-en">Control Systems</span></div>
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">控制系統</div>
 <a class="nav-link " href="../cs/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
 <a class="nav-link active" href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域建模</span></a>
 <a class="nav-link " href="../cs/ch3.html"><span class="ch-num">03</span><span>時域建模與狀態空間</span></a>
 <a class="nav-link " href="../cs/ch4.html"><span class="ch-num">04</span><span>時域響應</span></a>
 <a class="nav-link " href="../cs/ch5.html"><span class="ch-num">05</span><span>系統化簡</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">微積分<span class="nav-group-en">Calculus</span></div>
-<a class="nav-link " href="../calc/note-1.html"><span class="ch-num">01</span><span>微積分</span></a>
-</div></nav>
-    </aside>
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
     <main class="manuscript">
-      <header class="article-header"><div class="article-kicker">Control Systems · Chapter 2</div><h1>頻域建模</h1><p class="article-subtitle">Modeling in the Frequency Domain</p><div class="article-meta"><span>課程：控制系統 (EE-CS)</span><span>更新日期：2026-12-24</span></div></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>平移與旋轉機械系統的頻域（$s$ 域）元件阻抗、物理直覺，以及三自由度通用矩陣方程式。</p></div></aside>
+      <header class="article-header"><div class="article-kicker">Control Systems · Chapter 2</div><h1>頻域建模</h1><p class="article-subtitle">Modeling in the Frequency Domain</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>平移與旋轉機械系統的頻域（$s$ 域）元件阻抗、物理直覺，以及三自由度通用矩陣方程式。</p></div></aside>
 <hr>
 <h2 id="sec-7">2.1 平移機械系統元件阻抗 <span class="heading-en">Translational Mechanical Elements</span></h2>
 <div class="table-wrap"><table><thead><tr><th>元件</th><th>特性</th><th>時域公式</th><th>阻抗 $Z(s)$</th></tr></thead><tbody><tr><td><strong>彈簧<span class="term-en">（Spring）</span></strong></td><td>彈性位能</td><td>$f(t) = K x(t)$（$W = \frac{1}{2} K x^2$）</td><td>$Z = K$</td></tr><tr><td><strong>黏滯阻尼器<span class="term-en">（Viscous Damper）</span></strong></td><td>耗能／摩擦</td><td>$f(t) = f_v v(t)$</td><td>$Z = f_v \cdot s$</td></tr><tr><td><strong>質量塊<span class="term-en">（Mass）</span></strong></td><td>慣性</td><td>$f(t) = M a(t)$（$W = \frac{1}{2} M v^2$）</td><td>$Z = M \cdot s^2$</td></tr></tbody></table></div>
 <hr>
 <h2 id="sec-17">2.2 旋轉機械系統元件阻抗 <span class="heading-en">Rotational Mechanical Elements</span></h2>
 <div class="table-wrap"><table><thead><tr><th>元件</th><th>特性／對應</th><th>時域公式</th><th>阻抗 $Z(s)$</th><th>符號／單位</th><th>直覺</th></tr></thead><tbody><tr><td><strong>彈簧<span class="term-en">（Spring）</span></strong></td><td>儲能（位能）<br>虎克定律</td><td>$T(t) = K \theta(t)$</td><td>$Z = K$</td><td>$T$：力矩（$\text{N}\cdot\text{m}$）<br>$K$：扭轉剛性<br>$\theta$：角位移（$\text{rad}$）</td><td>扭力彈簧／發條，扭越緊回彈力矩越大</td></tr><tr><td><strong>黏滯阻尼器<span class="term-en">（Viscous Damper）</span></strong></td><td>耗能（熱能）<br>阻力損耗</td><td>$T(t) = D \omega(t)$</td><td>$Z = D \cdot s$</td><td>$T$：阻力矩（$\text{N}\cdot\text{m}$）<br>$D$：阻尼係數<br>$\omega$：角速度（$\text{rad/s}$）</td><td>攪拌蜂蜜／機油，轉越快阻力越大，停下即歸零</td></tr><tr><td><strong>轉動慣性<span class="term-en">（Inertia）</span></strong></td><td>儲能（動能）<br>牛頓第二定律</td><td>$T(t) = J \alpha(t)$</td><td>$Z = J \cdot s^2$</td><td>$T$：力矩（$\text{N}\cdot\text{m}$）<br>$J$：轉動慣量（$\text{kg}\cdot\text{m}^2$）<br>$\alpha$：角加速度（$\text{rad/s}^2$）</td><td>重飛輪<span class="term-en">（Flywheel）</span>，起動難、轉動後動能大</td></tr></tbody></table></div>
-<h3 id="sec-25">平移與旋轉系統對照</h3>
+<h3 id="sec-25">平移與旋轉系統對照 <span class="heading-en">Translational vs. Rotational Systems</span></h3>
 <div class="table-wrap"><table><thead><tr><th>項目</th><th>平移</th><th>旋轉</th></tr></thead><tbody><tr><td><strong>力／力矩</strong></td><td>$f(t)$</td><td>$T(t)$</td></tr><tr><td><strong>位移／速度／加速度</strong></td><td>$x(t),\; v(t),\; a(t)$</td><td>$\theta(t),\; \omega(t),\; \alpha(t)$</td></tr><tr><td><strong>彈簧／阻尼／慣性阻抗</strong></td><td>$K,\; f_v s,\; M s^2$</td><td>$K,\; D s,\; J s^2$</td></tr></tbody></table></div>
 <hr>
 <h2 id="sec-35">2.3 三自由度系統的通用矩陣方程式 <span class="heading-en">General Matrix Equation for 3-DOF Systems</span></h2>
@@ -97,6 +84,7 @@ $$</div>
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
     }
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
@@ -126,5 +114,6 @@ $$</div>
       onScroll();
     })();
   </script>
+
 </body>
 </html>

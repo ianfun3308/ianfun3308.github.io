@@ -40,30 +40,17 @@
   </header>
 
   <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <nav><a class="nav-home " href="../index.html">目錄總覽</a>
-<div class="nav-group"><div class="nav-group-title">電磁學<span class="nav-group-en">Electromagnetics</span></div>
-<a class="nav-link " href="../em/ch1.html"><span class="ch-num">01</span><span>波動與電磁學基礎</span></a>
-<a class="nav-link " href="../em/ch2.html"><span class="ch-num">02</span><span>傳輸線</span></a>
-<a class="nav-link " href="../em/ch3.html"><span class="ch-num">03</span><span>向量分析</span></a>
-<a class="nav-link " href="../em/ch4.html"><span class="ch-num">04</span><span>靜電學</span></a>
-<a class="nav-link " href="../em/ch5.html"><span class="ch-num">05</span><span>靜磁學</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">控制系統<span class="nav-group-en">Control Systems</span></div>
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">控制系統</div>
 <a class="nav-link active" href="../cs/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
 <a class="nav-link " href="../cs/ch2.html"><span class="ch-num">02</span><span>頻域建模</span></a>
 <a class="nav-link " href="../cs/ch3.html"><span class="ch-num">03</span><span>時域建模與狀態空間</span></a>
 <a class="nav-link " href="../cs/ch4.html"><span class="ch-num">04</span><span>時域響應</span></a>
 <a class="nav-link " href="../cs/ch5.html"><span class="ch-num">05</span><span>系統化簡</span></a>
-</div>
-<div class="nav-group"><div class="nav-group-title">微積分<span class="nav-group-en">Calculus</span></div>
-<a class="nav-link " href="../calc/note-1.html"><span class="ch-num">01</span><span>微積分</span></a>
-</div></nav>
-    </aside>
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
     <main class="manuscript">
-      <header class="article-header"><div class="article-kicker">Control Systems · Chapter 1</div><h1>緒論</h1><p class="article-subtitle">Introduction</p><div class="article-meta"><span>課程：控制系統 (EE-CS)</span><span>更新日期：2026-12-24</span></div></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章建立控制系統的核心觀念，涵蓋<strong>基本定義與性能指標</strong>、<strong>系統核心元件</strong>、<strong>開迴路與閉迴路架構差異</strong>、<strong>三大設計目標（暫態、穩態、穩定度）</strong>，以及<strong>自然響應與強迫響應</strong>的物理意義。</p></div></aside>
+      <header class="article-header"><div class="article-kicker">Control Systems · Chapter 1</div><h1>緒論</h1><p class="article-subtitle">Introduction</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章建立控制系統的核心觀念，涵蓋<strong>基本定義與性能指標</strong>、<strong>系統核心元件</strong>、<strong>開迴路與閉迴路架構差異</strong>、<strong>三大設計目標（暫態、穩態、穩定度）</strong>，以及<strong>自然響應與強迫響應</strong>的物理意義。</p></div></aside>
 <hr>
 <h2 id="sec-7">1.1 控制系統定義與性能指標 - Definition &amp; Performance Metrics</h2>
 <ul><li><strong><mark class="hl-green">控制系統<span class="term-en">（Control System）</span></mark></strong>：由多個子系統<span class="term-en">（Subsystems）</span>與程序／受控廠<span class="term-en">（Processes / Plants）</span>組合而成，目的是在給定特定輸入<span class="term-en">（Input / Stimulus）</span>的情況下，獲得具備預期性能的理想輸出<span class="term-en">（Output / Response）</span>。<ul><li><strong>同義詞替換</strong>：程序<span class="term-en">（Process）</span>$=$ 裝置／受控體<span class="term-en">（Plant）</span>$=$ 系統<span class="term-en">（System）</span>。</li><li><strong>輸入端</strong>：激勵<span class="term-en">（Input / Stimulus）</span>$\rightarrow$ 代表期望達成的<strong>理想響應<span class="term-en">（Desired Response）</span></strong>。</li><li><strong>輸出端</strong>：響應<span class="term-en">（Output / Response）</span>$\rightarrow$ 代表系統產生的<strong>實際響應<span class="term-en">（Actual Response）</span></strong>。</li></ul></li><li><strong>兩大主要性能指標</strong>：<ol><li><strong><mark class="hl-green">暫態響應<span class="term-en">（Transient Response）</span></mark></strong>：系統從初始狀態變化到穩定狀態的過渡過程。</li><li><strong><mark class="hl-green">穩態誤差<span class="term-en">（Steady-State Error）</span></mark></strong>：系統達到穩態響應<span class="term-en">（Steady-State Response）</span>後，實際輸出與理想輸入命令<span class="term-en">（Input Command）</span>之間的差距。</li></ol></li></ul>
@@ -76,14 +63,14 @@
 <hr>
 <h2 id="sec-43">1.4 開迴路與閉迴路系統比較 <span class="heading-en">Open-Loop vs. Closed-Loop Systems</span></h2>
 <div class="table-wrap"><table><thead><tr><th>比較項目</th><th><strong>開迴路系統<span class="term-en">（Open-Loop Systems）</span></strong></th><th><strong>閉迴路／回授控制系統<span class="term-en">（Closed-Loop / Feedback Control Systems）</span></strong></th></tr></thead><tbody><tr><td><strong>架構特徵</strong></td><td>無回授路徑，單純由輸入訊號下達命令<span class="term-en">（Simply Commanded by the Input）</span>。</td><td>具備回授路徑與感測器，將輸出量測值傳回加總點與輸入比較。</td></tr><tr><td><strong>抗干擾能力</strong></td><td><strong>無法補償干擾</strong>，對外界干擾敏感。</td><td><strong>可以補償干擾</strong><span class="term-en">（Compensates for Disturbances）</span>。</td></tr><tr><td><strong>精確度</strong></td><td>較低。</td><td>具備更高的精確度<span class="term-en">（Greater Accuracy）</span>。</td></tr><tr><td><strong>生活實例</strong></td><td>電風扇</td><td>電梯控制、冷氣機、洗衣機、光碟機、無人駕駛控制</td></tr></tbody></table></div>
-<aside class="callout callout-tip"><div class="callout-header"><span class="callout-kicker">KEY POINT</span> <span class="callout-heading">電腦控制系統<span class="term-en">（Computer Control Systems）</span></span></div><div class="callout-body"><p>透過<strong>分時多工<span class="term-en">（Time Sharing）</span></strong>技術，同一台電腦可同時控制或補償多個獨立的控制迴路<span class="term-en">（Loops）</span>。</p></div></aside>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">電腦控制系統<span class="term-en">（Computer Control Systems）</span></span></div><div class="callout-body"><p>透過<strong>分時多工<span class="term-en">（Time Sharing）</span></strong>技術，同一台電腦可同時控制或補償多個獨立的控制迴路<span class="term-en">（Loops）</span>。</p></div></aside>
 <hr>
 <h2 id="sec-57">1.5 系統分析與設計三大目標 <span class="heading-en">Analysis and Design Objectives</span></h2>
 <ol><li><strong>產生理想的暫態響應<span class="term-en">（Producing the Desired Transient Response）</span></strong> — 暫態適當快。</li><li><strong>降低穩態誤差<span class="term-en">（Reducing Steady-State Errors）</span></strong> — 穩態準。</li><li><strong>達成穩定度<span class="term-en">（Achieving Stability）</span></strong> — 系統穩。</li></ol>
 <div class="math-block">$$
 \text{Total Response} = \text{Natural Response} + \text{Forced Response}
 $$</div>
-<aside class="callout callout-note"><div class="callout-header"><span class="callout-kicker">REMARK</span> <span class="callout-heading">穩定度條件<span class="term-en">（Stability Condition）</span></span></div><div class="callout-body"><p>一個有用的控制系統，其<strong>自然響應</strong>最終必須：</p>
+<aside class="callout callout-note"><div class="callout-header"><span class="callout-heading">穩定度條件<span class="term-en">（Stability Condition）</span></span></div><div class="callout-body"><p>一個有用的控制系統，其<strong>自然響應</strong>最終必須：</p>
 <ol><li><strong>趨近於零<span class="term-en">（Approach Zero）</span></strong>（僅留下強迫響應），或</li><li><strong>維持有限振盪<span class="term-en">（Oscillate）</span></strong>。</li></ol>
 <p>若自然響應無限制地發散成長<span class="term-en">（Grows Without Bound）</span>而遠大於強迫響應，系統就會失去控制（不穩定）。</p></div></aside>
 <hr>
@@ -109,6 +96,7 @@ $$</div>
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
     }
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
@@ -138,5 +126,6 @@ $$</div>
       onScroll();
     })();
   </script>
+
 </body>
 </html>

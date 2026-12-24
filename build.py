@@ -8,7 +8,6 @@ import os
 import re
 import shutil
 import sys
-from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
@@ -19,50 +18,13 @@ OUT_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = OUT_DIR / "assets"
 
 # Optional subject-level metadata (chapters are always auto-discovered from filenames & H1 headings)
-DEFAULT_SUBJECTS = ["電磁學", "控制系統", "微積分"]
+DEFAULT_SUBJECTS = ["電磁學", "控制系統", "電力電子", "工程數學", "微積分"]
 SUBJECT_META = {
-    "電磁學": {
-        "id": "em",
-        "code": "EE-EM",
-        "en": "Electromagnetics",
-        "desc": "波動基礎、傳輸線理論、向量分析、靜電學與靜磁學核心推導與圖解整理。",
-    },
-    "控制系統": {
-        "id": "cs",
-        "code": "EE-CS",
-        "en": "Control Systems",
-        "desc": "線性非時變系統建模、頻域與狀態空間表示法、時域響應分析與方塊圖系統化簡。",
-    },
-    "電力電子": {
-        "id": "pe",
-        "code": "EE-PE",
-        "en": "Power Electronics",
-        "desc": "電力轉換器拓撲、切換元件特性與穩態分析筆記。",
-    },
-    "信號與系統": {
-        "id": "ss",
-        "code": "EE-SS",
-        "en": "Signals and Systems",
-        "desc": "連續與離散時間信號、LTI 系統與傅立葉／拉普拉斯轉換筆記。",
-    },
-    "工程數學": {
-        "id": "math",
-        "code": "EE-MATH",
-        "en": "Engineering Mathematics",
-        "desc": "常微分方程、拉普拉斯轉換、線性代數與向量微積分筆記。",
-    },
-    "微積分": {
-        "id": "calc",
-        "code": "MATH-CALC",
-        "en": "Calculus",
-        "desc": "微分、積分與多變數微積分核心公式整理。",
-    },
-    "電子學": {
-        "id": "elec",
-        "code": "EE-ELEC",
-        "en": "Electronics",
-        "desc": "半導體元件、二極體、電晶體與放大器電路分析筆記。",
-    },
+    "電磁學": {"id": "em", "en": "Electromagnetics"},
+    "控制系統": {"id": "cs", "en": "Control Systems"},
+    "電力電子": {"id": "pe", "en": "Power Electronics"},
+    "工程數學": {"id": "math", "en": "Engineering Mathematics"},
+    "微積分": {"id": "calc", "en": "Calculus"},
 }
 
 
@@ -123,10 +85,8 @@ def discover_courses(subject_names: list[str] | None = None) -> list[dict]:
         courses.append(
             {
                 "id": cid,
-                "code": meta.get("code", cid.upper()),
                 "name": name,
                 "en": meta.get("en", name),
-                "desc": meta.get("desc", f"{name} 課程重點整理與公式推導筆記。"),
                 "chapters": chapters,
             }
         )
@@ -166,9 +126,9 @@ def validate_notes(courses: list[dict]) -> list[str]:
 
 CALLOUT_META = {
     "info": ("", "callout-info"),
-    "tip": ("KEY POINT", "callout-tip"),
-    "note": ("REMARK", "callout-note"),
-    "warning": ("CAUTION", "callout-warning"),
+    "tip": ("", "callout-tip"),
+    "note": ("", "callout-note"),
+    "warning": ("", "callout-warning"),
 }
 
 HIGHLIGHT_MAP = {
@@ -287,8 +247,13 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set, collect_toc:
                 code_lines.append(lines[i])
                 i += 1
             i += 1
-            cls = f' class="language-{html.escape(lang)}"' if lang else ""
-            out.append(f"<pre><code{cls}>{html.escape(chr(10).join(code_lines))}</code></pre>")
+            if lang.lower() == "mermaid":
+                out.append(
+                    f'<div class="mermaid-wrap"><pre class="mermaid">{html.escape(chr(10).join(code_lines))}</pre></div>'
+                )
+            else:
+                cls = f' class="language-{html.escape(lang)}"' if lang else ""
+                out.append(f"<pre><code{cls}>{html.escape(chr(10).join(code_lines))}</code></pre>")
             continue
 
         if stripped == "$$":
@@ -346,7 +311,7 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set, collect_toc:
             if m_call:
                 ctype = m_call.group(1).lower()
                 ctitle = m_call.group(2).strip()
-                kicker, cls = CALLOUT_META.get(ctype, ("NOTE", "callout-note"))
+                kicker, cls = CALLOUT_META.get(ctype, ("", "callout-note"))
                 _, inner_html, _ = md_to_html("\n".join(bq_lines[1:]), asset_prefix, copied_assets, collect_toc=False)
                 kicker_part = f'<span class="callout-kicker">{kicker}</span>' if kicker else ""
                 title_part = (
@@ -373,7 +338,61 @@ def md_to_html(md_text: str, asset_prefix: str, copied_assets: set, collect_toc:
                     r = r[1:]
                 if r.endswith("|"):
                     r = r[:-1]
-                return [c.strip() for c in r.split("|")]
+                cells = []
+                buf = []
+                in_math = False
+                in_code = False
+                in_embed = False
+                k = 0
+                length = len(r)
+                while k < length:
+                    ch = r[k]
+                    if not in_code and not in_embed and ch == "\\" and k + 1 < length:
+                        nxt = r[k + 1]
+                        if nxt == "|":
+                            if in_math:
+                                buf.append(r"\|")
+                            else:
+                                buf.append("|")
+                            k += 2
+                            continue
+                        buf.append(ch)
+                        buf.append(nxt)
+                        k += 2
+                        continue
+                    if not in_math and not in_embed and ch == "`":
+                        in_code = not in_code
+                        buf.append(ch)
+                        k += 1
+                        continue
+                    if not in_code and not in_embed and ch == "$":
+                        if k + 1 < length and r[k + 1] == "$":
+                            buf.append("$$")
+                            k += 2
+                            continue
+                        in_math = not in_math
+                        buf.append(ch)
+                        k += 1
+                        continue
+                    if not in_code and not in_math and r[k : k + 3] == "![[":
+                        in_embed = True
+                        buf.append("![[")
+                        k += 3
+                        continue
+                    if in_embed and r[k : k + 2] == "]]":
+                        in_embed = False
+                        buf.append("]]")
+                        k += 2
+                        continue
+                    if ch == "|" and not in_math and not in_code and not in_embed:
+                        cells.append("".join(buf).strip())
+                        buf = []
+                        k += 1
+                        continue
+                    buf.append(ch)
+                    k += 1
+                cells.append("".join(buf).strip())
+                return cells
 
             headers = split_row(lines[i])
             i += 2
@@ -480,10 +499,11 @@ def build_sidebar(courses: list[dict], root_prefix: str, active_course: str = ""
     items = [
         f'<a class="nav-home {"active" if not active_course else ""}" href="{root_prefix}index.html">目錄總覽</a>'
     ]
-    for c in courses:
+    visible_courses = [c for c in courses if c["id"] == active_course] if active_course else courses
+    for c in visible_courses:
         items.append(
             f'<div class="nav-group">'
-            f'<div class="nav-group-title">{c["name"]}<span class="nav-group-en">{c["en"]}</span></div>'
+            f'<div class="nav-group-title">{c["name"]}</div>'
         )
         for slug, num, title, _, _ in c["chapters"]:
             active = "active" if (c["id"] == active_course and slug == active_ch) else ""
@@ -514,6 +534,41 @@ THEME_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke=
 
 
 def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, toc_html: str = "") -> str:
+    has_sidebar = bool(sidebar_html)
+    menu_btn_html = (
+        f'<button class="icon-btn menu-btn" onclick="toggleSidebar()" aria-label="開啟目錄">{MENU_SVG}</button>'
+        if has_sidebar else ""
+    )
+    sidebar_block = (
+        f'<aside class="sidebar" id="sidebar"><nav>{sidebar_html}</nav></aside>'
+        f'<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>'
+        if has_sidebar else ""
+    )
+    has_mermaid = 'class="mermaid"' in main_html
+    mermaid_script = """  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    (function() {
+      const blocks = Array.from(document.querySelectorAll('pre.mermaid'));
+      blocks.forEach(el => { el.dataset.mermaidSrc = el.textContent; });
+      async function renderMermaid() {
+        if (!window.mermaid) return;
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        window.mermaid.initialize({
+          startOnLoad: false,
+          theme: isDark ? 'dark' : 'neutral',
+          fontFamily: '"Inter", "Noto Sans TC", sans-serif'
+        });
+        for (const el of blocks) {
+          el.removeAttribute('data-processed');
+          el.textContent = el.dataset.mermaidSrc;
+        }
+        await window.mermaid.run({ nodes: blocks });
+      }
+      window.rerenderMermaid = renderMermaid;
+      renderMermaid();
+    })();
+  </script>""" if has_mermaid else ""
+    shell_cls = "shell" if has_sidebar else "shell no-sidebar"
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -545,7 +600,7 @@ def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, t
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <button class="icon-btn menu-btn" onclick="toggleSidebar()" aria-label="開啟目錄">{MENU_SVG}</button>
+      {menu_btn_html}
       <a class="brand" href="{root_prefix}index.html">
         <span class="brand-main">電機工程筆記</span>
         <span class="brand-sep">/</span>
@@ -555,11 +610,8 @@ def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, t
     </div>
   </header>
 
-  <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <nav>{sidebar_html}</nav>
-    </aside>
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <div class="{shell_cls}">
+    {sidebar_block}
 
     <main class="manuscript">
       {main_html}
@@ -582,6 +634,7 @@ def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, t
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
     }}
     function toggleSidebar() {{
       document.getElementById('sidebar').classList.toggle('open');
@@ -611,6 +664,7 @@ def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, t
       onScroll();
     }})();
   </script>
+{mermaid_script}
 </body>
 </html>
 """
@@ -694,8 +748,11 @@ body {
 /* Three-column editorial shell */
 .shell {
   display: grid;
-  grid-template-columns: 276px minmax(0, 1fr) 232px;
+  grid-template-columns: 340px minmax(0, 1fr) 208px;
   min-height: calc(100vh - 58px);
+}
+.shell.no-sidebar {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* Left navigation sidebar */
@@ -717,13 +774,15 @@ body {
 .nav-group { margin-top: 22px; }
 .nav-group-title {
   display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: 2px 10px;
   padding: 0 12px 8px; margin-bottom: 6px;
   font-size: 0.82rem; font-weight: 700; color: var(--text-strong);
   border-bottom: 1px solid var(--rule);
 }
 .nav-group-en {
   font-family: var(--font-sans); font-size: 0.68rem; font-weight: 500;
-  text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);
+  line-height: 1.3; text-align: right;
 }
 .nav-link {
   display: flex; align-items: baseline; gap: 10px;
@@ -742,9 +801,9 @@ body {
 
 /* Main manuscript column */
 .manuscript {
-  max-width: 920px; width: 100%;
+  max-width: 1040px; width: 100%;
   margin: 0 auto;
-  padding: 48px 56px 84px;
+  padding: 48px 48px 84px;
   min-width: 0;
 }
 
@@ -775,52 +834,40 @@ body {
 
 /* Home editorial layout */
 .home-header {
-  margin-bottom: 44px; padding-bottom: 28px;
+  margin-bottom: 32px; padding-bottom: 16px;
   border-bottom: 2px solid var(--rule-strong);
 }
-.home-kicker {
-  font-family: var(--font-mono); font-size: 0.76rem;
-  text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted);
-  margin-bottom: 12px;
-}
 .home-header h1 {
-  font-family: var(--font-serif); font-size: 2.3rem; font-weight: 700;
-  line-height: 1.25; color: var(--text-strong); margin: 0 0 14px;
+  font-family: var(--font-serif); font-size: 2rem; font-weight: 700;
+  line-height: 1.25; color: var(--text-strong); margin: 0;
 }
-.home-abstract {
-  font-size: 1rem; color: var(--muted); max-width: 64ch; margin: 0;
-}
-.course-section { margin-bottom: 48px; }
+.course-section { margin-bottom: 32px; }
 .course-section-head {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
-  padding-bottom: 10px; margin-bottom: 10px;
-  border-bottom: 1px solid var(--rule-strong);
+  padding-bottom: 8px; margin-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
 }
 .course-section-head h2 {
-  font-family: var(--font-serif); font-size: 1.45rem;
+  font-family: var(--font-serif); font-size: 1.25rem;
   margin: 0; padding: 0; border: none; color: var(--text-strong);
 }
-.course-code {
-  font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);
-  letter-spacing: 0.05em;
+.chapter-index {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
 }
-.course-desc { font-size: 0.92rem; color: var(--muted); margin: 0 0 18px; }
-.chapter-index { list-style: none; padding: 0; margin: 0; }
-.chapter-index li { border-bottom: 1px solid var(--rule); }
 .chapter-index a {
-  display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; gap: 14px;
-  padding: 13px 6px; text-decoration: none; color: var(--text);
-  transition: background 0.12s, color 0.12s;
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 12px 14px; text-decoration: none; color: var(--text);
+  border: 1px solid var(--rule); border-radius: 6px;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
 }
-.chapter-index a:hover { background: var(--surface-tint); color: var(--accent); }
+.chapter-index a:hover {
+  background: var(--surface-tint); border-color: var(--accent); color: var(--accent);
+}
 .chapter-index .idx-num {
-  font-family: var(--font-mono); font-size: 0.84rem; color: var(--muted);
+  font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); flex-shrink: 0;
 }
-.chapter-index .idx-zh { font-weight: 600; font-size: 1rem; }
-.chapter-index .idx-en {
-  font-family: var(--font-serif); font-style: italic;
-  font-size: 0.86rem; color: var(--muted);
-}
+.chapter-index .idx-zh { font-weight: 600; font-size: 0.96rem; }
 
 /* Prose typography */
 h2 {
@@ -947,13 +994,28 @@ p code, li code {
   padding: 1px 5px; border-radius: 4px;
 }
 
-/* Figures */
+/* Figures & Mermaid diagrams */
 .note-figure { margin: 1.8rem 0; text-align: center; }
 .note-figure img {
   max-width: 100%; height: auto;
   border: 1px solid var(--rule); border-radius: 6px;
   cursor: zoom-in;
 }
+.mermaid-wrap {
+  margin: 1.6rem 0;
+  padding: 18px 16px;
+  background: var(--surface-tint);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow-x: auto;
+  text-align: center;
+}
+pre.mermaid {
+  margin: 0; padding: 0;
+  background: transparent; border: none;
+  display: flex; justify-content: center;
+}
+pre.mermaid svg { max-width: 100%; height: auto; }
 
 /* Right-side On This Page TOC */
 .toc {
@@ -1006,20 +1068,20 @@ p code, li code {
 .overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 25; }
 
 /* Responsive breakpoints */
-@media (max-width: 1240px) {
-  .shell { grid-template-columns: 260px minmax(0, 1fr); }
+@media (max-width: 1320px) {
+  .shell { grid-template-columns: 340px minmax(0, 1fr); }
+  .shell.no-sidebar { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
 }
 @media (max-width: 900px) {
   html { font-size: 18px; }
   .menu-btn { display: inline-flex; }
   .shell { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { position: fixed; left: -290px; top: 58px; width: 276px; z-index: 30; transition: left 0.2s; }
+  .sidebar { position: fixed; left: -340px; top: 58px; width: 320px; max-width: 85vw; z-index: 30; transition: left 0.2s; }
   .sidebar.open { left: 0; }
   .overlay.show { display: block; }
   .manuscript { padding: 28px 22px 64px; }
-  .chapter-index a { grid-template-columns: 36px 1fr; }
-  .chapter-index .idx-en { display: none; }
+  .chapter-index { grid-template-columns: 1fr; }
   .pager { grid-template-columns: 1fr; }
   .pager-next { text-align: left; }
 }
@@ -1052,7 +1114,6 @@ def main():
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     copied_assets: set[str] = set()
-    today = date.today().isoformat()
 
     (OUT_DIR / "style.css").write_text(CSS, encoding="utf-8")
     (OUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
@@ -1074,8 +1135,6 @@ def main():
                 f'<div class="article-kicker">{kicker_text}</div>'
                 f'<h1>{html.escape(short_title)}</h1>'
                 f"{subtitle_html}"
-                f'<div class="article-meta"><span>課程：{c["name"]} ({c["code"]})</span>'
-                f'<span>更新日期：{today}</span></div>'
                 "</header>"
             )
 
@@ -1127,27 +1186,24 @@ def main():
             f'<li><a href="{c["id"]}/{slug}.html">'
             f'<span class="idx-num">{num}</span>'
             f'<span class="idx-zh">{title}</span>'
-            f'<span class="idx-en">{en_title}</span>'
             f"</a></li>"
-            for slug, num, title, en_title, _ in c["chapters"]
+            for slug, num, title, _, _ in c["chapters"]
         )
         sections.append(
             f'<section class="course-section">'
-            f'<div class="course-section-head"><h2>{c["name"]}</h2><span class="course-code">{c["en"]} · {len(c["chapters"])} Chapters</span></div>'
-            f'<p class="course-desc">{c["desc"]}</p>'
+            f'<div class="course-section-head"><h2>{c["name"]}</h2></div>'
             f'<ul class="chapter-index">{rows}</ul>'
             f"</section>"
         )
 
     home_html = (
         '<header class="home-header">'
-        '<div class="home-kicker">Open Course Manuscript · Electrical Engineering</div>'
         "<h1>電機工程筆記</h1>"
         "</header>"
         + "".join(sections)
     )
     (OUT_DIR / "index.html").write_text(
-        wrap_page("目錄總覽", "", build_sidebar(courses, ""), home_html), encoding="utf-8"
+        wrap_page("目錄總覽", "", "", home_html), encoding="utf-8"
     )
     print(f"Auto-built site: {len(courses)} subjects, {sum(len(c['chapters']) for c in courses)} chapters, {len(copied_assets)} assets.")
 
