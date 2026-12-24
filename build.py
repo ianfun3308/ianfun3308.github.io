@@ -19,7 +19,7 @@ OUT_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = OUT_DIR / "assets"
 
 # Optional subject-level metadata (chapters are always auto-discovered from filenames & H1 headings)
-DEFAULT_SUBJECTS = ["電磁學", "控制系統"]
+DEFAULT_SUBJECTS = ["電磁學", "控制系統", "微積分"]
 SUBJECT_META = {
     "電磁學": {
         "id": "em",
@@ -1067,9 +1067,11 @@ def main():
             page_title, body_html, toc_items = md_to_html(md_text, "../assets/", copied_assets)
 
             subtitle_html = f'<p class="article-subtitle">{html.escape(en_title)}</p>' if en_title else ""
+            is_ch = slug.startswith("ch")
+            kicker_text = f'{c["en"]} · Chapter {int(num)}' if is_ch else f'{c["en"]} · Notes'
             header_html = (
                 '<header class="article-header">'
-                f'<div class="article-kicker">{c["en"]} · Chapter {int(num)}</div>'
+                f'<div class="article-kicker">{kicker_text}</div>'
                 f'<h1>{html.escape(short_title)}</h1>'
                 f"{subtitle_html}"
                 f'<div class="article-meta"><span>課程：{c["name"]} ({c["code"]})</span>'
@@ -1095,8 +1097,9 @@ def main():
 
             sidebar = build_sidebar(courses, "../", c["id"], slug)
             toc_html = build_toc(toc_items)
+            page_title_tab = f'{c["name"]} Ch {int(num)} — {short_title}' if is_ch else f'{c["name"]} — {short_title}'
             full_html = wrap_page(
-                f'{c["name"]} Ch {int(num)} — {short_title}',
+                page_title_tab,
                 "../",
                 sidebar,
                 header_html + body_html + pager,
