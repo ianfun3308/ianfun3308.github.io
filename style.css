@@ -230,9 +230,15 @@ li > ul, li > ol { margin-top: 0.4rem; margin-bottom: 0.4rem; }
 strong { color: var(--text-strong); font-weight: 700; }
 hr { border: none; border-top: 1px solid var(--rule); margin: 2.4rem 0; }
 
-/* KaTeX harmonization with 18px CJK */
-.katex { font-size: 1.04em; }
-.math-block { overflow-x: auto; padding: 0.4rem 0; margin: 1rem 0; text-align: center; }
+/* MathJax (same engine as Obsidian) harmonized with 20px CJK */
+mjx-container { outline: none; }
+mjx-container[jax="CHTML"][display="true"] {
+  margin: 1.1rem 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+.math-block { overflow-x: auto; padding: 0.2rem 0; margin: 0.9rem 0; text-align: center; }
 
 /* Booktabs-style academic tables */
 .table-wrap { overflow-x: auto; margin: 1.6rem 0; }

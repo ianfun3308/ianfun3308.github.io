@@ -370,16 +370,23 @@ def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, t
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{root_prefix}style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {{
-      delimiters: [
-        {{left: '$$', right: '$$', display: true}},
-        {{left: '$', right: '$', display: false}}
-      ],
-      throwOnError: false
-    }});"></script>
+  <script>
+    window.MathJax = {{
+      tex: {{
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']],
+        processEscapes: true
+      }},
+      chtml: {{
+        scale: 0.95,
+        matchFontHeight: true
+      }},
+      options: {{
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }}
+    }};
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -687,9 +694,15 @@ li > ul, li > ol { margin-top: 0.4rem; margin-bottom: 0.4rem; }
 strong { color: var(--text-strong); font-weight: 700; }
 hr { border: none; border-top: 1px solid var(--rule); margin: 2.4rem 0; }
 
-/* KaTeX harmonization with 18px CJK */
-.katex { font-size: 1.04em; }
-.math-block { overflow-x: auto; padding: 0.4rem 0; margin: 1rem 0; text-align: center; }
+/* MathJax (same engine as Obsidian) harmonized with 20px CJK */
+mjx-container { outline: none; }
+mjx-container[jax="CHTML"][display="true"] {
+  margin: 1.1rem 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+.math-block { overflow-x: auto; padding: 0.2rem 0; margin: 0.9rem 0; text-align: center; }
 
 /* Booktabs-style academic tables */
 .table-wrap { overflow-x: auto; margin: 1.6rem 0; }
