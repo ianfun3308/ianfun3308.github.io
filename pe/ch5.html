@@ -60,53 +60,90 @@
 <h3 id="sec-21">2.1 純電阻負載 <span class="heading-en">Resistive Load</span></h3>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch5_1.jpg" alt="電力電子 Ch5_1.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <p>每半週於 $\omega t = \alpha$ 觸發、於 $\omega t = \pi$ 電流自然過零關斷（$0 \le \alpha \le \pi$）：</p>
-<ul><li><strong><mark class="hl-yellow">負載輸出有效電壓<span class="term-en">（RMS）</span></mark></strong></li></ul>
+<ul><li><strong><mark class="hl-yellow">負載輸出有效電壓<span class="term-en">（RMS）</span>推導</mark></strong><div class='li-cont'>利用正、負半週對稱性，平方後週期為 $\pi$，僅需對 $[\alpha, \pi]$ 積分並代入 $\sin^2(\omega t) = \frac{1 - \cos(2\omega t)}{2}$：</div></li></ul>
 <div class="math-block">$$
-  V_{o,\text{rms}} = \boxed{V_{s,\text{rms}}\sqrt{1 - \frac{\alpha}{\pi} + \frac{\sin(2\alpha)}{2\pi}}}
+  \begin{aligned}
+  V_{o,\text{rms}} &amp;= \sqrt{\frac{1}{\pi}\int_\alpha^\pi \big[V_m\sin(\omega t)\big]^2\,d(\omega t)} \\
+  &amp;= V_m\sqrt{\frac{1}{2\pi}\int_\alpha^\pi \big(1 - \cos(2\omega t)\big)\,d(\omega t)} \\
+  &amp;= \frac{V_m}{\sqrt{2}}\sqrt{\frac{1}{\pi}\left[\omega t - \frac{\sin(2\omega t)}{2}\right]_\alpha^\pi} \\
+  &amp;= \boxed{V_{s,\text{rms}}\sqrt{1 - \frac{\alpha}{\pi} + \frac{\sin(2\alpha)}{2\pi}}}
+  \end{aligned}
 $$</div>
 <ul><li><strong><mark class="hl-yellow">負載有效電流與平均功率</mark></strong></li></ul>
 <div class="math-block">$$
   I_{o,\text{rms}} = \frac{V_{o,\text{rms}}}{R}, \qquad P = \frac{V_{o,\text{rms}}^2}{R} = I_{o,\text{rms}}^2 R
 $$</div>
-<ul><li><strong><mark class="hl-yellow">電源側功率因數<span class="term-en">（Power Factor）</span></mark></strong></li></ul>
+<ul><li><strong><mark class="hl-yellow">電源側功率因數<span class="term-en">（Power Factor）</span>推導</mark></strong><div class='li-cont'>因電源電流與負載電流相同（$I_{s,\text{rms}} = I_{o,\text{rms}} = \frac{V_{o,\text{rms}}}{R}$）：</div></li></ul>
 <div class="math-block">$$
-  \text{pf} = \frac{P}{S} = \frac{V_{o,\text{rms}} I_{o,\text{rms}}}{V_{s,\text{rms}} I_{o,\text{rms}}} = \frac{V_{o,\text{rms}}}{V_{s,\text{rms}}} = \boxed{\sqrt{1 - \frac{\alpha}{\pi} + \frac{\sin(2\alpha)}{2\pi}}}
+  \text{pf} = \frac{P}{S}
+  = \frac{V_{o,\text{rms}}^2 / R}{V_{s,\text{rms}}\,(V_{o,\text{rms}} / R)}
+  = \frac{V_{o,\text{rms}}}{V_{s,\text{rms}}}
+  = \boxed{\sqrt{1 - \frac{\alpha}{\pi} + \frac{\sin(2\alpha)}{2\pi}}}
 $$</div>
 <aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">功率因數注意事項</span></div><div class="callout-body"><p>即使負載為純電阻，由於相位控制使電流波形畸變，只要延遲角 $\alpha &gt; 0$，電源側功率因數仍小於 $1$。</p></div></aside>
-<ul><li><strong><mark class="hl-yellow">SCR 電流規格</mark></strong></li></ul>
+<ul><li><strong><mark class="hl-yellow">SCR 電流規格推導</mark></strong><div class='li-cont'>每顆 SCR 僅在一個完整週期 $2\pi$ 內承載單一半週的電流（例如 $S_1$ 僅於 $[\alpha, \pi]$ 導通）：</div></li></ul>
 <div class="math-block">$$
-  I_{\text{SCR, rms}} = \frac{I_{o,\text{rms}}}{\sqrt{2}}, \qquad I_{\text{SCR, avg}} = \frac{1}{2\pi}\int_\alpha^\pi \frac{V_m}{R}\sin(\omega t)\,d(\omega t) = \frac{V_m}{2\pi R}(1 + \cos\alpha)
+  I_{\text{SCR, rms}} = \sqrt{\frac{1}{2\pi}\int_\alpha^\pi i_o^2(\omega t)\,d(\omega t)}
+  = \frac{1}{\sqrt{2}}\sqrt{\frac{1}{\pi}\int_\alpha^\pi i_o^2(\omega t)\,d(\omega t)}
+  = \boxed{\frac{I_{o,\text{rms}}}{\sqrt{2}}}
 $$</div>
-<h3 id="sec-54">2.2 電阻電感負載 <span class="heading-en">Resistive-Inductive Load</span></h3>
+<div class="math-block">$$
+  I_{\text{SCR, avg}} = \frac{1}{2\pi}\int_\alpha^\pi \frac{V_m}{R}\sin(\omega t)\,d(\omega t)
+  = \frac{V_m}{2\pi R}\Big[-\cos(\omega t)\Big]_\alpha^\pi
+  = \boxed{\frac{V_m}{2\pi R}(1 + \cos\alpha)}
+$$</div>
+<h3 id="sec-73">2.2 電阻電感負載 <span class="heading-en">Resistive-Inductive Load</span></h3>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch5_2.jpg" alt="電力電子 Ch5_2.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
-<p>設負載阻抗角 $\theta = \tan^{-1}\!\left(\dfrac{\omega L}{R}\right)$，時間常數 $\tau = \dfrac{L}{R}$：</p>
-<ul><li><strong>電流方程式</strong>（導通區間 $\alpha \le \omega t \le \beta$）：</li></ul>
+<p>設負載阻抗 $Z = \sqrt{R^2 + (\omega L)^2}$，阻抗角 $\theta = \tan^{-1}\!\left(\dfrac{\omega L}{R}\right)$，時間常數 $\tau = \dfrac{L}{R}$。</p>
+<ul><li><strong><mark class="hl-yellow">電流方程式推導</mark></strong>（導通區間 $\alpha \le \omega t \le \beta$）<div class='li-cont'>當 $S_1$ 於 $\omega t = \alpha$ 導通時，KVL 為：</div></li></ul>
 <div class="math-block">$$
-  i(\omega t) = \boxed{\frac{V_m}{Z}\left[\sin(\omega t - \theta) - \sin(\alpha - \theta)\,e^{-(\omega t - \alpha)/(\omega\tau)}\right]}
+  L\frac{di_o(t)}{dt} + R i_o(t) = V_m\sin(\omega t)
 $$</div>
-<p>其中 $Z = \sqrt{R^2 + (\omega L)^2}$，$\beta$ 為電流歸零的<strong>熄滅角（Extinction Angle，$\beta &gt; \pi$）</strong>。</p>
+<p>通解為「正弦穩態特解 + 指數暫態齊次解」：</p>
+<div class="math-block">$$
+  i_o(\omega t) = \frac{V_m}{Z}\sin(\omega t - \theta) + A e^{-\omega t/(\omega\tau)}
+$$</div>
+<p>代入初始條件 $i_o(\alpha) = 0$ 求解常數 $A$：</p>
+<div class="math-block">$$
+  0 = \frac{V_m}{Z}\sin(\alpha - \theta) + A e^{-\alpha/(\omega\tau)}
+  \quad \Rightarrow \quad
+  A = -\frac{V_m}{Z}\sin(\alpha - \theta)\,e^{\alpha/(\omega\tau)}
+$$</div>
+<p>代回即得電流方程式：</p>
+<div class="math-block">$$
+  i_o(\omega t) = \boxed{\frac{V_m}{Z}\left[\sin(\omega t - \theta) - \sin(\alpha - \theta)\,e^{-(\omega t - \alpha)/(\omega\tau)}\right]} \qquad \text{for } \alpha \le \omega t \le \beta
+$$</div>
+<p>其中 $\beta$ 為電流歸零的<strong>熄滅角（Extinction Angle，$\beta &gt; \pi$）</strong>，由 $i_o(\beta) = 0$ 數值求解：</p>
+<div class="math-block">$$
+  \sin(\beta - \theta) - \sin(\alpha - \theta)\,e^{-(\beta - \alpha)/(\omega\tau)} = 0
+$$</div>
+<ul><li><strong><mark class="hl-yellow">有效調壓範圍（$\theta \le \alpha \le \pi$）推導</mark></strong><div class='li-cont'>定義導通角寬度 $\gamma = \beta - \alpha$。在 $\pi \sim \beta$ 期間因 $S_1$ 仍導通，$S_2$ 處於逆偏無法提前導通，故 $S_2$ 最早只能在 $\omega t = \beta$ 後觸發，即 $\pi + \alpha \ge \beta \Rightarrow \gamma \le \pi$。</div><div class='li-cont'>將臨界條件 $\alpha = \theta$ 代入熄滅角方程式，暫態項係數 $\sin(\alpha - \theta) = 0$ 消去：</div></li></ul>
+<div class="math-block">$$
+  \sin(\beta - \theta) = 0 \quad \Rightarrow \quad \beta - \theta = \pi \quad \Rightarrow \quad \beta - \alpha = \gamma = \pi
+$$</div>
+<p>這表示當 <strong>$\alpha = \theta$</strong> 時，導通角已達極限 $\pi$（兩顆 SCR 無縫銜接、全波導通）。</p>
 <aside class="callout callout-note"><div class="callout-header"><span class="callout-heading">有效控制條件</span></div><div class="callout-body"><ul><li>當 <strong>$\alpha \le \theta$</strong> 時，電流不會中斷，輸出為完整正弦波（$V_{o,\text{rms}} = V_{s,\text{rms}}$，無法調壓；且若僅給短脈衝觸發，可能造成其中一顆 SCR 無法導通而產生直流偏置）。</li><li>有效調壓範圍為 <strong>$\theta \le \alpha \le \pi$</strong>。</li></ul></div></aside>
 <hr>
-<h2 id="sec-74">3. <mark class="hl-red">三相交流電壓控制器 <span class="heading-en">Three-Phase Voltage Controllers</span></mark></h2>
+<h2 id="sec-128">3. <mark class="hl-red">三相交流電壓控制器 <span class="heading-en">Three-Phase Voltage Controllers</span></mark></h2>
 <p>每相串聯一組反並聯 SCR，負載可接為 <strong>Y 接<span class="term-en">（Wye）</span></strong> 或 <strong>$\Delta$ 接<span class="term-en">（Delta）</span></strong>。</p>
-<h3 id="sec-78">3.1 Y 接純電阻負載（無中性線） <span class="heading-en">Y-Connected Resistive Load</span></h3>
+<h3 id="sec-132">3.1 Y 接純電阻負載（無中性線） <span class="heading-en">Y-Connected Resistive Load</span></h3>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch5_3.jpg" alt="電力電子 Ch5_3.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
-<ul><li>至少需兩顆 SCR 同時導通才形成迴路（觸發脈衝需寬度足夠或採雙脈衝觸發），延遲角控制範圍為 <strong>$0^\circ \le \alpha \le 150^\circ$</strong>，依 $\alpha$ 分為三區間：<ol><li><strong>$0^\circ \le \alpha &lt; 60^\circ$</strong>：2 顆或 3 顆開關交替導通。</li><li><strong>$60^\circ \le \alpha &lt; 90^\circ$</strong>：始終僅 2 顆開關導通。</li><li><strong>$90^\circ \le \alpha \le 150^\circ$</strong>：0 顆或 2 顆開關交替導通；$\alpha = 150^\circ$ 時輸出為零。</li></ol></li></ul>
-<h3 id="sec-87">3.2 $\Delta$ 接純電阻負載 <span class="heading-en">Delta-Connected Resistive Load</span></h3>
+<ul><li><strong>瞬時相電壓決定原則</strong>：因無中性線，至少需 2 顆 SCR 同時導通才形成迴路（觸發脈衝須寬度足夠或採雙脈衝觸發）：<ul><li><strong>3 顆開關導通</strong>（三相平衡接通）：$v_{an} = v_{AN}$。</li><li><strong>2 顆開關導通</strong>（兩相串聯分壓，如僅 $S_1, S_2$ 導通）：$v_{an} = \dfrac{v_{AC}}{2}$、$v_{cn} = \dfrac{v_{CA}}{2}$、$v_{bn} = 0$。</li><li><strong>0 顆開關導通</strong>：$v_{an} = v_{bn} = v_{cn} = 0$。</li></ul></li><li><strong>延遲角三區間與截止邊界</strong>（$0^\circ \le \alpha \le 150^\circ$）：<ol><li><strong>$0^\circ \le \alpha &lt; 60^\circ$</strong>：2 顆或 3 顆開關交替導通（$v_{an}$ 在 $v_{AN}$ 與 $\frac{v_{AB}}{2}$、$\frac{v_{AC}}{2}$ 間切換）。</li><li><strong>$60^\circ \le \alpha &lt; 90^\circ$</strong>：始終僅 2 顆開關導通（新開關導通即迫使舊開關關斷，$v_{an}$ 為半線電壓或零）。</li><li><strong>$90^\circ \le \alpha \le 150^\circ$</strong>：0 顆或 2 顆開關交替導通；因線電壓 $v_{AB}$ 超前相電壓 $v_{AN}$ $30^\circ$（於 $\omega t = 150^\circ$ 過零轉負），當 $\alpha \ge 150^\circ$ 時已無兩顆開關可同時順偏，故輸出歸零。</li></ol></li></ul>
+<h3 id="sec-145">3.2 $\Delta$ 接純電阻負載 <span class="heading-en">Delta-Connected Resistive Load</span></h3>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch5_4.jpg" alt="電力電子 Ch5_4.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <ul><li>每相獨立接於線間電壓，形同三個獨立的單相交流電壓控制器，控制範圍為 <strong>$0^\circ \le \alpha \le 180^\circ$</strong>。</li><li>線電流中不會出現 3 的倍數次諧波（Triplen Harmonics 僅在 $\Delta$ 迴路內部循環）。</li></ul>
 <hr>
-<h2 id="sec-96">4. <mark class="hl-red">重要應用 <span class="heading-en">Applications</span></mark></h2>
-<h3 id="sec-98">4.1 感應馬達調速 <span class="heading-en">Induction Motor Speed Control</span></h3>
+<h2 id="sec-154">4. <mark class="hl-red">重要應用 <span class="heading-en">Applications</span></mark></h2>
+<h3 id="sec-156">4.1 感應馬達調速 <span class="heading-en">Induction Motor Speed Control</span></h3>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch5_5.jpg" alt="電力電子 Ch5_5.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <ul><li>利用三相交流電壓控制器降低定子電壓，改變轉矩－轉速曲線以調整轉速（適用於風扇、幫浦等轉矩與轉速平方成正比的負載，或用於馬達<strong>軟啟動 Soft Start</strong>以限制啟動電流）。</li></ul>
-<h3 id="sec-104">4.2 靜態虛功補償 <span class="heading-en">Static VAR Control (SVC)</span></h3>
+<h3 id="sec-162">4.2 靜態虛功補償 <span class="heading-en">Static VAR Control (SVC)</span></h3>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch5_6.jpg" alt="電力電子 Ch5_6.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <ul><li><strong>架構</strong>：在負載並聯一組<strong>固定電容 $C$</strong>（提供超前虛功，通常大於負載最大需求）與一組<strong>由反並聯 SCR 控制的電感 $L$</strong>（吸收可變滯後虛功）。</li><li><strong>原理</strong>：調整電感支路 SCR 的延遲角 $\alpha$，即可<strong>連續且快速地</strong>控制淨虛功輸出，維持系統功率因數為 $1$（特別適用於電弧爐等虛功快速變動之負載）。</li></ul>
 <aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">關鍵設計原則</span></div><div class="callout-body"><p><strong>SCR 必須裝在電感支路而非電容支路</strong>，因為直接以 SCR 切換電容會產生極大突波電流；另外需搭配濾波器消除電感切換產生的諧波電流。</p></div></aside><nav class="pager" aria-label="章節切換"><a href="ch4.html"><span class="pager-lbl">Previous · Ch 4</span><span class="pager-title">全波整流器</span></a><div></div></nav>
     </main>
 
-    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">1. 基本概念</a><a class="toc-link toc-d0" href="#sec-17">2. 單相交流電壓控制器</a><a class="toc-link toc-d1" href="#sec-21">2.1 純電阻負載</a><a class="toc-link toc-d1" href="#sec-54">2.2 電阻電感負載</a><a class="toc-link toc-d0" href="#sec-74">3. 三相交流電壓控制器</a><a class="toc-link toc-d1" href="#sec-78">3.1 Y 接純電阻負載（無中性線）</a><a class="toc-link toc-d1" href="#sec-87">3.2 $\Delta$ 接純電阻負載</a><a class="toc-link toc-d0" href="#sec-96">4. 重要應用</a><a class="toc-link toc-d1" href="#sec-98">4.1 感應馬達調速</a><a class="toc-link toc-d1" href="#sec-104">4.2 靜態虛功補償</a></nav></aside>
+    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">1. 基本概念</a><a class="toc-link toc-d0" href="#sec-17">2. 單相交流電壓控制器</a><a class="toc-link toc-d1" href="#sec-21">2.1 純電阻負載</a><a class="toc-link toc-d1" href="#sec-73">2.2 電阻電感負載</a><a class="toc-link toc-d0" href="#sec-128">3. 三相交流電壓控制器</a><a class="toc-link toc-d1" href="#sec-132">3.1 Y 接純電阻負載（無中性線）</a><a class="toc-link toc-d1" href="#sec-145">3.2 $\Delta$ 接純電阻負載</a><a class="toc-link toc-d0" href="#sec-154">4. 重要應用</a><a class="toc-link toc-d1" href="#sec-156">4.1 感應馬達調速</a><a class="toc-link toc-d1" href="#sec-162">4.2 靜態虛功補償</a></nav></aside>
   </div>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">

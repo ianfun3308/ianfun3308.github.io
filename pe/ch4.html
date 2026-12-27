@@ -59,17 +59,31 @@
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_1.jpg" alt="電力電子 Ch4_1.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_2.jpg" alt="電力電子 Ch4_2.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <h3 id="sec-25">1.2 純電阻負載 <span class="heading-en">Resistive Load</span></h3>
-<p>設輸入正弦波 $v_s(\omega t) = V_m \sin(\omega t)$：</p>
-<ul><li><strong><mark class="hl-yellow">輸出平均電壓（DC 值）</mark></strong></li></ul>
+<p>設輸入正弦波 $v_s(\omega t) = V_m \sin(\omega t)$，整流後波形以 $\pi$ 為週期重複：</p>
 <div class="math-block">$$
-  V_o = \frac{1}{\pi}\int_0^\pi V_m \sin(\omega t)\,d(\omega t) = \boxed{\frac{2V_m}{\pi}} \approx 0.6366\,V_m
+v_o(\omega t) = \begin{cases}
+V_m\sin(\omega t), &amp; 0 \le \omega t \le \pi \\
+-V_m\sin(\omega t), &amp; \pi \le \omega t \le 2\pi
+\end{cases}
 $$</div>
-<ul><li><strong><mark class="hl-yellow">輸出有效值電壓<span class="term-en">（RMS）</span></mark></strong></li></ul>
+<ul><li><strong><mark class="hl-yellow">輸出平均電壓（DC 值）推導</mark></strong></li></ul>
 <div class="math-block">$$
-  V_{o,\text{rms}} = \boxed{\frac{V_m}{\sqrt{2}}} = V_{s,\text{rms}}
+  V_o = \frac{1}{\pi}\int_0^\pi V_m \sin(\omega t)\,d(\omega t)
+  = \frac{V_m}{\pi}\Big[-\cos(\omega t)\Big]_0^\pi
+  = \frac{V_m}{\pi}(1 - (-1))
+  = \boxed{\frac{2V_m}{\pi}} \approx 0.6366\,V_m
 $$</div>
-<ul><li><strong><mark class="hl-yellow">功率因數<span class="term-en">（Power Factor）</span></mark></strong>：純電阻負載時 $\text{pf} = 1$。</li></ul>
-<h3 id="sec-43">1.3 電阻電感負載與傅立葉級數分析 <span class="heading-en">RL Load and Fourier Series</span></h3>
+<ul><li><strong><mark class="hl-yellow">輸出有效值電壓<span class="term-en">（RMS）</span>推導</mark></strong>（利用倍角公式 $\sin^2 x = \frac{1 - \cos 2x}{2}$）</li></ul>
+<div class="math-block">$$
+  \begin{aligned}
+  V_{o,\text{rms}} &amp;= \sqrt{\frac{1}{\pi}\int_0^\pi V_m^2\sin^2(\omega t)\,d(\omega t)} \\
+  &amp;= V_m\sqrt{\frac{1}{\pi}\int_0^\pi \frac{1 - \cos(2\omega t)}{2}\,d(\omega t)} \\
+  &amp;= V_m\sqrt{\frac{1}{2\pi}\left[\omega t - \frac{\sin(2\omega t)}{2}\right]_0^\pi}
+  = \boxed{\frac{V_m}{\sqrt{2}}} = V_{s,\text{rms}}
+  \end{aligned}
+$$</div>
+<ul><li><strong><mark class="hl-yellow">功率因數<span class="term-en">（Power Factor）</span></mark></strong>：電源電流 $i_s(\omega t) = \frac{V_m}{R}\sin(\omega t)$ 與電源電壓同相且為純弦波，故 $\text{pf} = 1$。</li></ul>
+<h3 id="sec-58">1.3 電阻電感負載與傅立葉級數分析 <span class="heading-en">RL Load and Fourier Series</span></h3>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_3.jpg" alt="電力電子 Ch4_3.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <p>全波整流輸出電壓僅含<strong>直流分量與偶次諧波（$n = 2, 4, 6, \dots$）</strong>：</p>
 <div class="math-block">$$
@@ -88,68 +102,167 @@ $$</div>
   I_{\text{rms}} = \sqrt{I_o^2 + \sum_{n=2,4,\dots} \left(\frac{I_n}{\sqrt{2}}\right)^2}
 $$</div>
 <ul><li>當串聯電感 $L$ 極大時，負載電流近似純直流 $I_o$，電源電流為方波（只含奇次諧波 $n = 1, 3, 5, \dots$，且 $I_{s,n} \propto 1/n$）。</li></ul>
-<h3 id="sec-73">1.4 輸出濾波器 <span class="heading-en">Capacitor and LC Output Filters</span></h3>
+<h3 id="sec-88">1.4 輸出濾波器 <span class="heading-en">Capacitor and LC Output Filters</span></h3>
 <ul><li><strong><mark class="hl-yellow">電容濾波<span class="term-en">（Capacitance Output Filter）</span></mark></strong></li></ul>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_4.jpg" alt="電力電子 Ch4_4.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
-<ul><li>峰對峰漣波電壓近似（全波漣波為半波的一半）：</li></ul>
+<ul><li><strong>精確關係與近似漣波推導</strong>：<div class='li-cont'>二極體截止角與半波整流相同：$\theta = \pi - \tan^{-1}(\omega RC)$。截止後電容經電阻指數放電，直到下一半週 $\omega t = \pi + \alpha$ 再次導通：</div></li></ul>
 <div class="math-block">$$
-    \Delta V_o \approx \boxed{\frac{V_m}{2fRC}} = \frac{I_o}{2fC}
+    (V_m\sin\theta)\,e^{-(\pi + \alpha - \theta)/(\omega RC)} = -V_m\sin(\pi + \alpha) = V_m\sin\alpha
+$$</div>
+<p>在實際電路中 $\omega RC \gg \pi$，因此 $\theta \approx \frac{\pi}{2}$ 且 $\alpha \approx \frac{\pi}{2}$，最低輸出電壓近似為：</p>
+<div class="math-block">$$
+    v_o(\pi + \alpha) \approx V_m\,e^{-(\pi + \pi/2 - \pi/2)/(\omega RC)} = V_m\,e^{-\pi/(\omega RC)}
+$$</div>
+<p>利用泰勒展開 $e^{-x} \approx 1 - x$（當 $x \ll 1$），可得峰對峰漣波電壓（為半波整流的一半）：</p>
+<div class="math-block">$$
+    \Delta V_o \approx V_m\left(1 - e^{-\pi/(\omega RC)}\right)
+    \approx V_m\left(\frac{\pi}{\omega RC}\right)
+    = \boxed{\frac{V_m}{2fRC}} \approx \frac{I_o}{2fC}
 $$</div>
 <ul><li>缺點：二極體導通角窄，造成極大的<strong>峰值脈衝電流</strong>，降低電源功率因數。</li></ul>
 <ul><li><strong><mark class="hl-yellow">LC 濾波<span class="term-en">（LC Filtered Output）</span></mark></strong></li></ul>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_5.jpg" alt="電力電子 Ch4_5.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
-<ul><li>同時抑制輸出電壓漣波並大幅降低二極體峰值電流。</li><li>若電感電流連續，直流輸出為 $V_o = \dfrac{2V_m}{\pi}$；第 $n$ 次諧波輸出電壓（以 $n = 2$ 為主）：</li></ul>
+<ul><li>同時抑制輸出電壓漣波並大幅降低二極體峰值電流。</li><li><strong>連續電感電流<span class="term-en">（CCM）</span>條件推導</strong>：<div class='li-cont'>穩態下電感平均電壓為零，故直流輸出電壓 $V_o = \frac{2V_m}{\pi}$，電感平均電流 $I_L = I_R = \frac{V_o}{R} = \frac{2V_m}{\pi R}$。</div><div class='li-cont'>將電容視為對交流諧波短路，由傅立葉級數取最主要的二次諧波（$n = 2$，$V_2 = \frac{4V_m}{3\pi}$），可得二次諧波電流振幅：</div></li></ul>
+<div class="math-block">$$
+    I_2 \approx \frac{V_2}{2\omega L} = \frac{4V_m / (3\pi)}{2\omega L} = \frac{2V_m}{3\pi\omega L}
+$$</div>
+<p>欲使電感電流恆為正（不歸零），須滿足 $I_2 \le I_L$：</p>
+<div class="math-block">$$
+    \frac{2V_m}{3\pi\omega L} \le \frac{2V_m}{\pi R}
+    \quad \Rightarrow \quad
+    L \ge \frac{R}{3\omega}
+    \quad \Longleftrightarrow \quad
+    \boxed{\frac{3\omega L}{R} \ge 1}
+$$</div>
+<ul><li><strong>第 $n$ 次諧波輸出電壓分壓近似</strong>（以 $n = 2$ 為主）：</li></ul>
 <div class="math-block">$$
     V_{o,n} \approx \left|\frac{X_{C,n}}{X_{L,n} + X_{C,n}}\right| V_n = \boxed{\frac{1}{|(n\omega)^2 LC - 1|} V_n}
 $$</div>
 <hr>
-<h2 id="sec-100">2. <mark class="hl-red">單相可控全波整流器 <span class="heading-en">Controlled Full-Wave Rectifiers (SCR)</span></mark></h2>
+<h2 id="sec-148">2. <mark class="hl-red">單相可控全波整流器 <span class="heading-en">Controlled Full-Wave Rectifiers (SCR)</span></mark></h2>
 <p>以延遲觸發角<span class="term-en">（Delay Angle）</span>$\alpha$ 控制 SCR 導通時刻。</p>
-<h3 id="sec-104">2.1 純電阻負載 <span class="heading-en">Resistive Load</span></h3>
+<h3 id="sec-152">2.1 純電阻負載 <span class="heading-en">Resistive Load</span></h3>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_6.jpg" alt="電力電子 Ch4_6.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<p>每半週於 $\omega t = \alpha$ 觸發導通、於 $\omega t = \pi$ 自然關斷：</p>
+<ul><li><strong>平均輸出電壓推導</strong>：</li></ul>
 <div class="math-block">$$
-V_o = \frac{1}{\pi}\int_\alpha^\pi V_m\sin(\omega t)\,d(\omega t) = \boxed{\frac{V_m}{\pi}(1 + \cos\alpha)}
+  V_o = \frac{1}{\pi}\int_\alpha^\pi V_m\sin(\omega t)\,d(\omega t)
+  = \frac{V_m}{\pi}\Big[-\cos(\omega t)\Big]_\alpha^\pi
+  = \boxed{\frac{V_m}{\pi}(1 + \cos\alpha)}
 $$</div>
+<ul><li><strong>有效值輸出電壓推導</strong>：</li></ul>
 <div class="math-block">$$
-V_{o,\text{rms}} = \boxed{V_{s,\text{rms}}\sqrt{1 - \frac{\alpha}{\pi} + \frac{\sin(2\alpha)}{2\pi}}}
+  \begin{aligned}
+  V_{o,\text{rms}} &amp;= \sqrt{\frac{1}{\pi}\int_\alpha^\pi V_m^2\sin^2(\omega t)\,d(\omega t)}
+  = V_m\sqrt{\frac{1}{2\pi}\int_\alpha^\pi \big(1 - \cos(2\omega t)\big)\,d(\omega t)} \\
+  &amp;= \frac{V_m}{\sqrt{2}}\sqrt{\frac{1}{\pi}\left[\omega t - \frac{\sin(2\omega t)}{2}\right]_\alpha^\pi}
+  = \boxed{V_{s,\text{rms}}\sqrt{1 - \frac{\alpha}{\pi} + \frac{\sin(2\alpha)}{2\pi}}}
+  \end{aligned}
 $$</div>
-<h3 id="sec-116">2.2 電阻電感負載與逆變器模式 <span class="heading-en">RL Load and Inverter Operation</span></h3>
+<h3 id="sec-177">2.2 電阻電感負載與逆變器模式 <span class="heading-en">RL Load and Inverter Operation</span></h3>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_7.jpg" alt="電力電子 Ch4_7.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
-<ul><li><strong>連續導通模式<span class="term-en">（CCM）</span>輸出平均電壓</strong>：</li></ul>
+<ul><li><strong>連續導通<span class="term-en">（CCM）</span>與不連續導通<span class="term-en">（DCM）</span>邊界條件推導</strong>：<div class='li-cont'>在 DCM 下，導通期間電流與半波可控整流相同：</div></li></ul>
 <div class="math-block">$$
-  V_o = \frac{1}{\pi}\int_\alpha^{\pi+\alpha} V_m\sin(\omega t)\,d(\omega t) = \boxed{\frac{2V_m}{\pi}\cos\alpha}
+  i_o(\omega t) = \frac{V_m}{Z}\left[\sin(\omega t - \theta) - \sin(\alpha - \theta)\,e^{-(\omega t - \alpha)/(\omega\tau)}\right], \qquad \theta = \tan^{-1}\left(\frac{\omega L}{R}\right)
+$$</div>
+<p>若到下一組 SCR 觸發時刻 $\omega t = \pi + \alpha$ 時電流尚未歸零（$i_o(\pi + \alpha) &gt; 0$），即進入 <strong>CCM</strong>：</p>
+<div class="math-block">$$
+  \sin(\pi + \alpha - \theta) - \sin(\alpha - \theta)\,e^{-\pi/(\omega\tau)} &gt; 0
+$$</div>
+<p>利用 $\sin(\pi + \alpha - \theta) = -\sin(\alpha - \theta) = \sin(\theta - \alpha)$ 化簡：</p>
+<div class="math-block">$$
+  \sin(\theta - \alpha)\left(1 + e^{-\pi/(\omega\tau)}\right) &gt; 0
+$$</div>
+<p>因 $1 + e^{-\pi/(\omega\tau)} &gt; 0$ 恆成立，故 <strong>CCM 條件</strong>為：</p>
+<div class="math-block">$$
+  \sin(\theta - \alpha) &gt; 0 \quad \Rightarrow \quad \boxed{\alpha &lt; \theta = \tan^{-1}\left(\frac{\omega L}{R}\right)}
+$$</div>
+<ul><li><strong>連續導通模式<span class="term-en">（CCM）</span>平均輸出電壓推導</strong>：<div class='li-cont'>CCM 下 $S_1, S_2$ 由 $\alpha$ 導通至 $\pi + \alpha$（強制換相至 $S_3, S_4$），輸出電壓積分區間為 $[\alpha, \pi + \alpha]$：</div></li></ul>
+<div class="math-block">$$
+  \begin{aligned}
+  V_o &amp;= \frac{1}{\pi}\int_\alpha^{\pi+\alpha} V_m\sin(\omega t)\,d(\omega t)
+  = \frac{V_m}{\pi}\Big[-\cos(\omega t)\Big]_\alpha^{\pi+\alpha} \\
+  &amp;= \frac{V_m}{\pi}\big(-\cos(\pi + \alpha) + \cos\alpha\big)
+  = \boxed{\frac{2V_m}{\pi}\cos\alpha}
+  \end{aligned}
 $$</div>
 <aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">逆變器模式<span class="term-en">（Inverter Operation）</span></span></div><div class="callout-body"><p>當負載含直流電源且電感夠大以維持連續電流時：</p>
 <ul><li><strong>$0^\circ \le \alpha &lt; 90^\circ$</strong>：$V_o &gt; 0$，操作於<strong>整流模式</strong>（能量由 AC 流向 DC）。</li><li><strong>$90^\circ &lt; \alpha &lt; 180^\circ$</strong>：$V_o &lt; 0$，操作於<strong>逆變模式</strong>（能量由 DC 回饋至 AC 電源）。</li></ul></div></aside>
 <hr>
-<h2 id="sec-133">3. <mark class="hl-red">三相整流器與高壓直流輸電 <span class="heading-en">Three-Phase Rectifiers and HVDC</span></mark></h2>
-<h3 id="sec-135">3.1 三相 6 脈波非控橋式整流器 - 6-Pulse Uncontrolled Bridge Rectifier</h3>
+<h2 id="sec-225">3. <mark class="hl-red">三相整流器與高壓直流輸電 <span class="heading-en">Three-Phase Rectifiers and HVDC</span></mark></h2>
+<h3 id="sec-227">3.1 三相 6 脈波非控橋式整流器 - 6-Pulse Uncontrolled Bridge Rectifier</h3>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_8.jpg" alt="電力電子 Ch4_8.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
-<ul><li>使用 6 顆二極體，每一週期有 6 個脈波，輸出天生接近直流（漣波小）。</li><li>設線間峰值電壓為 $V_{m,L-L} = \sqrt{2}\,V_{L-L,\text{rms}}$：</li></ul>
+<ul><li>使用 6 顆二極體，每週期進行 6 次換相（每 $60^\circ = \frac{\pi}{3}$ 一次），輸出為最高線間電壓包絡線，天生接近直流（漣波小）。</li><li><strong>平均輸出電壓推導</strong>（取單一脈波區間 $\frac{\pi}{3} \le \omega t \le \frac{2\pi}{3}$，週期 $T = \frac{\pi}{3}$，線間峰值電壓 $V_{m,L-L} = \sqrt{2}\,V_{L-L,\text{rms}}$）：</li></ul>
 <div class="math-block">$$
-  V_o = \boxed{\frac{3V_{m,L-L}}{\pi}} \approx 0.955\,V_{m,L-L} = 1.35\,V_{L-L,\text{rms}}
+  \begin{aligned}
+  V_o &amp;= \frac{1}{\pi/3}\int_{\pi/3}^{2\pi/3} V_{m,L-L}\sin(\omega t)\,d(\omega t) \\
+  &amp;= \frac{3V_{m,L-L}}{\pi}\Big[-\cos(\omega t)\Big]_{\pi/3}^{2\pi/3} \\
+  &amp;= \frac{3V_{m,L-L}}{\pi}\left[\left(-\left(-\frac{1}{2}\right)\right) - \left(-\frac{1}{2}\right)\right]
+  = \boxed{\frac{3V_{m,L-L}}{\pi}} \approx 0.955\,V_{m,L-L} = 1.35\,V_{L-L,\text{rms}}
+  \end{aligned}
 $$</div>
-<ul><li>輸出電壓諧波頻率僅含 <strong>$6k f$</strong>（$n = 6, 12, 18, \dots$）。</li></ul>
-<h3 id="sec-148">3.2 三相 6 脈波可控整流器 - 6-Pulse Controlled Rectifier (CCM)</h3>
+<ul><li>輸出電壓諧波頻率僅含 <strong>$6k f$</strong>（$n = 6, 12, 18, \dots$）；每顆二極體導通 $\frac{1}{3}$ 週期，故 $I_{D,\text{avg}} = \frac{1}{3}I_{o,\text{avg}}$、$I_{D,\text{rms}} = \frac{1}{\sqrt{3}}I_{o,\text{rms}}$、$I_{s,\text{rms}} = \sqrt{\frac{2}{3}}I_{o,\text{rms}}$。</li></ul>
+<h3 id="sec-245">3.2 三相 6 脈波可控整流器 - 6-Pulse Controlled Rectifier (CCM)</h3>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_9.jpg" alt="電力電子 Ch4_9.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<ul><li><strong>平均輸出電壓推導</strong>（延遲觸發角 $\alpha$ 使積分區間平移至 $[\frac{\pi}{3}+\alpha,\, \frac{2\pi}{3}+\alpha]$）：</li></ul>
 <div class="math-block">$$
-V_o = \boxed{\frac{3V_{m,L-L}}{\pi}\cos\alpha}
+  \begin{aligned}
+  V_o &amp;= \frac{3}{\pi}\int_{\pi/3+\alpha}^{2\pi/3+\alpha} V_{m,L-L}\sin(\omega t)\,d(\omega t) \\
+  &amp;= \frac{3V_{m,L-L}}{\pi}\left[\cos\left(\frac{\pi}{3} + \alpha\right) - \cos\left(\frac{2\pi}{3} + \alpha\right)\right]
+  \end{aligned}
+$$</div>
+<p>利用和角公式展開：</p>
+<div class="math-block">$$
+  \cos\left(\frac{\pi}{3} + \alpha\right) - \cos\left(\frac{2\pi}{3} + \alpha\right)
+  = \left(\frac{1}{2}\cos\alpha - \frac{\sqrt{3}}{2}\sin\alpha\right) - \left(-\frac{1}{2}\cos\alpha - \frac{\sqrt{3}}{2}\sin\alpha\right)
+  = \cos\alpha
+$$</div>
+<p>故得：</p>
+<div class="math-block">$$
+  V_o = \boxed{\frac{3V_{m,L-L}}{\pi}\cos\alpha}
 $$</div>
 <ul><li>同樣在 $90^\circ &lt; \alpha &lt; 180^\circ$ 時 $V_o &lt; 0$，可操作於<strong>逆變器模式</strong>。</li></ul>
-<h3 id="sec-158">3.3 12 脈波整流器 - 12-Pulse Rectifier</h3>
+<h3 id="sec-274">3.3 12 脈波整流器 - 12-Pulse Rectifier</h3>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_10.jpg" alt="電力電子 Ch4_10.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <ul><li>由兩組 6 脈波橋式整流器串聯（或並聯），分別由 <strong>Y–Y</strong> 與 <strong>Y–$\Delta$</strong> 變壓器供電（產生 $30^\circ$ 相位差），可消除 5、7 次輸入電流諧波與 6 次輸出電壓諧波（最低輸出諧波提升至 $12f$）。</li></ul>
-<h3 id="sec-164">3.4 高壓直流輸電 <span class="heading-en">DC Power Transmission (HVDC)</span></h3>
+<h3 id="sec-280">3.4 高壓直流輸電 <span class="heading-en">DC Power Transmission (HVDC)</span></h3>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_11.jpg" alt="電力電子 Ch4_11.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
 <ul><li>直流輸電線兩端各配置一組三相可控轉換器：送電端操作於<strong>整流模式（$\alpha &lt; 90^\circ$）</strong>，受電端操作於<strong>逆變模式（$\alpha &gt; 90^\circ$）</strong>。</li></ul>
 <hr>
-<h2 id="sec-172">4. <mark class="hl-red">換相效應：電源電感的影響 <span class="heading-en">Commutation: Effect of Source Inductance</span></mark></h2>
+<h2 id="sec-288">4. <mark class="hl-red">換相效應：電源電感的影響 <span class="heading-en">Commutation: Effect of Source Inductance</span></mark></h2>
 <figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_12.jpg" alt="電力電子 Ch4_12.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
-<p>實際交流電源具有串聯電感 $L_s$（感抗 $X_s = \omega L_s$），電流無法瞬間切換，導致兩個二極體同時導通一段<strong>換相重疊角<span class="term-en">（Commutation Angle）</span>$u$</strong>，並<strong>降低平均輸出直流電壓</strong>：</p>
+<p>實際交流電源具有串聯電感 $L_s$（感抗 $X_s = \omega L_s$），電流無法瞬間切換，導致兩個二極體同時導通一段<strong>換相重疊角<span class="term-en">（Commutation Angle）</span>$u$</strong>，並<strong>降低平均輸出直流電壓</strong>。</p>
+<h3 id="sec-294">4.1 單相全波橋式換相推導 <span class="heading-en">Single-Phase Commutation Derivation</span></h3>
+<p>假設負載電流為定值 $I_o$。當電源電壓在 $\omega t = \pi$ 反轉時，四顆二極體同時導通（輸出端相當於短路，$v_o = 0$），電源電壓全數跨在 $L_s$ 上：$v_{L_s} = L_s\frac{di_s}{dt} = V_m\sin(\omega t)$。</p>
+<ol><li><strong>求換相期間電源電流 $i_s(\omega t)$</strong>（初值 $i_s(\pi) = +I_o$）：</li></ol>
+<div class="math-block">$$
+   i_s(\omega t) = I_o + \frac{1}{\omega L_s}\int_\pi^{\omega t} V_m\sin(\omega t&#x27;)\,d(\omega t&#x27;)
+   = I_o - \frac{V_m}{\omega L_s}\big(1 + \cos(\omega t)\big)
+$$</div>
+<ol><li><strong>求換相重疊角 $u$</strong>（換相結束於 $\omega t = \pi + u$，此時 $i_s(\pi + u) = -I_o$）：</li></ol>
+<div class="math-block">$$
+   -I_o = I_o - \frac{V_m}{\omega L_s}\big(1 + \cos(\pi + u)\big)
+   = I_o - \frac{V_m}{X_s}(1 - \cos u)
+$$</div>
+<p>整理得：</p>
+<div class="math-block">$$
+   \cos u = 1 - \frac{2X_s I_o}{V_m}
+   \quad \Rightarrow \quad
+   \boxed{u = \cos^{-1}\!\left(1 - \frac{2X_s I_o}{V_m}\right)}
+$$</div>
+<ol><li><strong>求含電源電感之平均輸出電壓 $V_o$</strong>（每半週 $[0, u]$ 區間 $v_o = 0$，僅在 $[u, \pi]$ 輸出 $V_m\sin\omega t$）：</li></ol>
+<div class="math-block">$$
+   V_o = \frac{1}{\pi}\int_u^\pi V_m\sin(\omega t)\,d(\omega t)
+   = \frac{V_m}{\pi}(1 + \cos u)
+   = \frac{V_m}{\pi}\left(2 - \frac{2X_s I_o}{V_m}\right)
+   = \boxed{\frac{2V_m}{\pi} - \frac{2X_s I_o}{\pi}}
+$$</div>
+<h3 id="sec-329">4.2 單相與三相換相公式總覽 <span class="heading-en">Summary of Commutation Formulas</span></h3>
+<p>三相 6 脈波橋式整流器換相時（如 $D_1 \to D_3$），兩相電感分壓使 $v_{L_a} = \frac{v_{ab}}{2} = \frac{V_{m,L-L}}{2}\sin(\omega t)$，電流由 $I_o$ 降至 $0$，同理積分可得 $\cos u = 1 - \frac{2X_s I_o}{V_{m,L-L}}$，且換相期間 $v_o = \frac{v_{bc}+v_{ac}}{2}$：</p>
 <div class="table-wrap"><table><thead><tr><th>整流器類型</th><th>換相重疊角 $u$</th><th>含電源電感之平均輸出電壓 $V_o$</th></tr></thead><tbody><tr><td><strong>單相全波橋式</strong></td><td>$u = \cos^{-1}\!\left(1 - \dfrac{2X_s I_o}{V_m}\right)$</td><td>$V_o = \dfrac{2V_m}{\pi} - \dfrac{2X_s I_o}{\pi}$</td></tr><tr><td><strong>三相 6 脈波橋式</strong></td><td>$u = \cos^{-1}\!\left(1 - \dfrac{2X_s I_o}{V_{m,L-L}}\right)$</td><td>$V_o = \dfrac{3V_{m,L-L}}{\pi}\left(1 - \dfrac{X_s I_o}{V_{m,L-L}}\right) = \dfrac{3V_{m,L-L}}{\pi} - \dfrac{3X_s I_o}{\pi}$</td></tr></tbody></table></div><nav class="pager" aria-label="章節切換"><a href="ch3.html"><span class="pager-lbl">Previous · Ch 3</span><span class="pager-title">半波整流器</span></a><a class="pager-next" href="ch5.html"><span class="pager-lbl">Next · Ch 5</span><span class="pager-title">交流電壓控制器</span></a></nav>
     </main>
 
-    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">1. 單相非控全波整流器</a><a class="toc-link toc-d1" href="#sec-9">1.1 兩種基本架構比較</a><a class="toc-link toc-d1" href="#sec-25">1.2 純電阻負載</a><a class="toc-link toc-d1" href="#sec-43">1.3 電阻電感負載與傅立葉級數分析</a><a class="toc-link toc-d1" href="#sec-73">1.4 輸出濾波器</a><a class="toc-link toc-d0" href="#sec-100">2. 單相可控全波整流器</a><a class="toc-link toc-d1" href="#sec-104">2.1 純電阻負載</a><a class="toc-link toc-d1" href="#sec-116">2.2 電阻電感負載與逆變器模式</a><a class="toc-link toc-d0" href="#sec-133">3. 三相整流器與高壓直流輸電</a><a class="toc-link toc-d1" href="#sec-135">3.1 三相 6 脈波非控橋式整流器</a><a class="toc-link toc-d1" href="#sec-148">3.2 三相 6 脈波可控整流器</a><a class="toc-link toc-d1" href="#sec-158">3.3 12 脈波整流器</a><a class="toc-link toc-d1" href="#sec-164">3.4 高壓直流輸電</a><a class="toc-link toc-d0" href="#sec-172">4. 換相效應：電源電感的影響</a></nav></aside>
+    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">1. 單相非控全波整流器</a><a class="toc-link toc-d1" href="#sec-9">1.1 兩種基本架構比較</a><a class="toc-link toc-d1" href="#sec-25">1.2 純電阻負載</a><a class="toc-link toc-d1" href="#sec-58">1.3 電阻電感負載與傅立葉級數分析</a><a class="toc-link toc-d1" href="#sec-88">1.4 輸出濾波器</a><a class="toc-link toc-d0" href="#sec-148">2. 單相可控全波整流器</a><a class="toc-link toc-d1" href="#sec-152">2.1 純電阻負載</a><a class="toc-link toc-d1" href="#sec-177">2.2 電阻電感負載與逆變器模式</a><a class="toc-link toc-d0" href="#sec-225">3. 三相整流器與高壓直流輸電</a><a class="toc-link toc-d1" href="#sec-227">3.1 三相 6 脈波非控橋式整流器</a><a class="toc-link toc-d1" href="#sec-245">3.2 三相 6 脈波可控整流器</a><a class="toc-link toc-d1" href="#sec-274">3.3 12 脈波整流器</a><a class="toc-link toc-d1" href="#sec-280">3.4 高壓直流輸電</a><a class="toc-link toc-d0" href="#sec-288">4. 換相效應：電源電感的影響</a><a class="toc-link toc-d1" href="#sec-294">4.1 單相全波橋式換相推導</a><a class="toc-link toc-d1" href="#sec-329">4.2 單相與三相換相公式總覽</a></nav></aside>
   </div>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
