@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電力電子 Ch 5 — 交流電壓控制器 — 電機工程筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']],
+        processEscapes: true
+      },
+      chtml: {
+        scale: 0.95,
+        matchFontHeight: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" onclick="toggleSidebar()" aria-label="開啟目錄"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <a class="brand" href="../index.html">
+        <span class="brand-main">電機工程筆記</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Electrical Engineering Notes</span>
+      </a>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" aria-label="切換深淺色主題" title="切換深淺色主題"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg></button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">電力電子</div>
+<a class="nav-link " href="../pe/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
+<a class="nav-link " href="../pe/ch2.html"><span class="ch-num">02</span><span>功率計算</span></a>
+<a class="nav-link " href="../pe/ch3.html"><span class="ch-num">03</span><span>半波整流器</span></a>
+<a class="nav-link " href="../pe/ch4.html"><span class="ch-num">04</span><span>全波整流器</span></a>
+<a class="nav-link active" href="../pe/ch5.html"><span class="ch-num">05</span><span>交流電壓控制器</span></a>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <main class="manuscript">
+      <header class="article-header"><div class="article-kicker">Power Electronics · Chapter 5</div><h1>交流電壓控制器</h1><p class="article-subtitle">AC Voltage Controllers</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章整理單相與三相交流電壓控制器（AC–AC 轉換器）的操作原理、有效值電壓與功率因數計算、RL 負載有效調壓範圍、三相 Y 接與 $\Delta$ 接控制區間，以及<strong>感應馬達調速</strong>與<strong>靜態虛功補償<span class="term-en">（SVC）</span></strong>兩大核心應用。</p></div></aside>
+<hr>
+<h2 id="sec-7">1. <mark class="hl-red">基本概念 <span class="heading-en">Introduction</span></mark></h2>
+<ul><li><strong>定義</strong>：交流電壓控制器屬於 <strong>AC–AC 轉換器</strong>，利用電子開關（反並聯 SCR 或 TRIAC）在交流週期中週期性地接通與斷開負載，透過調整<strong>延遲觸發角<span class="term-en">（Delay Angle）</span>$\alpha$</strong> 來控制負載上的<strong>有效值電壓<span class="term-en">（RMS Voltage）</span></strong>，控制範圍涵蓋從全額交流電源電壓至零。</li><li><strong>操作模式</strong>：<ol><li><strong>相位控制<span class="term-en">（Phase Control）</span></strong>：於每一半週延遲角度 $\alpha$ 觸發導通（連續調壓，如調光器、馬達調速、靜態虛功補償）。</li><li><strong>全開／全關模式<span class="term-en">（On/Off Control）</span></strong>：作為<strong>固態繼電器<span class="term-en">（Solid-State Relay, SSR）</span></strong>使用（適用於熱慣性大的加熱負載）。</li></ol></li><li><strong>諧波特性</strong>：若正、負半週的延遲角 $\alpha$ 相同，則波形具半波對稱性，<strong>平均電源電流為零</strong>，且<strong>僅含奇次諧波（Odd Harmonics：$n = 1, 3, 5, \dots$）</strong>。</li></ul>
+<hr>
+<h2 id="sec-17">2. <mark class="hl-red">單相交流電壓控制器 <span class="heading-en">Single-Phase AC Voltage Controller</span></mark></h2>
+<p>以兩顆反並聯 SCR（或單顆 TRIAC）串聯於電源 $v_s(\omega t) = V_m \sin(\omega t)$ 與負載之間。</p>
+<h3 id="sec-21">2.1 純電阻負載 <span class="heading-en">Resistive Load</span></h3>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch5_1.jpg" alt="電力電子 Ch5_1.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<p>每半週於 $\omega t = \alpha$ 觸發、於 $\omega t = \pi$ 電流自然過零關斷（$0 \le \alpha \le \pi$）：</p>
+<ul><li><strong><mark class="hl-yellow">負載輸出有效電壓<span class="term-en">（RMS）</span></mark></strong></li></ul>
+<div class="math-block">$$
+  V_{o,\text{rms}} = \boxed{V_{s,\text{rms}}\sqrt{1 - \frac{\alpha}{\pi} + \frac{\sin(2\alpha)}{2\pi}}}
+$$</div>
+<ul><li><strong><mark class="hl-yellow">負載有效電流與平均功率</mark></strong></li></ul>
+<div class="math-block">$$
+  I_{o,\text{rms}} = \frac{V_{o,\text{rms}}}{R}, \qquad P = \frac{V_{o,\text{rms}}^2}{R} = I_{o,\text{rms}}^2 R
+$$</div>
+<ul><li><strong><mark class="hl-yellow">電源側功率因數<span class="term-en">（Power Factor）</span></mark></strong></li></ul>
+<div class="math-block">$$
+  \text{pf} = \frac{P}{S} = \frac{V_{o,\text{rms}} I_{o,\text{rms}}}{V_{s,\text{rms}} I_{o,\text{rms}}} = \frac{V_{o,\text{rms}}}{V_{s,\text{rms}}} = \boxed{\sqrt{1 - \frac{\alpha}{\pi} + \frac{\sin(2\alpha)}{2\pi}}}
+$$</div>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">功率因數注意事項</span></div><div class="callout-body"><p>即使負載為純電阻，由於相位控制使電流波形畸變，只要延遲角 $\alpha &gt; 0$，電源側功率因數仍小於 $1$。</p></div></aside>
+<ul><li><strong><mark class="hl-yellow">SCR 電流規格</mark></strong></li></ul>
+<div class="math-block">$$
+  I_{\text{SCR, rms}} = \frac{I_{o,\text{rms}}}{\sqrt{2}}, \qquad I_{\text{SCR, avg}} = \frac{1}{2\pi}\int_\alpha^\pi \frac{V_m}{R}\sin(\omega t)\,d(\omega t) = \frac{V_m}{2\pi R}(1 + \cos\alpha)
+$$</div>
+<h3 id="sec-54">2.2 電阻電感負載 <span class="heading-en">Resistive-Inductive Load</span></h3>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch5_2.jpg" alt="電力電子 Ch5_2.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<p>設負載阻抗角 $\theta = \tan^{-1}\!\left(\dfrac{\omega L}{R}\right)$，時間常數 $\tau = \dfrac{L}{R}$：</p>
+<ul><li><strong>電流方程式</strong>（導通區間 $\alpha \le \omega t \le \beta$）：</li></ul>
+<div class="math-block">$$
+  i(\omega t) = \boxed{\frac{V_m}{Z}\left[\sin(\omega t - \theta) - \sin(\alpha - \theta)\,e^{-(\omega t - \alpha)/(\omega\tau)}\right]}
+$$</div>
+<p>其中 $Z = \sqrt{R^2 + (\omega L)^2}$，$\beta$ 為電流歸零的<strong>熄滅角（Extinction Angle，$\beta &gt; \pi$）</strong>。</p>
+<aside class="callout callout-note"><div class="callout-header"><span class="callout-heading">有效控制條件</span></div><div class="callout-body"><ul><li>當 <strong>$\alpha \le \theta$</strong> 時，電流不會中斷，輸出為完整正弦波（$V_{o,\text{rms}} = V_{s,\text{rms}}$，無法調壓；且若僅給短脈衝觸發，可能造成其中一顆 SCR 無法導通而產生直流偏置）。</li><li>有效調壓範圍為 <strong>$\theta \le \alpha \le \pi$</strong>。</li></ul></div></aside>
+<hr>
+<h2 id="sec-74">3. <mark class="hl-red">三相交流電壓控制器 <span class="heading-en">Three-Phase Voltage Controllers</span></mark></h2>
+<p>每相串聯一組反並聯 SCR，負載可接為 <strong>Y 接<span class="term-en">（Wye）</span></strong> 或 <strong>$\Delta$ 接<span class="term-en">（Delta）</span></strong>。</p>
+<h3 id="sec-78">3.1 Y 接純電阻負載（無中性線） <span class="heading-en">Y-Connected Resistive Load</span></h3>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch5_3.jpg" alt="電力電子 Ch5_3.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<ul><li>至少需兩顆 SCR 同時導通才形成迴路（觸發脈衝需寬度足夠或採雙脈衝觸發），延遲角控制範圍為 <strong>$0^\circ \le \alpha \le 150^\circ$</strong>，依 $\alpha$ 分為三區間：<ol><li><strong>$0^\circ \le \alpha &lt; 60^\circ$</strong>：2 顆或 3 顆開關交替導通。</li><li><strong>$60^\circ \le \alpha &lt; 90^\circ$</strong>：始終僅 2 顆開關導通。</li><li><strong>$90^\circ \le \alpha \le 150^\circ$</strong>：0 顆或 2 顆開關交替導通；$\alpha = 150^\circ$ 時輸出為零。</li></ol></li></ul>
+<h3 id="sec-87">3.2 $\Delta$ 接純電阻負載 <span class="heading-en">Delta-Connected Resistive Load</span></h3>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch5_4.jpg" alt="電力電子 Ch5_4.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<ul><li>每相獨立接於線間電壓，形同三個獨立的單相交流電壓控制器，控制範圍為 <strong>$0^\circ \le \alpha \le 180^\circ$</strong>。</li><li>線電流中不會出現 3 的倍數次諧波（Triplen Harmonics 僅在 $\Delta$ 迴路內部循環）。</li></ul>
+<hr>
+<h2 id="sec-96">4. <mark class="hl-red">重要應用 <span class="heading-en">Applications</span></mark></h2>
+<h3 id="sec-98">4.1 感應馬達調速 <span class="heading-en">Induction Motor Speed Control</span></h3>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch5_5.jpg" alt="電力電子 Ch5_5.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<ul><li>利用三相交流電壓控制器降低定子電壓，改變轉矩－轉速曲線以調整轉速（適用於風扇、幫浦等轉矩與轉速平方成正比的負載，或用於馬達<strong>軟啟動 Soft Start</strong>以限制啟動電流）。</li></ul>
+<h3 id="sec-104">4.2 靜態虛功補償 <span class="heading-en">Static VAR Control (SVC)</span></h3>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch5_6.jpg" alt="電力電子 Ch5_6.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<ul><li><strong>架構</strong>：在負載並聯一組<strong>固定電容 $C$</strong>（提供超前虛功，通常大於負載最大需求）與一組<strong>由反並聯 SCR 控制的電感 $L$</strong>（吸收可變滯後虛功）。</li><li><strong>原理</strong>：調整電感支路 SCR 的延遲角 $\alpha$，即可<strong>連續且快速地</strong>控制淨虛功輸出，維持系統功率因數為 $1$（特別適用於電弧爐等虛功快速變動之負載）。</li></ul>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">關鍵設計原則</span></div><div class="callout-body"><p><strong>SCR 必須裝在電感支路而非電容支路</strong>，因為直接以 SCR 切換電容會產生極大突波電流；另外需搭配濾波器消除電感切換產生的諧波電流。</p></div></aside><nav class="pager" aria-label="章節切換"><a href="ch4.html"><span class="pager-lbl">Previous · Ch 4</span><span class="pager-title">全波整流器</span></a><div></div></nav>
+    </main>
+
+    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">1. 基本概念</a><a class="toc-link toc-d0" href="#sec-17">2. 單相交流電壓控制器</a><a class="toc-link toc-d1" href="#sec-21">2.1 純電阻負載</a><a class="toc-link toc-d1" href="#sec-54">2.2 電阻電感負載</a><a class="toc-link toc-d0" href="#sec-74">3. 三相交流電壓控制器</a><a class="toc-link toc-d1" href="#sec-78">3.1 Y 接純電阻負載（無中性線）</a><a class="toc-link toc-d1" href="#sec-87">3.2 $\Delta$ 接純電阻負載</a><a class="toc-link toc-d0" href="#sec-96">4. 重要應用</a><a class="toc-link toc-d1" href="#sec-98">4.1 感應馬達調速</a><a class="toc-link toc-d1" href="#sec-104">4.2 靜態虛功補償</a></nav></aside>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    (function() {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
+    }
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+    function openLightbox(img) {
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Subtle scrollspy for On This Page TOC
+    (function() {
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if (!links.length) return;
+      const targets = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+      const onScroll = () => {
+        const y = window.scrollY + 110;
+        let current = targets[0];
+        for (const el of targets) { if (el.offsetTop <= y) current = el; }
+        links.forEach(l => l.classList.toggle('active', current && l.getAttribute('href') === '#' + current.id));
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+</body>
+</html>

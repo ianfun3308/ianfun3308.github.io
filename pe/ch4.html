@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電力電子 Ch 4 — 全波整流器 — 電機工程筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']],
+        processEscapes: true
+      },
+      chtml: {
+        scale: 0.95,
+        matchFontHeight: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" onclick="toggleSidebar()" aria-label="開啟目錄"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <a class="brand" href="../index.html">
+        <span class="brand-main">電機工程筆記</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Electrical Engineering Notes</span>
+      </a>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" aria-label="切換深淺色主題" title="切換深淺色主題"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg></button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"><nav><a class="nav-home " href="../index.html">目錄總覽</a>
+<div class="nav-group"><div class="nav-group-title">電力電子</div>
+<a class="nav-link " href="../pe/ch1.html"><span class="ch-num">01</span><span>緒論</span></a>
+<a class="nav-link " href="../pe/ch2.html"><span class="ch-num">02</span><span>功率計算</span></a>
+<a class="nav-link " href="../pe/ch3.html"><span class="ch-num">03</span><span>半波整流器</span></a>
+<a class="nav-link active" href="../pe/ch4.html"><span class="ch-num">04</span><span>全波整流器</span></a>
+<a class="nav-link " href="../pe/ch5.html"><span class="ch-num">05</span><span>交流電壓控制器</span></a>
+</div></nav></aside><div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <main class="manuscript">
+      <header class="article-header"><div class="article-kicker">Power Electronics · Chapter 4</div><h1>全波整流器</h1><p class="article-subtitle">Full-Wave Rectifiers</p></header><aside class="callout callout-info"><div class="callout-header"><span class="callout-heading">學習重點</span></div><div class="callout-body"><p>本章整理單相與三相全波整流器的電路架構、波形特性與公式推導，包含<strong>單相非控橋式與中心抽頭整流器</strong>、<strong>RL 負載傅立葉級數分析</strong>、<strong>電容與 LC 輸出濾波器</strong>、<strong>可控全波整流器<span class="term-en">（SCR）</span>與逆變模式</strong>、<strong>三相 6 脈波／12 脈波整流器與高壓直流輸電<span class="term-en">（HVDC）</span></strong>，以及<strong>電源電感引起的換相重疊效應<span class="term-en">（Commutation）</span></strong>。</p></div></aside>
+<hr>
+<h2 id="sec-7">1. <mark class="hl-red">單相非控全波整流器 <span class="heading-en">Single-Phase Uncontrolled Full-Wave Rectifiers</span></mark></h2>
+<h3 id="sec-9">1.1 兩種基本架構比較 <span class="heading-en">Bridge vs. Center-Tapped</span></h3>
+<div class="table-wrap"><table><thead><tr><th>比較項目</th><th>橋式整流器<span class="term-en">（Bridge Rectifier）</span></th><th>中心抽頭變壓器<span class="term-en">（Center-Tapped Transformer）</span></th></tr></thead><tbody><tr><td>二極體數量</td><td>4 顆（每次導通 2 顆）</td><td>2 顆（每次導通 1 顆）</td></tr><tr><td>二極體壓降</td><td>$2V_{\text{on}}$</td><td>$1V_{\text{on}}$</td></tr><tr><td>二極體逆向峰值電壓<span class="term-en">（PIV）</span></td><td>$V_m$</td><td>$2V_m$</td></tr><tr><td>變壓器需求</td><td>非必須</td><td>必須使用中心抽頭變壓器</td></tr></tbody></table></div>
+<aside class="callout callout-note"><div class="callout-header"><span class="callout-heading">單相全波整流器的電源電流特性</span></div><div class="callout-body"><p>單相全波整流器的<strong>平均電源電流必為零</strong>（正負半週對稱，無直流偏置，不會使變壓器鐵芯飽和）。</p></div></aside>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_1.jpg" alt="電力電子 Ch4_1.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_2.jpg" alt="電力電子 Ch4_2.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<h3 id="sec-25">1.2 純電阻負載 <span class="heading-en">Resistive Load</span></h3>
+<p>設輸入正弦波 $v_s(\omega t) = V_m \sin(\omega t)$：</p>
+<ul><li><strong><mark class="hl-yellow">輸出平均電壓（DC 值）</mark></strong></li></ul>
+<div class="math-block">$$
+  V_o = \frac{1}{\pi}\int_0^\pi V_m \sin(\omega t)\,d(\omega t) = \boxed{\frac{2V_m}{\pi}} \approx 0.6366\,V_m
+$$</div>
+<ul><li><strong><mark class="hl-yellow">輸出有效值電壓<span class="term-en">（RMS）</span></mark></strong></li></ul>
+<div class="math-block">$$
+  V_{o,\text{rms}} = \boxed{\frac{V_m}{\sqrt{2}}} = V_{s,\text{rms}}
+$$</div>
+<ul><li><strong><mark class="hl-yellow">功率因數<span class="term-en">（Power Factor）</span></mark></strong>：純電阻負載時 $\text{pf} = 1$。</li></ul>
+<h3 id="sec-43">1.3 電阻電感負載與傅立葉級數分析 <span class="heading-en">RL Load and Fourier Series</span></h3>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_3.jpg" alt="電力電子 Ch4_3.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<p>全波整流輸出電壓僅含<strong>直流分量與偶次諧波（$n = 2, 4, 6, \dots$）</strong>：</p>
+<div class="math-block">$$
+v_o(\omega t) = \frac{2V_m}{\pi} + \sum_{n=2,4,6,\dots}^{\infty} \frac{2V_m}{\pi}\left(\frac{1}{n-1} - \frac{1}{n+1}\right)\cos(n\omega t)
+$$</div>
+<ul><li><strong>直流電流</strong>：</li></ul>
+<div class="math-block">$$
+  I_o = \frac{V_o}{R} = \frac{2V_m}{\pi R}
+$$</div>
+<ul><li><strong>第 $n$ 次諧波電流振幅</strong>：</li></ul>
+<div class="math-block">$$
+  I_n = \frac{V_n}{|Z_n|} = \frac{V_n}{\sqrt{R^2 + (n\omega L)^2}}
+$$</div>
+<ul><li><strong>負載總有效電流</strong>：</li></ul>
+<div class="math-block">$$
+  I_{\text{rms}} = \sqrt{I_o^2 + \sum_{n=2,4,\dots} \left(\frac{I_n}{\sqrt{2}}\right)^2}
+$$</div>
+<ul><li>當串聯電感 $L$ 極大時，負載電流近似純直流 $I_o$，電源電流為方波（只含奇次諧波 $n = 1, 3, 5, \dots$，且 $I_{s,n} \propto 1/n$）。</li></ul>
+<h3 id="sec-73">1.4 輸出濾波器 <span class="heading-en">Capacitor and LC Output Filters</span></h3>
+<ul><li><strong><mark class="hl-yellow">電容濾波<span class="term-en">（Capacitance Output Filter）</span></mark></strong></li></ul>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_4.jpg" alt="電力電子 Ch4_4.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<ul><li>峰對峰漣波電壓近似（全波漣波為半波的一半）：</li></ul>
+<div class="math-block">$$
+    \Delta V_o \approx \boxed{\frac{V_m}{2fRC}} = \frac{I_o}{2fC}
+$$</div>
+<ul><li>缺點：二極體導通角窄，造成極大的<strong>峰值脈衝電流</strong>，降低電源功率因數。</li></ul>
+<ul><li><strong><mark class="hl-yellow">LC 濾波<span class="term-en">（LC Filtered Output）</span></mark></strong></li></ul>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_5.jpg" alt="電力電子 Ch4_5.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<ul><li>同時抑制輸出電壓漣波並大幅降低二極體峰值電流。</li><li>若電感電流連續，直流輸出為 $V_o = \dfrac{2V_m}{\pi}$；第 $n$ 次諧波輸出電壓（以 $n = 2$ 為主）：</li></ul>
+<div class="math-block">$$
+    V_{o,n} \approx \left|\frac{X_{C,n}}{X_{L,n} + X_{C,n}}\right| V_n = \boxed{\frac{1}{|(n\omega)^2 LC - 1|} V_n}
+$$</div>
+<hr>
+<h2 id="sec-100">2. <mark class="hl-red">單相可控全波整流器 <span class="heading-en">Controlled Full-Wave Rectifiers (SCR)</span></mark></h2>
+<p>以延遲觸發角<span class="term-en">（Delay Angle）</span>$\alpha$ 控制 SCR 導通時刻。</p>
+<h3 id="sec-104">2.1 純電阻負載 <span class="heading-en">Resistive Load</span></h3>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_6.jpg" alt="電力電子 Ch4_6.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<div class="math-block">$$
+V_o = \frac{1}{\pi}\int_\alpha^\pi V_m\sin(\omega t)\,d(\omega t) = \boxed{\frac{V_m}{\pi}(1 + \cos\alpha)}
+$$</div>
+<div class="math-block">$$
+V_{o,\text{rms}} = \boxed{V_{s,\text{rms}}\sqrt{1 - \frac{\alpha}{\pi} + \frac{\sin(2\alpha)}{2\pi}}}
+$$</div>
+<h3 id="sec-116">2.2 電阻電感負載與逆變器模式 <span class="heading-en">RL Load and Inverter Operation</span></h3>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_7.jpg" alt="電力電子 Ch4_7.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<ul><li><strong>連續導通模式<span class="term-en">（CCM）</span>輸出平均電壓</strong>：</li></ul>
+<div class="math-block">$$
+  V_o = \frac{1}{\pi}\int_\alpha^{\pi+\alpha} V_m\sin(\omega t)\,d(\omega t) = \boxed{\frac{2V_m}{\pi}\cos\alpha}
+$$</div>
+<aside class="callout callout-tip"><div class="callout-header"><span class="callout-heading">逆變器模式<span class="term-en">（Inverter Operation）</span></span></div><div class="callout-body"><p>當負載含直流電源且電感夠大以維持連續電流時：</p>
+<ul><li><strong>$0^\circ \le \alpha &lt; 90^\circ$</strong>：$V_o &gt; 0$，操作於<strong>整流模式</strong>（能量由 AC 流向 DC）。</li><li><strong>$90^\circ &lt; \alpha &lt; 180^\circ$</strong>：$V_o &lt; 0$，操作於<strong>逆變模式</strong>（能量由 DC 回饋至 AC 電源）。</li></ul></div></aside>
+<hr>
+<h2 id="sec-133">3. <mark class="hl-red">三相整流器與高壓直流輸電 <span class="heading-en">Three-Phase Rectifiers and HVDC</span></mark></h2>
+<h3 id="sec-135">3.1 三相 6 脈波非控橋式整流器 - 6-Pulse Uncontrolled Bridge Rectifier</h3>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_8.jpg" alt="電力電子 Ch4_8.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<ul><li>使用 6 顆二極體，每一週期有 6 個脈波，輸出天生接近直流（漣波小）。</li><li>設線間峰值電壓為 $V_{m,L-L} = \sqrt{2}\,V_{L-L,\text{rms}}$：</li></ul>
+<div class="math-block">$$
+  V_o = \boxed{\frac{3V_{m,L-L}}{\pi}} \approx 0.955\,V_{m,L-L} = 1.35\,V_{L-L,\text{rms}}
+$$</div>
+<ul><li>輸出電壓諧波頻率僅含 <strong>$6k f$</strong>（$n = 6, 12, 18, \dots$）。</li></ul>
+<h3 id="sec-148">3.2 三相 6 脈波可控整流器 - 6-Pulse Controlled Rectifier (CCM)</h3>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_9.jpg" alt="電力電子 Ch4_9.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<div class="math-block">$$
+V_o = \boxed{\frac{3V_{m,L-L}}{\pi}\cos\alpha}
+$$</div>
+<ul><li>同樣在 $90^\circ &lt; \alpha &lt; 180^\circ$ 時 $V_o &lt; 0$，可操作於<strong>逆變器模式</strong>。</li></ul>
+<h3 id="sec-158">3.3 12 脈波整流器 - 12-Pulse Rectifier</h3>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_10.jpg" alt="電力電子 Ch4_10.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<ul><li>由兩組 6 脈波橋式整流器串聯（或並聯），分別由 <strong>Y–Y</strong> 與 <strong>Y–$\Delta$</strong> 變壓器供電（產生 $30^\circ$ 相位差），可消除 5、7 次輸入電流諧波與 6 次輸出電壓諧波（最低輸出諧波提升至 $12f$）。</li></ul>
+<h3 id="sec-164">3.4 高壓直流輸電 <span class="heading-en">DC Power Transmission (HVDC)</span></h3>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_11.jpg" alt="電力電子 Ch4_11.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<ul><li>直流輸電線兩端各配置一組三相可控轉換器：送電端操作於<strong>整流模式（$\alpha &lt; 90^\circ$）</strong>，受電端操作於<strong>逆變模式（$\alpha &gt; 90^\circ$）</strong>。</li></ul>
+<hr>
+<h2 id="sec-172">4. <mark class="hl-red">換相效應：電源電感的影響 <span class="heading-en">Commutation: Effect of Source Inductance</span></mark></h2>
+<figure class="note-figure"><img src="../assets/%E9%9B%BB%E5%8A%9B%E9%9B%BB%E5%AD%90%20Ch4_12.jpg" alt="電力電子 Ch4_12.jpg" loading="lazy" onclick="openLightbox(this)"></figure>
+<p>實際交流電源具有串聯電感 $L_s$（感抗 $X_s = \omega L_s$），電流無法瞬間切換，導致兩個二極體同時導通一段<strong>換相重疊角<span class="term-en">（Commutation Angle）</span>$u$</strong>，並<strong>降低平均輸出直流電壓</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>整流器類型</th><th>換相重疊角 $u$</th><th>含電源電感之平均輸出電壓 $V_o$</th></tr></thead><tbody><tr><td><strong>單相全波橋式</strong></td><td>$u = \cos^{-1}\!\left(1 - \dfrac{2X_s I_o}{V_m}\right)$</td><td>$V_o = \dfrac{2V_m}{\pi} - \dfrac{2X_s I_o}{\pi}$</td></tr><tr><td><strong>三相 6 脈波橋式</strong></td><td>$u = \cos^{-1}\!\left(1 - \dfrac{2X_s I_o}{V_{m,L-L}}\right)$</td><td>$V_o = \dfrac{3V_{m,L-L}}{\pi}\left(1 - \dfrac{X_s I_o}{V_{m,L-L}}\right) = \dfrac{3V_{m,L-L}}{\pi} - \dfrac{3X_s I_o}{\pi}$</td></tr></tbody></table></div><nav class="pager" aria-label="章節切換"><a href="ch3.html"><span class="pager-lbl">Previous · Ch 3</span><span class="pager-title">半波整流器</span></a><a class="pager-next" href="ch5.html"><span class="pager-lbl">Next · Ch 5</span><span class="pager-title">交流電壓控制器</span></a></nav>
+    </main>
+
+    <aside class="toc" aria-label="本頁目錄"><div class="toc-title">On this page</div><nav class="toc-nav"><a class="toc-link toc-d0" href="#sec-7">1. 單相非控全波整流器</a><a class="toc-link toc-d1" href="#sec-9">1.1 兩種基本架構比較</a><a class="toc-link toc-d1" href="#sec-25">1.2 純電阻負載</a><a class="toc-link toc-d1" href="#sec-43">1.3 電阻電感負載與傅立葉級數分析</a><a class="toc-link toc-d1" href="#sec-73">1.4 輸出濾波器</a><a class="toc-link toc-d0" href="#sec-100">2. 單相可控全波整流器</a><a class="toc-link toc-d1" href="#sec-104">2.1 純電阻負載</a><a class="toc-link toc-d1" href="#sec-116">2.2 電阻電感負載與逆變器模式</a><a class="toc-link toc-d0" href="#sec-133">3. 三相整流器與高壓直流輸電</a><a class="toc-link toc-d1" href="#sec-135">3.1 三相 6 脈波非控橋式整流器</a><a class="toc-link toc-d1" href="#sec-148">3.2 三相 6 脈波可控整流器</a><a class="toc-link toc-d1" href="#sec-158">3.3 12 脈波整流器</a><a class="toc-link toc-d1" href="#sec-164">3.4 高壓直流輸電</a><a class="toc-link toc-d0" href="#sec-172">4. 換相效應：電源電感的影響</a></nav></aside>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    (function() {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (window.rerenderMermaid) window.rerenderMermaid();
+    }
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+    function openLightbox(img) {
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Subtle scrollspy for On This Page TOC
+    (function() {
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if (!links.length) return;
+      const targets = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+      const onScroll = () => {
+        const y = window.scrollY + 110;
+        let current = targets[0];
+        for (const el of targets) { if (el.offsetTop <= y) current = el; }
+        links.forEach(l => l.classList.toggle('active', current && l.getAttribute('href') === '#' + current.id));
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+</body>
+</html>
