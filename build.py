@@ -529,19 +529,29 @@ def build_toc(toc_items: list[tuple[int, str, str]]) -> str:
     )
 
 
-MENU_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>'
+SIDEBAR_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line class="sb-divider" x1="9" y1="4" x2="9" y2="20"/></svg>'
+CLOSE_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>'
 THEME_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>'
 
 
 def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, toc_html: str = "") -> str:
     has_sidebar = bool(sidebar_html)
+    has_toc = bool(toc_html)
     menu_btn_html = (
-        f'<button class="icon-btn menu-btn" onclick="toggleSidebar()" aria-label="開啟目錄">{MENU_SVG}</button>'
+        f'<button class="icon-btn menu-btn" id="sidebarToggle" onclick="toggleSidebar()" aria-label="切換側邊欄" aria-controls="sidebar" aria-expanded="true" title="切換側邊欄 ([)">{SIDEBAR_SVG}</button>'
         if has_sidebar else ""
     )
     sidebar_block = (
-        f'<aside class="sidebar" id="sidebar"><nav>{sidebar_html}</nav></aside>'
-        f'<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>'
+        f'<aside class="sidebar" id="sidebar" aria-label="章節目錄">'
+        f'<div class="sidebar-inner">'
+        f'<div class="sidebar-drawer-head">'
+        f'<span class="sidebar-drawer-title">章節目錄</span>'
+        f'<button class="icon-btn sidebar-close-btn" onclick="closeSidebarDrawer()" aria-label="關閉目錄" title="關閉目錄">{CLOSE_SVG}</button>'
+        f'</div>'
+        f'<nav>{sidebar_html}</nav>'
+        f'</div>'
+        f'</aside>'
+        f'<div class="overlay" id="overlay" onclick="closeSidebarDrawer()" aria-hidden="true"></div>'
         if has_sidebar else ""
     )
     has_mermaid = 'class="mermaid"' in main_html
@@ -568,13 +578,29 @@ def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, t
       renderMermaid();
     })();
   </script>""" if has_mermaid else ""
-    shell_cls = "shell" if has_sidebar else "shell no-sidebar"
+    shell_classes = ["shell"]
+    if not has_sidebar:
+        shell_classes.append("no-sidebar")
+    if not has_toc:
+        shell_classes.append("no-toc")
+    shell_cls = " ".join(shell_classes)
     return f"""<!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="no-transition">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{html.escape(title)} — 電機工程筆記</title>
+  <script>
+    (function() {{
+      const root = document.documentElement;
+      if (localStorage.getItem('theme') === 'dark') {{
+        root.setAttribute('data-theme', 'dark');
+      }}
+      if (localStorage.getItem('sidebar') === 'collapsed') {{
+        root.setAttribute('data-sidebar', 'collapsed');
+      }}
+    }})();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -626,19 +652,74 @@ def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, t
 
   <script>
     (function() {{
-      if (localStorage.getItem('theme') === 'dark') {{
-        document.documentElement.setAttribute('data-theme', 'dark');
+      const root = document.documentElement;
+      const drawerMq = window.matchMedia('(max-width: 1024px)');
+      const toggleBtn = document.getElementById('sidebarToggle');
+
+      function isDrawerMode() {{
+        return drawerMq.matches;
       }}
+
+      function syncSidebarUI() {{
+        if (!toggleBtn) return;
+        const expanded = isDrawerMode()
+          ? root.getAttribute('data-sidebar-drawer') === 'open'
+          : root.getAttribute('data-sidebar') !== 'collapsed';
+        toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        toggleBtn.classList.toggle('is-active', expanded);
+      }}
+
+      window.closeSidebarDrawer = function() {{
+        root.removeAttribute('data-sidebar-drawer');
+        syncSidebarUI();
+      }};
+
+      window.toggleSidebar = function() {{
+        if (isDrawerMode()) {{
+          const isOpen = root.getAttribute('data-sidebar-drawer') === 'open';
+          if (isOpen) {{
+            root.removeAttribute('data-sidebar-drawer');
+          }} else {{
+            root.setAttribute('data-sidebar-drawer', 'open');
+          }}
+        }} else {{
+          const isCollapsed = root.getAttribute('data-sidebar') === 'collapsed';
+          if (isCollapsed) {{
+            root.removeAttribute('data-sidebar');
+            localStorage.setItem('sidebar', 'open');
+          }} else {{
+            root.setAttribute('data-sidebar', 'collapsed');
+            localStorage.setItem('sidebar', 'collapsed');
+          }}
+        }}
+        syncSidebarUI();
+      }};
+
+      const handleMediaChange = () => {{
+        if (!isDrawerMode()) {{
+          root.removeAttribute('data-sidebar-drawer');
+        }}
+        syncSidebarUI();
+      }};
+      if (drawerMq.addEventListener) {{
+        drawerMq.addEventListener('change', handleMediaChange);
+      }} else if (drawerMq.addListener) {{
+        drawerMq.addListener(handleMediaChange);
+      }}
+
+      syncSidebarUI();
+      requestAnimationFrame(() => {{
+        requestAnimationFrame(() => {{
+          root.classList.remove('no-transition');
+        }});
+      }});
     }})();
+
     function toggleTheme() {{
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       localStorage.setItem('theme', isDark ? 'light' : 'dark');
       if (window.rerenderMermaid) window.rerenderMermaid();
-    }}
-    function toggleSidebar() {{
-      document.getElementById('sidebar').classList.toggle('open');
-      document.getElementById('overlay').classList.toggle('show');
     }}
     function openLightbox(img) {{
       document.getElementById('lightboxImg').src = img.src;
@@ -647,7 +728,20 @@ def wrap_page(title: str, root_prefix: str, sidebar_html: str, main_html: str, t
     function closeLightbox() {{
       document.getElementById('lightbox').classList.remove('open');
     }}
-    document.addEventListener('keydown', e => {{ if (e.key === 'Escape') closeLightbox(); }});
+    document.addEventListener('keydown', e => {{
+      if (e.key === 'Escape') {{
+        closeLightbox();
+        if (window.closeSidebarDrawer) window.closeSidebarDrawer();
+        return;
+      }}
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      const isEditable = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+      if (isEditable || !document.getElementById('sidebarToggle')) return;
+      if ((e.key === '[' && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b')) {{
+        e.preventDefault();
+        window.toggleSidebar();
+      }}
+    }});
 
     // Subtle scrollspy for On This Page TOC
     (function() {{
@@ -685,6 +779,22 @@ CSS = """/* Manubot-inspired academic publication typography & clean paper layou
   --font-serif: "Source Serif 4", "Noto Serif TC", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --topbar-h: 58px;
+  --sidebar-w: 300px;
+  --sidebar-col: var(--sidebar-w);
+  --toc-w: 208px;
+  --sidebar-dur: 0.32s;
+  --ease-sidebar: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-sidebar="collapsed"] {
+  --sidebar-col: 0px;
+}
+
+html.no-transition *,
+html.no-transition *::before,
+html.no-transition *::after {
+  transition: none !important;
 }
 
 [data-theme="dark"] {
@@ -717,14 +827,16 @@ body {
 /* Minimal academic header */
 .topbar {
   position: sticky; top: 0; z-index: 40;
-  height: 58px;
+  height: var(--topbar-h);
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--rule);
 }
 .topbar-inner {
-  height: 100%; padding: 0 24px;
-  display: flex; align-items: center; gap: 14px;
+  height: 100%;
+  padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+  display: flex; align-items: center; gap: 12px;
 }
 .brand {
   display: flex; align-items: baseline; gap: 10px; flex: 1;
@@ -737,19 +849,28 @@ body {
 
 .icon-btn {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; border-radius: 6px;
+  width: 36px; height: 36px; border-radius: 7px; flex-shrink: 0;
   background: transparent; border: 1px solid transparent;
   color: var(--muted); cursor: pointer;
-  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease, transform 0.14s ease;
 }
 .icon-btn:hover { color: var(--text-strong); border-color: var(--rule); background: var(--surface-tint); }
-.menu-btn { display: none; }
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.menu-btn { display: inline-flex; }
+.menu-btn .sb-divider { transition: transform 0.25s var(--ease-sidebar); transform-origin: center; }
+.menu-btn.is-active { color: var(--text-strong); background: var(--surface-tint); border-color: var(--rule); }
+.menu-btn:not(.is-active) .sb-divider { transform: translateX(-2.5px); }
 
 /* Three-column editorial shell */
 .shell {
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr) 208px;
-  min-height: calc(100vh - 58px);
+  grid-template-columns: var(--sidebar-col) minmax(0, 1fr) var(--toc-w);
+  min-height: calc(100vh - var(--topbar-h));
+  transition: grid-template-columns var(--sidebar-dur) var(--ease-sidebar);
+}
+.shell.no-toc {
+  grid-template-columns: var(--sidebar-col) minmax(0, 1fr);
 }
 .shell.no-sidebar {
   grid-template-columns: minmax(0, 1fr);
@@ -759,9 +880,44 @@ body {
 .sidebar {
   background: var(--sidebar-bg);
   border-right: 1px solid var(--rule);
-  padding: 28px 18px 40px;
-  position: sticky; top: 58px; height: calc(100vh - 58px);
+  position: sticky; top: var(--topbar-h);
+  height: calc(100vh - var(--topbar-h));
+  overflow: hidden;
+  min-width: 0;
+  transition: border-color var(--sidebar-dur) ease, background var(--sidebar-dur) ease;
+}
+.sidebar-inner {
+  width: var(--sidebar-w);
+  height: 100%;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 24px 18px 40px;
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform var(--sidebar-dur) var(--ease-sidebar), opacity 0.22s ease;
+}
+html[data-sidebar="collapsed"] .sidebar {
+  border-right-color: transparent;
+}
+html[data-sidebar="collapsed"] .sidebar-inner {
+  transform: translateX(-24px);
+  opacity: 0;
+  pointer-events: none;
+}
+.sidebar-drawer-head {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 14px 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.sidebar-drawer-title {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-strong);
 }
 .nav-home {
   display: block; padding: 7px 12px; margin-bottom: 14px;
@@ -1065,25 +1221,128 @@ pre.mermaid svg { max-width: 100%; height: auto; }
 }
 .lightbox.open { display: flex; }
 .lightbox img { max-width: 96vw; max-height: 94vh; border-radius: 4px; }
-.overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 25; }
+
+/* Drawer overlay */
+.overlay {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(15, 20, 25, 0.42);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--sidebar-dur) ease, visibility var(--sidebar-dur) ease;
+}
+
+/* Smooth touch scrolling for wide blocks */
+.table-wrap, .math-block, pre, .mermaid-wrap {
+  -webkit-overflow-scrolling: touch;
+}
 
 /* Responsive breakpoints */
+/* Medium desktop / large tablet landscape (1025px - 1320px) */
 @media (max-width: 1320px) {
-  .shell { grid-template-columns: 340px minmax(0, 1fr); }
+  :root {
+    --sidebar-w: 264px;
+  }
+  .shell { grid-template-columns: var(--sidebar-col) minmax(0, 1fr); }
   .shell.no-sidebar { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
+  .manuscript { padding: 40px 36px 76px; }
 }
-@media (max-width: 900px) {
-  html { font-size: 18px; }
-  .menu-btn { display: inline-flex; }
-  .shell { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { position: fixed; left: -340px; top: 58px; width: 320px; max-width: 85vw; z-index: 30; transition: left 0.2s; }
-  .sidebar.open { left: 0; }
-  .overlay.show { display: block; }
-  .manuscript { padding: 28px 22px 64px; }
+
+/* Tablet portrait & landscape (<= 1024px): slide-over drawer sidebar */
+@media (max-width: 1024px) {
+  html { font-size: 19px; }
+  .shell,
+  .shell.no-toc,
+  .shell.no-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+    transition: none;
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(320px, 84vw);
+    height: 100vh;
+    height: 100dvh;
+    z-index: 60;
+    border-right: 1px solid var(--rule);
+    transform: translateX(-100%);
+    visibility: hidden;
+    box-shadow: none;
+    transition: transform var(--sidebar-dur) var(--ease-sidebar),
+                visibility var(--sidebar-dur) ease,
+                box-shadow var(--sidebar-dur) ease;
+  }
+  .sidebar-inner {
+    width: 100%;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transition: none;
+  }
+  .sidebar-drawer-head {
+    display: flex;
+  }
+  html[data-sidebar-drawer="open"] body {
+    overflow: hidden;
+  }
+  html[data-sidebar-drawer="open"] .sidebar {
+    transform: translateX(0);
+    visibility: visible;
+    border-right-color: var(--rule);
+    box-shadow: 16px 0 40px rgba(15, 20, 25, 0.22);
+  }
+  html[data-sidebar-drawer="open"] .overlay {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .manuscript {
+    padding: 34px 32px 72px;
+  }
+  .article-header h1 {
+    font-size: 1.92rem;
+  }
+}
+
+/* Mobile (<= 640px) */
+@media (max-width: 640px) {
+  html { font-size: 17.5px; }
+  .topbar-inner {
+    padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+    gap: 10px;
+  }
+  .brand-sep, .brand-sub { display: none; }
+  .manuscript { padding: 24px 18px 56px; }
+  .article-header { margin-bottom: 28px; padding-bottom: 18px; }
+  .article-header h1 { font-size: 1.65rem; }
+  .home-header h1 { font-size: 1.65rem; }
+  h2 { font-size: 1.32rem; margin-top: 2rem; }
+  h3 { font-size: 1.12rem; }
+  .callout { padding: 14px 16px; }
   .chapter-index { grid-template-columns: 1fr; }
-  .pager { grid-template-columns: 1fr; }
+  .pager { grid-template-columns: 1fr; gap: 12px; margin-top: 40px; }
   .pager-next { text-align: left; }
+}
+
+/* Comfortable touch targets on tablets & phones */
+@media (hover: none) and (pointer: coarse) {
+  .icon-btn { width: 42px; height: 42px; }
+  .nav-home { padding: 10px 12px; }
+  .nav-link { padding: 10px 12px; }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .shell, .sidebar, .sidebar-inner, .overlay, .icon-btn, .menu-btn .sb-divider {
+    transition-duration: 0.01ms !important;
+  }
 }
 """
 
